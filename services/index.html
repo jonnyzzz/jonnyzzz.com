@@ -167,10 +167,17 @@
     and help teams put AI tools to work in their development and business processes where they make a practical difference.</p>
 
   <div class="services-contact" role="group" aria-label="Project inquiry">
-    <span data-services-email="" class="services-contact__button services-contact__button--email">
-      <span class="services-contact__label">Email me about your project</span>
-      <span class="services-contact__detail">services [at] jonnyzzz [dot] com</span>
-    </span>
+    <a class="services-contact__button services-contact__button--book" href="https://calendar.app.google/k4BbMLYjtTg9VjFh8" target="_blank" rel="noopener">
+      <span class="services-contact__label">Book a free intro call</span>
+      <span class="services-contact__detail">Pick a time in my calendar</span>
+    </a>
+    <!--services-email--><div class="services-contact__email" data-services-email-box="" hidden="">
+  <span data-services-email="" class="services-contact__button services-contact__button--email">
+    <span class="services-contact__label">Email me about your project</span>
+    <span class="services-contact__detail"></span>
+  </span>
+  <button type="button" class="services-contact__copy" data-services-copy="" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg></button>
+</div><!--/services-email-->
   </div>
 
   <div class="services-page__areas" data-services-tabs="">
@@ -254,10 +261,17 @@
     A few sentences are enough: the product, the stage, and what is blocking you.</p>
 
   <div class="services-contact" role="group" aria-label="Project inquiry">
-    <span data-services-email="" class="services-contact__button services-contact__button--email">
-      <span class="services-contact__label">Email me about your project</span>
-      <span class="services-contact__detail">services [at] jonnyzzz [dot] com</span>
-    </span>
+    <a class="services-contact__button services-contact__button--book" href="https://calendar.app.google/k4BbMLYjtTg9VjFh8" target="_blank" rel="noopener">
+      <span class="services-contact__label">Book a free intro call</span>
+      <span class="services-contact__detail">Pick a time in my calendar</span>
+    </a>
+    <!--services-email--><div class="services-contact__email" data-services-email-box="" hidden="">
+  <span data-services-email="" class="services-contact__button services-contact__button--email">
+    <span class="services-contact__label">Email me about your project</span>
+    <span class="services-contact__detail"></span>
+  </span>
+  <button type="button" class="services-contact__copy" data-services-copy="" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg></button>
+</div><!--/services-email-->
   </div>
 </div>
 
@@ -325,20 +339,76 @@
 }());
 </script>
 
-<script>
+<script data-services-email-script="">
+// Fills in the boxes from services-email.html: the address is assembled here, so scrapers do not see it in the HTML
 (function () {
   var address = ['services', ['jonnyzzz', 'com'].join('.')].join('@');
-  var placeholders = document.querySelectorAll('[data-services-email]');
-  for (var i = 0; i < placeholders.length; i++) {
-    var fallback = placeholders[i];
-    var link = document.createElement('a');
-    link.className = fallback.className;
-    link.href = 'mailto:' + address;
-    while (fallback.firstChild) {
-      link.appendChild(fallback.firstChild);
-    }
-    link.querySelector('.services-contact__detail').textContent = address;
-    fallback.parentNode.replaceChild(link, fallback);
+  var check = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+    '<polyline points="20 6 9 17 4 12"/></svg>';
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) resolve(); else reject();
+    });
+  }
+
+  function link(placeholder) {
+    var a = document.createElement('a');
+    a.className = placeholder.className;
+    a.href = 'mailto:' + address;
+    while (placeholder.firstChild) a.appendChild(placeholder.firstChild);
+    var detail = a.querySelector('.services-contact__detail');
+    if (detail) detail.textContent = address;
+    else a.textContent = address;
+    placeholder.parentNode.replaceChild(a, placeholder);
+  }
+
+  function copyButton(button) {
+    var icon = button.innerHTML;
+    var label = button.getAttribute('aria-label');
+    var status = document.createElement('span');
+    status.className = 'services-email__status';
+    status.setAttribute('role', 'status');
+    button.parentNode.appendChild(status);
+    var timer;
+    button.addEventListener('click', function () {
+      copy(address).then(function () {
+        button.innerHTML = check;
+        button.setAttribute('aria-label', 'Email address copied');
+        button.title = 'Copied';
+        status.textContent = 'Email address copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.innerHTML = icon;
+          button.setAttribute('aria-label', label);
+          button.title = label;
+          status.textContent = '';
+        }, 2000);
+      }, function () {
+        window.prompt('Copy the email address', address);
+      });
+    });
+  }
+
+  var boxes = document.querySelectorAll('[data-services-email-box]');
+  for (var i = 0; i < boxes.length; i++) {
+    var placeholder = boxes[i].querySelector('[data-services-email]');
+    var button = boxes[i].querySelector('[data-services-copy]');
+    if (placeholder) link(placeholder);
+    if (button) copyButton(button);
+    boxes[i].hidden = false;
   }
 }());
 </script>

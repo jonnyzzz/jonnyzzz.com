@@ -160,7 +160,7 @@
     <p class="cv__name">Eugene Petrenko</p>
     <p class="cv__role">Engineering Leader · Principal Engineer · AI Agents for Software &amp; AI Products</p>
     <p class="cv__contact">Munich, Germany <span>·</span>
-      <span data-services-email>services [at] jonnyzzz [dot] com</span> <span>·</span>
+      <!--services-email--><span class="services-email-inline" data-services-email-box hidden><span data-services-email></span><button type="button" class="services-email-inline__copy" data-services-copy aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span><!--/services-email--> <span>·</span>
       <a href="https://www.linkedin.com/in/jonnyzzz/">linkedin.com/in/jonnyzzz</a> <span>·</span>
       <a href="https://github.com/jonnyzzz">github.com/jonnyzzz</a> <span>·</span>
       <a href="/">jonnyzzz.com</a></p>
@@ -240,18 +240,80 @@
   <p class="cv__footer"><a href="/cv/">jonnyzzz.com/cv</a></p>
 </div>
 
-<script>
+<script data-services-email-script>
+// Fills in the boxes from services-email.html: the address is assembled here, so scrapers do not see it in the HTML
 (function () {
   var address = ['services', ['jonnyzzz', 'com'].join('.')].join('@');
-  var placeholders = document.querySelectorAll('[data-services-email]');
-  for (var i = 0; i < placeholders.length; i++) {
-    var link = document.createElement('a');
-    link.href = 'mailto:' + address;
-    link.textContent = address;
-    placeholders[i].parentNode.replaceChild(link, placeholders[i]);
+  var check = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" ' +
+    'stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+    '<polyline points="20 6 9 17 4 12"/></svg>';
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) resolve(); else reject();
+    });
+  }
+
+  function link(placeholder) {
+    var a = document.createElement('a');
+    a.className = placeholder.className;
+    a.href = 'mailto:' + address;
+    while (placeholder.firstChild) a.appendChild(placeholder.firstChild);
+    var detail = a.querySelector('.services-contact__detail');
+    if (detail) detail.textContent = address;
+    else a.textContent = address;
+    placeholder.parentNode.replaceChild(a, placeholder);
+  }
+
+  function copyButton(button) {
+    var icon = button.innerHTML;
+    var label = button.getAttribute('aria-label');
+    var status = document.createElement('span');
+    status.className = 'services-email__status';
+    status.setAttribute('role', 'status');
+    button.parentNode.appendChild(status);
+    var timer;
+    button.addEventListener('click', function () {
+      copy(address).then(function () {
+        button.innerHTML = check;
+        button.setAttribute('aria-label', 'Email address copied');
+        button.title = 'Copied';
+        status.textContent = 'Email address copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.innerHTML = icon;
+          button.setAttribute('aria-label', label);
+          button.title = label;
+          status.textContent = '';
+        }, 2000);
+      }, function () {
+        window.prompt('Copy the email address', address);
+      });
+    });
+  }
+
+  var boxes = document.querySelectorAll('[data-services-email-box]');
+  for (var i = 0; i < boxes.length; i++) {
+    var placeholder = boxes[i].querySelector('[data-services-email]');
+    var button = boxes[i].querySelector('[data-services-copy]');
+    if (placeholder) link(placeholder);
+    if (button) copyButton(button);
+    boxes[i].hidden = false;
   }
 }());
 </script>
+
 
       </div><!-- /.entry-content -->
     </div><!-- /.entry-wrapper -->
