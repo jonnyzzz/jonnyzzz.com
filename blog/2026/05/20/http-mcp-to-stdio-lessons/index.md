@@ -226,7 +226,7 @@ issue on [jonnyzzz/mcp-steroid][mcp-steroid]. The more concrete the workstation 
 directly it shapes what `devrig` does next.
 
 [mcp-steroid]: https://github.com/jonnyzzz/mcp-steroid
-[level3]: {% post_url blog/2026-06-02-devrig-mcp-steroid-level-3 %}
+[level3]: https://jonnyzzz.com/blog/2026/06/02/devrig-mcp-steroid-level-3/
 [mcp-transports]: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
 [kotlin-sdk]: https://github.com/modelcontextprotocol/kotlin-sdk
 [intellij-port]: https://www.jetbrains.com/help/idea/settings-tools-built-in-server.html

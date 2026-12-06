@@ -32,7 +32,7 @@ An example
 ==========
 
 Consider an application, which runs a request for a given, say, `userId`. And it crashes with code like
-{% highlight text %}{% raw %}
+```text
 Exception in thread "main" com.jonnyzzz.blog.example.wtf.RemoteCrashServiceTimeOutException
 	at com.jonnyzzz.blog.example.wtf.RemoteCrashMicroServiceAccessImpl.itWillNotCrash(crash.kt:5)
 	at com.jonnyzzz.blog.example.logic.business.BusinessLogic.mightyMethod(BusinessLogic.kt:7)
@@ -48,7 +48,7 @@ Exception in thread "main" com.jonnyzzz.blog.example.wtf.RemoteCrashServiceTimeO
 	at com.jonnyzzz.blog.example.Ent.processA(Ent.kt:7)
 	at com.jonnyzzz.blog.example.web.Controller.executeRequest(Controller.kt:10)
 	at com.jonnyzzz.blog.example.EnterpriseAppKt.main(EnterpriseApp.kt:13)
-{% endraw %}{% endhighlight %}
+```
 
 
 What was the context of the failure above? Does it somehow related to parameters that were around? 
@@ -63,16 +63,16 @@ library, which aims to help by including an additional information as *method ca
 Let's now update the code and include `userId` and RemoteCrashMicroService backend URL into the thread
 dump. That is done be wrapping method calls with code like that: 
 
-{% highlight java %}{% raw %}
+```java
 NamedStackFrame.global().forName("YOUR TEXT HERE").run(() -> {
     // it is called from a method, which contains 'YOUR TEXT HERE' in the full name
 });
-{% endraw %}{% endhighlight %}
+```
 
 
 The updated thread dump from the exception is now the following
 
-{% highlight text %}{% raw %}
+```text
 Exception in thread "main" com.jonnyzzz.blog.example.wtf.RemoteCrashServiceTimeOutException
 	at com.jonnyzzz.blog.example.wtf.RemoteCrashMicroServiceAccessImpl$itWillNotCrash$1.call(crash.kt:8)
 	at com.jonnyzzz.blog.example.wtf.RemoteCrashMicroServiceAccessImpl$itWillNotCrash$1.call(crash.kt:5)
@@ -98,7 +98,7 @@ Exception in thread "main" com.jonnyzzz.blog.example.wtf.RemoteCrashServiceTimeO
 
 	at com.jonnyzzz.blog.example.web.Controller.executeRequest(Controller.kt:11)
 	at com.jonnyzzz.blog.example.EnterpriseAppKt.main(EnterpriseApp.kt:13)
-{% endraw %}{% endhighlight %}
+```
 
 This one now includes the sensible information (as service name and userId)
 which can be used to debug the original problem.
@@ -119,7 +119,7 @@ a call with a named frame.
 Implementation
 ==============
 
-The implementation is covered in [the older post]({% post_url blog/2014-04-26-named-stack-frames-for-jvm %}). Note, the
+The implementation is covered in [the older post](https://jonnyzzz.com/blog/2014/04/26/named-stack-frames-for-jvm/). Note, the
 API is slightly changed in 0.2.x.
 
 The idea is to on-the-fly generate classes for every given name. All generated classes are loaded with a dedicated

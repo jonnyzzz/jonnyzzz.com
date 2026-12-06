@@ -12,10 +12,10 @@ Roomtone is open source at [roomtone](https://github.com/jonnyzzz/roomtone). It 
 
 ## Series: Holiday Sprint with AI
 
-- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex]({% post_url blog/2025-01-06-holiday-sprint-with-ai %})
-- [MCP Steroid: An IntelliJ MCP Server with Vision]({% post_url blog/2026-01-04-mcp-steroids-intellij %})
-- [Plugin Hot Reload: A Faster IntelliJ Dev Loop]({% post_url blog/2026-01-05-intellij-plugin-hot-reload %})
-- [Roomtone: A Single-Room Call for Home]({% post_url blog/2026-01-03-roomtone-single-room-call %})
+- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex](https://jonnyzzz.com/blog/2025/01/06/holiday-sprint-with-ai/)
+- [MCP Steroid: An IntelliJ MCP Server with Vision](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/)
+- [Plugin Hot Reload: A Faster IntelliJ Dev Loop](https://jonnyzzz.com/blog/2026/01/05/intellij-plugin-hot-reload/)
+- [Roomtone: A Single-Room Call for Home](https://jonnyzzz.com/blog/2026/01/03/roomtone-single-room-call/)
 
 ## One Room, One Socket
 
@@ -56,6 +56,6 @@ Roomtone keeps the operational surface small but explicit:
 
 Roomtone is not a general-purpose video platform. It is a single-room call that fits into a homelab mindset: explicit links, explicit ownership, and a clear understanding of what the code actually does.
 
-Roomtone runs as a [Stevedore]({% post_url blog/2025-12-24-introducing-stevedore %}) deployment on my homelab, which handles the GitOps loop and keeps it updated alongside my other services.
+Roomtone runs as a [Stevedore](https://jonnyzzz.com/blog/2025/12/24/introducing-stevedore/) deployment on my homelab, which handles the GitOps loop and keeps it updated alongside my other services.
 
 If this sounds useful, grab the repo, run it, and let me know what breaks first.

@@ -34,7 +34,7 @@ Following my time with TeamCity, I moved to the **Upsource** team (a part of Rin
 
 I learned much attending conferences and speaking with people there. Attending conferences like **NDC Oslo**, **Devoxx Belgium**, **JavaZone**, and **JavaOne** sparked a dream to share my own ideas on stage. It took me some time to decide –- I was initially shy about applying to speak. If you're interested in presenting at conferences, my advice is to start by submitting proposals, even to local meetups.
 
-It was great fun to play with early bits of JetBrains' own programming language -- [Kotlin](https://kotlinlang.org). I created my first public TeamCity plugin [back in 2013]({% post_url blog/2013-01-14-kotlin-nodejs-and-teamcity %}), years before the Kotlin 1.0 release.
+It was great fun to play with early bits of JetBrains' own programming language -- [Kotlin](https://kotlinlang.org). I created my first public TeamCity plugin [back in 2013](https://jonnyzzz.com/blog/2013/01/14/kotlin-nodejs-and-teamcity/), years before the Kotlin 1.0 release.
 
 I eventually gave my first talk at the [**Gradle Summit** in 2016](https://jonnyzzz.com/talks/2016-06-22-gradle-summit/). This experience was transformative, teaching me the value of stepping out of my comfort zone. Being a speaker was a long-held dream, and my speaking career primarily revolved around early **Kotlin**. To date, I have 42 talks in my [portfolio](https://jonnyzzz.com/talks/) including
 [Kotlin DSLs in 42 Minutes](https://jonnyzzz.com/talks/2017-10-22-devoxx/), a keynote, and workshops in Australia. I also had been co-organizing [Kotlin User Group meetups](https://www.meetup.com/Kotlin-User-Group-Munich/?eventOrigin=home_groups_you_organize). I'm grateful to **Enrique López Mañas** for that opportunity. If you are in Munich and interested in Kotlin, join us!
@@ -43,7 +43,7 @@ I eventually gave my first talk at the [**Gradle Summit** in 2016](https://jonny
 
 I've had the privilege of working with amazing people, listening and sharing stages with industry leaders. For instance, at the **JavaOne 2017** keynote, I shared the stage with **Mark Reinhold** to demo IntelliJ IDEA's support [for Java Modules in Java 9](https://jonnyzzz.com/talks/2016-09-22-javaone/)
 
-![Eugene At JavaOne]({{ site.real_url }}/images/posts/2024-09-17-eugene-at-javaone-2017.jpg)
+![Eugene At JavaOne](https://jonnyzzz.com/images/posts/2024-09-17-eugene-at-javaone-2017.jpg)
 
 ## A Leap into Advocacy
 

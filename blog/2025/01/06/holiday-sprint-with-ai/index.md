@@ -34,7 +34,7 @@ The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) has been ge
 
 The result is [MCP Steroid](https://mcp-steroid.jonnyzzz.com/)—an IntelliJ plugin
 that exposes the IDE's full power through MCP. Full write-up:
-[MCP Steroid: An IntelliJ MCP Server with Vision]({% post_url blog/2026-01-04-mcp-steroids-intellij %}).
+[MCP Steroid: An IntelliJ MCP Server with Vision](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/).
 Project homepage: [mcp-steroid.jonnyzzz.com](https://mcp-steroid.jonnyzzz.com/).
 
 ### What We Built
@@ -92,7 +92,7 @@ Modal dialogs in IntelliJ block certain operations. We added a `ModalityStateMon
 
 ## Stevedore: Infrastructure That Updates Itself
 
-[Stevedore](https://github.com/jonnyzzz/stevedore) is my Docker deployment tool. Over the holidays, it learned some new tricks. The deeper story lives in the Stevedore series: [Stevedore: GitOps for your Raspberry Pi]({% post_url blog/2025-12-24-introducing-stevedore %}), [Under the Hood: How Stevedore Works]({% post_url blog/2025-12-24-stevedore-architecture %}), [Tutorial: Deploying Your First App with Stevedore]({% post_url blog/2025-12-24-getting-started-with-stevedore %}), [Production Notes]({% post_url blog/2026-01-01-production-raspberry-pi-deployment %}), and [Stevedore DynDNS]({% post_url blog/2026-01-02-stevedore-dyndns %}).
+[Stevedore](https://github.com/jonnyzzz/stevedore) is my Docker deployment tool. Over the holidays, it learned some new tricks. The deeper story lives in the Stevedore series: [Stevedore: GitOps for your Raspberry Pi](https://jonnyzzz.com/blog/2025/12/24/introducing-stevedore/), [Under the Hood: How Stevedore Works](https://jonnyzzz.com/blog/2025/12/24/stevedore-architecture/), [Tutorial: Deploying Your First App with Stevedore](https://jonnyzzz.com/blog/2025/12/24/getting-started-with-stevedore/), [Production Notes](https://jonnyzzz.com/blog/2026/01/01/production-raspberry-pi-deployment/), and [Stevedore DynDNS](https://jonnyzzz.com/blog/2026/01/02/stevedore-dyndns/).
 
 ### Self-Update Without Downtime
 
@@ -127,7 +127,7 @@ stevedore param set dyndns CLOUDFLARE_PROXY true
 
 ## Plugin Hot Reload: Faster IntelliJ Development
 
-If you develop IntelliJ plugins, you know the pain: change code, rebuild, restart IDE, wait, test, repeat. The [intellij-plugin-hot-reload](https://github.com/jonnyzzz/intellij-plugin-hot-reload) project fixes this. Full write-up: [Plugin Hot Reload: A Faster IntelliJ Dev Loop]({% post_url blog/2026-01-05-intellij-plugin-hot-reload %}).
+If you develop IntelliJ plugins, you know the pain: change code, rebuild, restart IDE, wait, test, repeat. The [intellij-plugin-hot-reload](https://github.com/jonnyzzz/intellij-plugin-hot-reload) project fixes this. Full write-up: [Plugin Hot Reload: A Faster IntelliJ Dev Loop](https://jonnyzzz.com/blog/2026/01/05/intellij-plugin-hot-reload/).
 
 It exposes an HTTP endpoint that accepts plugin ZIPs and hot-reloads them:
 
@@ -149,7 +149,7 @@ The trickiest part was handling plugin unload correctly. IntelliJ's plugin syste
 
 ## Roomtone: A Single-Room Call
 
-[Roomtone](https://github.com/jonnyzzz/roomtone) became the holiday sprint home project. It is a single-room video call service with a tiny Express + WebSocket server: you join by name, get the roster, and the server either forwards MediaRecorder chunks over WebSocket or switches to WebRTC signaling with ICE servers based on config. The UI stays intentionally minimal with a join screen, live status, a participant grid, and simple mute/camera controls. Full write-up: [Roomtone: A Single-Room Call for Home]({% post_url blog/2026-01-03-roomtone-single-room-call %}).
+[Roomtone](https://github.com/jonnyzzz/roomtone) became the holiday sprint home project. It is a single-room video call service with a tiny Express + WebSocket server: you join by name, get the roster, and the server either forwards MediaRecorder chunks over WebSocket or switches to WebRTC signaling with ICE servers based on config. The UI stays intentionally minimal with a join screen, live status, a participant grid, and simple mute/camera controls. Full write-up: [Roomtone: A Single-Room Call for Home](https://jonnyzzz.com/blog/2026/01/03/roomtone-single-room-call/).
 
 I wrapped it with a Telegram invite workflow. The bot issues time-limited, RSA-signed JWT links to allowlisted users and chats, and the server validates the token (query/header/cookie) before letting someone in. The bot can also poll `/participants` and notify a chat when someone joins.
 

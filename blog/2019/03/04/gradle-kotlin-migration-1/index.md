@@ -10,7 +10,7 @@
 >    --- by [Dennis Ritchie](https://en.wikipedia.org/wiki/Dennis_Ritchie)
 
 Do you use the same principle to learn a new programming language? I do, and
-I often put this quote into my [talks](/talks) to encourage people to learn
+I often put this quote into my [talks](https://jonnyzzz.com/talks) to encourage people to learn
 [Kotlin](https://kotlinlang.org)
 programming language through practice, or by
 [writing programs](https://kotlinlang.org/docs/tutorials/edu-tools-learner.html)
@@ -66,7 +66,7 @@ In [IntelliJ IDEA](https://jetbrains.com/idea) you can use
 the *Convert long character literal to string* quick fix,
 multiple carets, or the standard search and replace dialog
 
-![quick fix]({{ site.real_url }}/images/posts/2019-03-04-gradle-kotlin-migration-1-quotes2.png)
+![quick fix](https://jonnyzzz.com/images/posts/2019-03-04-gradle-kotlin-migration-1-quotes2.png)
 
 String templates like `"$foo.bar.baz"` work differently in Groovy and Kotlin. 
 In Kotlin, braces are needed after `$` to call methods or properties, e.g. `"${foo.bar.baz}"`.
@@ -183,7 +183,7 @@ This syntax isn't allowed in a `subprojects{..}` or `allproject{..}` block.
 
 There is a third option which is to call the `apply<PluginClassName>()` function, where the 
 `PluginClassName` is the class name of the plugin main class. 
-The `apply<>()` function works well for [ad-hoc plugins]({% post_url blog/2018-08-07-ad-hoc-gradle %}).
+The `apply<>()` function works well for [ad-hoc plugins](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/).
 I do not like this approach for external plugins,
 because the plugin class name, which is not same as the plugin ID, is a part of
 the plugin implementation details and it is something that may be changed in the future by
@@ -352,6 +352,6 @@ I will cover more aspects in the coming posts, stay tuned!
 Thanks to Hadi, Paul, and David for your help, time and feedback!
 
 Check out the 
-- [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}) - Kotlin tasks in Gradle Kotlin DSL,
-- [third post]({% post_url  blog/2019-05-20-gradle-kotlin-migration-3 %}) - Diving deeper with plugins, extension, buildSrc
-- [fourth post]({% post_url blog/2019-06-25-gradle-kotlin-migration-4 %}) - Groovy Closure and Kotlin DSL
+- [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/) - Kotlin tasks in Gradle Kotlin DSL,
+- [third post](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/) - Diving deeper with plugins, extension, buildSrc
+- [fourth post](https://jonnyzzz.com/blog/2019/06/25/gradle-kotlin-migration-4/) - Groovy Closure and Kotlin DSL

@@ -965,7 +965,7 @@ and **Rule Number Two**.
 - [Plugin Configuration File (`resource-bundle`)](https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html)
 - [IntelliJ Platform API Changes List (2024.2/testing-related notes)](https://plugins.jetbrains.com/docs/intellij/api-changes-list-2024.html)
 - [clazz-loaderz — child-first classloader library (JetBrains internal tooling)](https://github.com/jonnyzzz/clazz-loaderz)
-- [Proxy calls between classloaders]({% post_url blog/2016-08-29-classloader-proxy %})
+- [Proxy calls between classloaders](https://jonnyzzz.com/blog/2016/08/29/classloader-proxy/)
 - [Spring Component Scanning](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)
 - [IntelliJ Plugin Extensions](https://plugins.jetbrains.com/docs/intellij/plugin-extensions.html)
 - [Byte Buddy](https://bytebuddy.net/)

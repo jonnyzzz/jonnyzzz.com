@@ -14,7 +14,7 @@ to issue and verify [JWT](https://tools.ietf.org/html/rfc7519) tokens. The libra
 is [easy to use and pretty strait-forward](https://twitter.com/jonnyzzz/status/1016575537257607168).
 At some point, I had a Kotlin code to issue a JWT token: 
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 var builder = JWT
        .create()
        .withIssuer(ISSUER)
@@ -30,7 +30,7 @@ if (serviceId != null) {
 }
 
 return builder.sign(algorithm())
-{% endraw %}{% endhighlight %}
+```
 
 
 The code is trivial. I create a new JWT token and fill claims with some data.
@@ -46,9 +46,9 @@ things: `"userId"` is used twice:
 
 The best programs, so far, are immutable programs. Let's make the `builder` variable immutable.
 Here is the trick I like in Kotlin. Usually, a builder function returns a builder instance, e.g.
-{% highlight kotlin %}{% raw %}
+```kotlin
   fun withSomething(x: Something) : Builder { ... }
-{% endraw %}{% endhighlight %}
+```
 
 You never know, if a returned `Builder` is the same as the `Builder` you call a `with*()` 
 method on. As of `Builder` implementation, it is hard to return a new instance of a
@@ -66,13 +66,13 @@ Let's assume the `Builder` returns `this` from `with*(...)` methods.
 And trivially, we may turn the `builder` variable to be immutable 
 and call `with*(...)` methods:
   
-{% highlight kotlin %}{% raw %}
+```kotlin
 ...
 if (userId != null) {
   builder.withClaim("userId", userId)
 }
 ...
-{% endraw %}{% endhighlight %}
+```
 
  
 I do not like that assumption. A sudden change of the builder 
@@ -93,20 +93,20 @@ and the function should check and call something in the builder.
 
 I created the following function: 
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 fun <B : Any, Y : Any> B.withX(obj: Y?, ƒ: B.(Y) -> B): B
         = if (obj != null) ƒ(obj) else this
-{% endraw %}{% endhighlight %}
+```
 
 That one allows me to turn the whole method into:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
     return JWT.create()
             .withIssuer(ISSUER)
             .withX(principal.userId) { withClaim("userId", it)}
             .withX(principal.serviceId) { withClaim("serviceId", it) }
             .sign(algorithm())
-{% endraw %}{% endhighlight %}
+```
 
 I like that one. It is shorted and read better!
 
@@ -123,7 +123,7 @@ It is possible, for that, you use
 and [KProperty](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.reflect/-k-property/index.html)
 to grab property name at the runtime:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 fun Builder.withClaim(p: KProperty0<String?>): Builder
         = p.getter()?.let { withClaim(p.name, it) } ?: this
 
@@ -133,7 +133,7 @@ return JWT.create()
         .withClaim(principal::serviceId)
         .sign(algorithm())
         
-{% endraw %}{% endhighlight %}
+```
 
 Here I use `principal::userId` and `principal::serviceId` to pass both the property name 
 and the function to get the property value. It makes the code shorter.

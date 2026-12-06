@@ -7,7 +7,7 @@
 ---
 
 [![A full IntelliJ IDEA running in Docker, its live screen streamed into a browser tab while an AI 
-Agent drives the debugger]({{ site.url }}/images/posts/2026-07-05-docker-ide-demo-play.jpg)][demo-video]
+Agent drives the debugger](https://jonnyzzz.com/images/posts/2026-07-05-docker-ide-demo-play.jpg)][demo-video]
 
 *The demo: an integration test boots IntelliJ IDEA inside a Docker container, streams its live screen into
 the browser tab on the right, and a Claude agent drives the IDE debugger — all of it the setup described
@@ -644,7 +644,7 @@ brought you here: that is this same pipeline, just pointed at a camera.
 [platform-sdk]: https://plugins.jetbrains.com/docs/intellij/welcome.html
 [remote-dev]: https://www.jetbrains.com/help/idea/remote-development-overview.html
 [video-server-js]: https://github.com/jonnyzzz/mcp-steroid/blob/main/test-integration/src/test/docker/ide-base/video-server.js
-[original]: {% post_url blog/2026-01-04-mcp-steroids-intellij %}
-[devrig-post]: {% post_url blog/2026-06-02-devrig-mcp-steroid-level-3 %}
+[original]: https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/
+[devrig-post]: https://jonnyzzz.com/blog/2026/06/02/devrig-mcp-steroid-level-3/
 [linkedin]: https://www.linkedin.com/in/jonnyzzz/
 [twitter]: https://twitter.com/jonnyzzz

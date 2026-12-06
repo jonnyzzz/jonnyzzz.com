@@ -11,7 +11,7 @@ Two agents can review each other's work. But **dozens of agents working in paral
 on the same codebase -- that's where things get interesting. That's what
 [run-agent.sh](https://run-agent.jonnyzzz.com/) does.
 
-![run-agent.sh logo]({{ site.url }}/images/run-agent-logo.png)
+![run-agent.sh logo](https://jonnyzzz.com/images/run-agent-logo.png)
 
 ----
 
@@ -152,7 +152,7 @@ Apache License 2.0.
 ## Agent Isolation with Git Forks
 
 Each agent needs its own workspace to avoid stepping on other agents' changes.
-I use the [git fork pattern]({% post_url blog/2026-02-02-git-fork-pattern %})
+I use the [git fork pattern](https://jonnyzzz.com/blog/2026/02/02/git-fork-pattern/)
 for this -- full checkouts that share objects with the original repository.
 Minimal disk overhead, full git functionality, true independence.
 

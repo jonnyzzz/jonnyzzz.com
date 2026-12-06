@@ -30,7 +30,7 @@ templage engines, this approach allows a semantic aware templating as
 all calls goes to the DSL API library. 
 
 Semantic aware templates can be used to enrich 
-[The DSL Way]({% post_url blog/2016-09-02-dsl-building %}) approach
+[The DSL Way](https://jonnyzzz.com/blog/2016/09/02/dsl-building/) approach
 too. 
 
 Let's consider examples.
@@ -45,21 +45,21 @@ evaluation of `log4j` function yield a logger configuration
 (e.g. for [Log4j](http://logging.apache.org/log4j/1.2/)).
 
 Say we have the following code to setup
-[loggers]({% post_url blog/2016-09-09-log4j-dsl %}). 
+[loggers](https://jonnyzzz.com/blog/2016/09/09/log4j-dsl/). 
 
-{% highlight kotlin %}{% raw %} 
+```kotlin 
 log4j {
   logger("category2warn") {
     + WARN
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 The goal is to configure a number of loggers in the exactly 
 same way. Thanks to Kotlin language features, one is allowed to use a 
 loop, e.g.
 
-{% highlight kotlin %}{% raw %} 
+```kotlin 
 log4j {
   listOf("A", "B", "C").forEach {
     logger("category2warn.$it") {
@@ -67,7 +67,7 @@ log4j {
     }
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 This is a straitforward example of a template engine. There 
 is nothing specific to be done to have a template engine at all. A mix 
@@ -78,17 +78,17 @@ but thats to DSL API we are allowed to loop over several categories
 to generate all definitions. 
 
 The following part is now a template:
-{% highlight kotlin %}{% raw %} 
+```kotlin 
     logger("category2warn.$it") {
       + WARN
     }
 }
-{% endraw %}{% endhighlight %}
+```
 
 One may go further and decide to extract the collection of categoring into 
 a function. So we turn the logger configuration code into the following
 
-{% highlight kotlin %}{% raw %} 
+```kotlin 
 log4j {
   listAllRootPackages().forEach {
     logger("category2warn.$it") {
@@ -96,7 +96,7 @@ log4j {
     }
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 Here we assume the `listAllRootPackages()` to return a list of 
 categories. There is no longer necessary to have this 
@@ -111,13 +111,13 @@ during a build phase. On that phase all templates are getting substituted.
 
 A next step is to extract the actual category setup code (a template)
 
-{% highlight kotlin %}{% raw %} 
+```kotlin 
 log4j {
   listAllRootPackages().forEach {
     declareCategory(it)
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 At that point we have a shared library, where a category is declared 
 in the *right* way and reused. Next we use a function aka template all other 
@@ -137,11 +137,11 @@ is to have a properly designed DSL API, so that such transformations
 were possible.
 
 The example below illustrates a side-effect or a benefit of using 
-[The DSL Way]({% post_url blog/2016-09-02-dsl-building %})
+[The DSL Way](https://jonnyzzz.com/blog/2016/09/02/dsl-building/)
 to extend an IDE **without** writing any IDE specific code.
 It shows how powerfull an \\(Original Launguage\\) can be
 form the \\(Target Language\\) perspective.
 
 You may take a look to
-[the post]({% post_url blog/2016-09-09-log4j-dsl %})
+[the post](https://jonnyzzz.com/blog/2016/09/09/log4j-dsl/)
 for more formal DSL description for a logger configurations.

@@ -11,14 +11,14 @@ out PSI trees and threading rules. It tries something, gets a compilation error,
 a wrong result, tries a third time. Eventually it works. Then the next agent -- or the same agent
 in a new session -- starts the whole cycle over.
 
-I [open-sourced MCP Steroid]({% post_url blog/2026-04-07-mcp-steroid-open-source %}) yesterday.
+I [open-sourced MCP Steroid](https://jonnyzzz.com/blog/2026/04/07/mcp-steroid-open-source/) yesterday.
 That post covered the what and why. This one is about the pattern that makes the plugin actually
 useful day to day: **skills**.
 
 ## Two Islands
 
 Here's how I think about the problem. There are
-[two islands]({% post_url blog/2026-03-24-agentic-experience-and-tools %}).
+[two islands](https://jonnyzzz.com/blog/2026/03/24/agentic-experience-and-tools/).
 
 **Island one** is the IDE world. IntelliJ platform has deep code understanding -- control flow
 graphs, cross-language refactorings, structural search, a debugger, Gradle integration, Spring Integration, and the long-tail more of the features. 
@@ -42,7 +42,7 @@ Here's the workflow that changed how I use the plugin.
 **Phase one: research.** The agent experiments with IntelliJ APIs via `steroid_execute_code`. It
 tries things, fails, iterates. This phase is messy -- maybe 4-8 retries, a lot of tokens spent on
 compilation errors and wrong API assumptions -- including
-[JVM classloading quirks]({% post_url blog/2026-02-12-jvm-classloading-intellij %}) that trip up
+[JVM classloading quirks](https://jonnyzzz.com/blog/2026/02/12/jvm-classloading-intellij/) that trip up
 even experienced developers. That's fine. The agent is learning.
 
 At that phase Agent uses the 60+ resources that are already included into the MCP Steroid package.
@@ -70,7 +70,7 @@ build infrastructure, and a full development cycle. Skills skip all of that -- t
 compilation, threading, and iteration for you. You just need to point it in the right direction.
 
 This also works well with
-[sub-agent architectures]({% post_url blog/2026-01-30-orchestrating-ai-fleets %}). A parent agent
+[sub-agent architectures](https://jonnyzzz.com/blog/2026/01/30/orchestrating-ai-fleets/). A parent agent
 can delegate a specific task to a sub-agent that reads only the relevant skill documentation from
 MCP resources. The sub-agent iterates until it works, and the parent's context stays clean. This is
 how I run it in practice -- the orchestrator picks the skill, the worker executes it.
@@ -123,7 +123,7 @@ automatically, running the right skill in response, would be genuinely useful. T
 exist. We haven't wired them into MCP Steroid yet.
 
 And headless support -- running the plugin in Docker containers, in CI -- is an active investment.
-We already [test MCP servers with real agents in Docker]({% post_url blog/2026-02-21-testing-mcp-server-with-ai-agents %}).
+We already [test MCP servers with real agents in Docker](https://jonnyzzz.com/blog/2026/02/21/testing-mcp-server-with-ai-agents/).
 Agents don't always need a GUI, and we want MCP Steroid to work without one. That requires
 packaging work that JetBrains infrastructure makes possible.
 

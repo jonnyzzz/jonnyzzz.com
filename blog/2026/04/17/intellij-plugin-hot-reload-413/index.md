@@ -16,7 +16,7 @@ That size mattered because MCP Steroid changes fast. An agent tries a skill, hit
 fix the handler, redeploy, and the agent tries again. Restarting the IDE for every build kills
 that feedback loop. That is why I built
 [intellij-plugin-hot-reload](https://github.com/jonnyzzz/intellij-plugin-hot-reload)
-([background post]({% post_url blog/2026-01-05-intellij-plugin-hot-reload %})): an HTTP endpoint
+([background post](https://jonnyzzz.com/blog/2026/01/05/intellij-plugin-hot-reload/)): an HTTP endpoint
 on IntelliJ's built-in server on port 63342 that deploys plugins without a restart. My Gradle
 `deployPlugin` task finds running IDEs via marker files, POSTs the ZIP, and the IDE reloads
 the plugin on the fly.
@@ -231,6 +231,6 @@ I'm looking forward to seeing that functionality supported natively in IntelliJ 
 That will make IntelliJ plugin development much easier. Promote that post, and I'll be happy to
 contribute the fixes.
 
-Related posts: [Agentic Experience and Tools]({% post_url blog/2026-03-24-agentic-experience-and-tools %}),
-[MCP Steroid Is Now Open Source]({% post_url blog/2026-04-07-mcp-steroid-open-source %}), and
-[IntelliJ as a Skill Factory]({% post_url blog/2026-04-08-mcp-steroid-skill-factory %}).
+Related posts: [Agentic Experience and Tools](https://jonnyzzz.com/blog/2026/03/24/agentic-experience-and-tools/),
+[MCP Steroid Is Now Open Source](https://jonnyzzz.com/blog/2026/04/07/mcp-steroid-open-source/), and
+[IntelliJ as a Skill Factory](https://jonnyzzz.com/blog/2026/04/08/mcp-steroid-skill-factory/).

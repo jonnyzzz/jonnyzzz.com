@@ -47,7 +47,7 @@ There are many balances, we consider [HAProxy](http://www.haproxy.org/)
 for [L4](https://www.quora.com/What-is-the-difference-between-layer-3-and-layer-4-load-balancing-Why-is-layer-7-LB-used-inspite-of-its-drawbacks-of-being-a-bottleneck)
 
 The configuration is quite simple. 
-{% highlight text %}{% raw %}
+```text
 
 listen ssh 0.0.0.0:{{ app.ports.ssh.active }}
     mode tcp
@@ -57,7 +57,7 @@ listen ssh 0.0.0.0:{{ app.ports.ssh.active }}
     ...
     server <SERVER_NAME_N> <SERVER_HOST_N>:<SERVER_PORT_N> weight <WEIGHT_N>
 
-{% endraw %}{% endhighlight %}
+```
 
 This configuration is enough to make HAProxy run in the L4 mode to route traffic from the main service IP(s)
 to all backends. 
@@ -88,14 +88,14 @@ Bad news. Open SSH server implementation does not support it out of the box, but
 I created and shared patches for [Apache Mina SSHD](https://issues.apache.org/jira/browse/SSHD-656) library.
 
 To enable the support, add `send-proxy` each server line. You may replace the line
-{% highlight text %}{% raw %}
+```text
      server <SERVER_NAME_N> <SERVER_HOST_N>:<SERVER_PORT_N> check weight <WEIGHT_N>
-{% endraw %}{% endhighlight %}
+```
 
 with
-{% highlight text %}{% raw %}
+```text
      server <SERVER_NAME_N> <SERVER_HOST_N>:<SERVER_PORT_N> send-proxy weight <WEIGHT_N>
-{% endraw %}{% endhighlight %}
+```
 
 
 Health Checks
@@ -109,7 +109,7 @@ to run checks and to check if the remote end replies with a string that starts w
 the standard message required by the SSH2 protocol.
 
 Overall we have the following configuration:
-{% highlight text %}{% raw %}
+```text
 
 listen ssh 0.0.0.0:{{ app.ports.ssh.active }}
     mode tcp
@@ -119,7 +119,7 @@ listen ssh 0.0.0.0:{{ app.ports.ssh.active }}
     ...
     server <SERVER_NAME_i> <SERVER_HOST_i>:<SERVER_PORT_i> check weight <WEIGHT_1>
 
-{% endraw %}{% endhighlight %}
+```
 
 Usages
 ======

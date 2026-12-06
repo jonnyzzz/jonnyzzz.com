@@ -11,7 +11,7 @@ It could have been a Skill.
 
 _Updated in November 2026 with more reflections._
 
-<img src="{{ site.url }}/images/my-software-could-have-been-a-skill.jpg"
+<img src="https://jonnyzzz.com/images/my-software-could-have-been-a-skill.jpg"
      alt="Software or a Skill deploying containers"
      style="display: block; width: 75%; margin: 0 auto;">
 
@@ -29,11 +29,11 @@ I looked for a simple solution to manage a few containers on a small box, but di
 my setup. I decided to tightly couple containers with Git/GitHub repositories, so a commit would rebuild
 and redeploy the container.
 That is how [Stevedore](https://github.com/jonnyzzz/stevedore) was born. I covered the story in the older posts:
-- [Stevedore: GitOps for your Raspberry Pi]({% post_url blog/2025-12-24-introducing-stevedore %})
-- [Under the Hood: How Stevedore Works]({% post_url blog/2025-12-24-stevedore-architecture %})
-- [Tutorial: Deploying Your First App with Stevedore]({% post_url blog/2025-12-24-getting-started-with-stevedore %})
-- [Production Notes: Deploying Stevedore on a Raspberry Pi]({% post_url blog/2026-01-01-production-raspberry-pi-deployment %})
-- [Stevedore DynDNS: Dynamic DNS and HTTPS for Your Homelab]({% post_url blog/2026-01-02-stevedore-dyndns %})
+- [Stevedore: GitOps for your Raspberry Pi](https://jonnyzzz.com/blog/2025/12/24/introducing-stevedore/)
+- [Under the Hood: How Stevedore Works](https://jonnyzzz.com/blog/2025/12/24/stevedore-architecture/)
+- [Tutorial: Deploying Your First App with Stevedore](https://jonnyzzz.com/blog/2025/12/24/getting-started-with-stevedore/)
+- [Production Notes: Deploying Stevedore on a Raspberry Pi](https://jonnyzzz.com/blog/2026/01/01/production-raspberry-pi-deployment/)
+- [Stevedore DynDNS: Dynamic DNS and HTTPS for Your Homelab](https://jonnyzzz.com/blog/2026/01/02/stevedore-dyndns/)
 
 Now I have my simplistic solution to run all the services I need. In this post, I want to reflect on the
 actual operation and usage of Stevedore and the services.
@@ -42,7 +42,7 @@ actual operation and usage of Stevedore and the services.
 
 I created Stevedore with AI Agents. I cannot remember how many of the commits were done by hand,
 most likely none. I instructed my agents to create a decent piece of software with enough integration tests
-and specifications. It was a part of my [holiday sprint]({% post_url blog/2025-01-06-holiday-sprint-with-ai %}).
+and specifications. It was a part of my [holiday sprint](https://jonnyzzz.com/blog/2025/01/06/holiday-sprint-with-ai/).
 
 The numbers from GitHub in November 2026: the repository was created on December 13, 2025, it has 139 commits,
 and it is about 400KB of Go code. 99 of these commits were made in the remaining two weeks of December. The last
@@ -52,7 +52,7 @@ change was in April 2026. It is a real project, with a self-update, a watchdog, 
 
 The actual usage was quite the same. I've been creating services and adding them to the system. And each
 service was created with AI, extensively with AI. For example, my LG TV management service, or
-[Roomtone]({% post_url blog/2026-01-03-roomtone-single-room-call %}), the single-room call for home.
+[Roomtone](https://jonnyzzz.com/blog/2026/01/03/roomtone-single-room-call/), the single-room call for home.
 All my services were added that way.
 
 All my deployments were made with AI Agents too. Apparently, I have never used Stevedore from the CLI for my routine
@@ -92,7 +92,7 @@ conventions: where the services live, how the containers are named, where the se
 a service is healthy. The AI Agent follows the steps and checks the logs. I still have
 to test the steps and keep them up to date. For more production solution, I'd put the skill to Git or GitHub.
 
-My [personal assistant]({% post_url blog/2026-07-19-personal-assistant-agent %}) started the same way --
+My [personal assistant](https://jonnyzzz.com/blog/2026/07/19/personal-assistant-agent/) started the same way --
 one prompt, the scripts came later, where they were useful.
 
 I still see the value of Stevedore. The GitOps polling and reconciliation run without anyone, a human or an agent,
@@ -103,16 +103,16 @@ and the human was never there.
 ## Reflections from November 2026
 
 By using Skills and AI-made services, we are moving the needle of abstractions. I describe what I need
-[in English]({% post_url blog/2026-01-27-coding-in-english-with-ai %}). AI Agents pick the implementation.
+[in English](https://jonnyzzz.com/blog/2026/01/27/coding-in-english-with-ai/). AI Agents pick the implementation.
 I no longer know
 most of the technical and implementation details of my services. I do not even control
 the programming languages behind them. In fact, most of the containers are using Python with uv inside Docker.
 
 I consider most of the services as
-[Disposable Software]({% post_url blog/2026-11-18-rewriting-cheaper-than-maintaining %}), where I need
+[Disposable Software](https://jonnyzzz.com/blog/2026/11/18/rewriting-cheaper-than-maintaining/), where I need
 it to work, and I can easily recreate it once needed. What I still keep are the requirements, the configuration,
 and the data. The implementation becomes the next abstraction, as I wrote in
-[Abstractions Are the Complexity?]({% post_url blog/2026-11-20-complexity-abstractions %})
+[Abstractions Are the Complexity?](https://jonnyzzz.com/blog/2026/11/20/complexity-abstractions/)
 
 ## Closing
 

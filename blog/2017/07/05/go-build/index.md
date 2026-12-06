@@ -31,7 +31,7 @@ dependencies.
 
 Finally, I created the following script. A still waiting for something better, and easier to use.
 
-{% highlight bash %}{% raw %}
+```bash
 #!/bin/bash
 
 cd "$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -81,7 +81,7 @@ if [[ ! "$(go version)" =~ "go${GOVERSION} " ]]; then
   echo "Failed to install required Go version. "
   exit 1
 fi
-{% endraw %}{% endhighlight %}
+```
 
 
 The script downloads Go binaries for Mac or Linux to a build folder. It does not update the folder if

@@ -13,7 +13,7 @@ our experience was getting in the way.
 We assume code is expensive. We design it so that someone can maintain it for years.
 What happens if writing it again becomes cheaper?
 
-<img src="{{ site.url }}/images/rewriting-cheaper-than-maintaining.jpg"
+<img src="https://jonnyzzz.com/images/rewriting-cheaper-than-maintaining.jpg"
      alt="Disposable software: maintain, or just rewrite?"
      style="display: block; width: 75%; margin: 0 auto;">
 
@@ -37,7 +37,7 @@ Was the architecture designed properly? Can another engineer understand and safe
 We started discussing frameworks, documentation, and the skills the next developer would need.
 That was our first instinct too
 
-I spent [22 years at JetBrains]({% post_url blog/2024-09-17-Eugene-20-years %}) building developer tools,
+I spent [22 years at JetBrains](https://jonnyzzz.com/blog/2024/09/17/Eugene-20-years/) building developer tools,
 creating products, and leading engineering teams.
 Much of that work was about helping people understand, maintain, and evolve software. This is how I've learned to think.
 
@@ -121,7 +121,7 @@ Users want an application that works today and can adapt when their needs change
 
 ## From Writing Code to Delivering Outcomes
 
-In January, I wrote about [coding in English with AI]({% post_url blog/2026-01-27-coding-in-english-with-ai %}).
+In January, I wrote about [coding in English with AI](https://jonnyzzz.com/blog/2026/01/27/coding-in-english-with-ai/).
 Recently I've seen a linter for English -- [stelint](https://serejke.github.io/stelint-site/).
 
 This is the next question for me. If AI Agents can implement, test, debug, and eventually regenerate applications,

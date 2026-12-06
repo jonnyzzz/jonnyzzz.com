@@ -20,14 +20,14 @@ An Empty Suspend function
 
 I have the following code snippet:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 suspend fun b() {}
-{% endraw %}{% endhighlight %}
+```
 
 Let's take a look to the bytecode from this method. For the experiment, I use Kotlin 1.1.1 with IntelliJ IDEA 2017.1.
 Results may depend on version. I use `javap -c` to generate those dumps
 
-{% highlight text %}{% raw %}
+```text
 
   public static final java.lang.Object b(kotlin.coroutines.experimental.Continuation<? super kotlin.Unit>);
     Code:
@@ -37,7 +37,7 @@ Results may depend on version. I use `javap -c` to generate those dumps
        6: getstatic     #25                 // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
        9: areturn
 
-{% endraw %}{% endhighlight %}
+```
 
 The interface `Continuation` is declared in the Kotlin standard library, see [documentation](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.coroutines.experimental/).
 It contains `context` and methods to complete continuation: `resume` and `resumeWithException`.
@@ -46,16 +46,16 @@ It contains `context` and methods to complete continuation: `resume` and `resume
 A Trivial Suspend function
 ===========================
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 suspend fun b2() {
   a()
   c()
 }
-{% endraw %}{% endhighlight %}
+```
 
 Here `a()` and `c()` are calls to ordinary Java methods, which were declared in Kotlin without the `suspend` keyword.
 
-{% highlight text %}{% raw %}
+```text
  public static final java.lang.Object b2(kotlin.coroutines.experimental.Continuation<? super kotlin.Unit>);
     Code:
        0: aload_0
@@ -65,25 +65,25 @@ Here `a()` and `c()` are calls to ordinary Java methods, which were declared in 
        9: invokestatic  #31                 // Method c:()V
       12: getstatic     #25                 // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
       15: areturn
-{% endraw %}{% endhighlight %}
+```
 
 As we see from this code, there is nothing special done to the method. The only return value and additional parameter were added.
 
 A suspend function with a suspend call
 ======================================
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 suspend fun b3() {
   a()
   b3()
   c()
 }
-{% endraw %}{% endhighlight %}
+```
 
 In this example, we call `b3()` suspend function from itself. Here `a()` and `c()` are calls to ordinary Java 
 methods, which were declared in Kotlin without `suspend` keyword. The generated code now looks way different.
 
-{% highlight text %}{% raw %}
+```text
   public static final java.lang.Object b3(kotlin.coroutines.experimental.Continuation<? super kotlin.Unit>);
     descriptor: (Lkotlin/coroutines/experimental/Continuation;)Ljava/lang/Object;
     Code:
@@ -98,14 +98,14 @@ methods, which were declared in Kotlin without `suspend` keyword. The generated 
       17: aconst_null
       18: invokevirtual #42                 // Method streams4/ZKt$b3$1.doResume:(Ljava/lang/Object;Ljava/lang/Throwable;)Ljava/lang/Object;
       21: areturn
-{% endraw %}{% endhighlight %}
+```
 
 Instead of having the method in-place, it now generates an inner class for the state-machine to implement the `suspend`.
 
 
 The class `streams4/ZKt$b3$1` is generated as follows
 
-{% highlight text %}{% raw %}
+```text
 final class streams4.ZKt$b3$1 extends kotlin.coroutines.experimental.jvm.internal.CoroutineImpl {
   public final java.lang.Object doResume(java.lang.Object, java.lang.Throwable);
     descriptor: (Ljava/lang/Object;Ljava/lang/Throwable;)Ljava/lang/Object;
@@ -160,7 +160,7 @@ final class streams4.ZKt$b3$1 extends kotlin.coroutines.experimental.jvm.interna
        3: invokespecial #58                 // Method kotlin/coroutines/experimental/jvm/internal/CoroutineImpl."<init>":(ILkotlin/coroutines/experimental/Continuation;)V
        6: return
 }
-{% endraw %}{% endhighlight %}
+```
 
 The implementation of `b3()` function is moved to a state machine anonymous object. The main method of 
 the inner object does a switch over states of the state machine.

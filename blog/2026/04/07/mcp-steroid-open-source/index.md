@@ -32,14 +32,14 @@ benchmarks, agents with MCP Steroid are 20-54% faster on tasks requiring semanti
 replacements show no improvement, which is expected.
 
 I wrote more about this framing in
-[Agentic Experience and Tools]({% post_url blog/2026-03-24-agentic-experience-and-tools %})
-and in the [original MCP Steroid post]({% post_url blog/2026-01-04-mcp-steroids-intellij %}).
+[Agentic Experience and Tools](https://jonnyzzz.com/blog/2026/03/24/agentic-experience-and-tools/)
+and in the [original MCP Steroid post](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/).
 
 ## How It Got Here
 
 I started MCP Steroid in December 2025 as a free-time experiment -- one engineer building a Bridge
 between AI Agents and IntelliJ's APIs. It was built with AI agents. The project uses MCP Steroid
-itself plus a [run-agent.sh]({% post_url blog/2026-02-06-run-agent-multi-agent-orchestration %})
+itself plus a [run-agent.sh](https://jonnyzzz.com/blog/2026/02/06/run-agent-multi-agent-orchestration/)
 swarm for development. The main effort went into evals and integration tests -- making sure agents
 actually succeed at real tasks, not just compile. MCP Steroid plugin learned from its one development too.
 
@@ -47,13 +47,13 @@ The codebase has 84 prompt markdown files -- 37% of production source by line co
 agents how to navigate IntelliJ APIs: the debugger, refactorings, inspections, test runners, VCS.
 Just like JetBrains IDEs make software developers more professional, these resources make AI agents
 more professional. There are integration tests for Claude Code, Codex, and Gemini, all
-[running in Docker]({% post_url blog/2026-02-21-testing-mcp-server-with-ai-agents %})
+[running in Docker](https://jonnyzzz.com/blog/2026/02/21/testing-mcp-server-with-ai-agents/)
 with full IDE containers.
 
 We validated that AI Agents can write and call Kotlin code to solve specific tasks with the help of IntelliJ.
 This is quality work
 and a real experiment with 1,690 commits over four months, not a rough prototype --
-see the [project assessment at 75 days]({% post_url blog/2026-02-23-mcp-steroid-project-assessment %})
+see the [project assessment at 75 days](https://jonnyzzz.com/blog/2026/02/23/mcp-steroid-project-assessment/)
 for the earlier snapshot.
 
 In March 2026, we agreed to move the project under JetBrains and start using it internally. The original source is at
@@ -73,7 +73,7 @@ and figure out how to solve your task. Then, turn it as a skill which uses the M
 Eval it.
 
 I've got a dedicated post about the
-[skill factory]({% post_url blog/2026-04-08-mcp-steroid-skill-factory %}) coming next --
+[skill factory](https://jonnyzzz.com/blog/2026/04/08/mcp-steroid-skill-factory/) coming next --
 with code examples, the two-phase workflow, and the enterprise angle. For now: think of it as the
 difference between giving an agent a tool and giving it a way to build its own tools.
 
@@ -117,9 +117,9 @@ With JetBrains infrastructure, support, and investment, I believe MCP Steroid wi
 sooner and enable AI Agents of any kind with the best tools human developers love in
 IntelliJ-based products.
 
-The [skill factory post]({% post_url blog/2026-04-08-mcp-steroid-skill-factory %}) is coming
+The [skill factory post](https://jonnyzzz.com/blog/2026/04/08/mcp-steroid-skill-factory/) is coming
 tomorrow. And if you're wondering what happens when the plugin ZIP exceeds 180 MB,
-[the 413 post]({% post_url blog/2026-04-17-intellij-plugin-hot-reload-413 %}) covers that.
+[the 413 post](https://jonnyzzz.com/blog/2026/04/17/intellij-plugin-hot-reload-413/) covers that.
 We're also opening a proof-of-concept program for
 companies that want to use MCP Steroid for their specific workflows. If that's interesting,
 reach out on [LinkedIn](https://www.linkedin.com/in/jonnyzzz/) or in the

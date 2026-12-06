@@ -33,7 +33,7 @@ Building Git Client
 Git client is easy to checkout and compile. I use the following
 snippet for that
 
-{% highlight bash %}{% raw %}
+```bash
   
 git_version=<a version of Git client to use>
 git_sources="/gitz/src/git-${git_version}"
@@ -54,15 +54,15 @@ echo '#!/bin/bash' > ${git_sh}
 echo "GIT_EXEC_PATH=${git_bin}/libexec/git-core PATH=${git_bin}/bin:\$PATH GITPERLLIB=${git_bin}/perl/blib/lib ${git_bin}/bin/git \"\$@\"" > ${git_sh}
 chmod a+rx ${git_sh}
 
-{% endraw %}
-{% endhighlight %}
+
+```
 
 The code above generates a starter script for Git client (e.g. `/git-1.7.2.sh`) 
 
 Git build also requires a set of packages to be installed on the OS (for my case on CentOS) 
 
-{% highlight bash %}
-{% raw %}
+```bash
+
 
 yum update -y
 yum groupinstall -y "Development tools"
@@ -73,8 +73,8 @@ yum install -y perl-ExtUtils-MakeMaker
 yum install -y curl-devel expat-devel gettext-devel openssl-devel zlib-devel
 yum clean all
 
-{% endraw %}
-{% endhighlight %}
+
+```
 
 Well, building Git client
 
@@ -130,13 +130,13 @@ Let's wrap Docker container call into a bash script than!
 
 First of I created a script like that (see [docker run docs](https://docs.docker.com/engine/reference/run/))
 
-{% highlight bash %}
-{% raw %}
+```bash
+
 
 docker run GIT_CLIENT_IMAGES $@
 
-{% endraw %}
-{% endhighlight %}
+
+```
 
 Well, it did not work, so I added volume with current directory: `-v $(pwd):/$(pwd)` and switched working 
 directory in Docker to it via `-w /$(pwd)`.  
@@ -177,8 +177,8 @@ Default container command prints the `git` script to STDOUT.
 
 The Git client setup bash script turned to be as follows:
 
-{% highlight bash %}
-{% raw %}
+```bash
+
 
 docker pull GIT_CLIENT_IMAGE
 docker run --rm GIT_CLIENT_IMAGE 2>/dev/null >git
@@ -190,8 +190,8 @@ GIT_VERSION=<a version of Git client to use>
 export GIT_VERSION
 
 #call integration tests
-{% endraw %}
-{% endhighlight %}
+
+```
 
 Wrapping Up
 -----------

@@ -12,15 +12,15 @@ Throughout the post series, we will together learn how to
 convert to Gradle Kotlin DSL faster and easier.
 
 New to Gradle Kotlin DSL? Take a look at the 
-[first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+[first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 for practical recommendations on migrating from Groovy to Kotlin
-build scripts. In the [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}),
+build scripts. In the [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/),
 we cover Kotlin tasks setup on Gradle Kotlin DSL scripts. 
 
 In that post, I'm proud to share my findings for the code
 reuse in Gradle: extensions, plugins,
 and `buildSrc` scripts. It will be the next chapter for the
-[Ad-hoc Plugins with Gradle]({% post_url blog/2018-08-07-ad-hoc-gradle %})
+[Ad-hoc Plugins with Gradle](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/)
 post, but we'll be using Gradle Kotlin DSL.
 
 ## Project Extensions
@@ -30,7 +30,7 @@ several micro-services, each uses the `Application` plugin to create an executab
 and `jib` plugin is used to generate Docker images.
 We reuse the code via a Gradle ad-hoc
 plugin to avoid duplicating scripts. 
-The [pattern]({% post_url blog/2018-08-07-ad-hoc-gradle %})
+The [pattern](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/)
 helps to reuse the same Gradle (Groovy) code, the usage of which
 for every micro-service is like:
 
@@ -76,7 +76,7 @@ Let's see how it works
 
 It is a [good practice](https://docs.gradle.org/current/userguide/organizing_gradle_projects.html#sec:build_sources)
 in Gradle to move utility classes or functions under the `buildSrc` project. 
-[Ad Hoc Plugins with Gradle]({% post_url blog/2018-08-07-ad-hoc-gradle %}) post
+[Ad Hoc Plugins with Gradle](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/) post
 describes for more ways of reusing code with Gradle.
 
 By the convention, Gradle checks the `buildSrc` folder for build sources project. The runtime classpath
@@ -126,10 +126,10 @@ Now it is the time to convert the Groovy Ad-Hoc plugin into Kotlin DSL under `bu
 
 My scripts were written in a Groovy as an ad-hoc plugin class in a parent project file. 
 For more details on that setup, please see the explanation in the
-[ad hoc Gradle plugins]({% post_url blog/2018-08-07-ad-hoc-gradle %}) post.
+[ad hoc Gradle plugins](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/) post.
 To start with the `buildSrc` folder, we move the plugin code into the `buildSrc` folder.
 Several conversions steps needed to turn Groovy script into Kotlin DSL. You may check out the
-[first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %}) of the series for
+[first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/) of the series for
 more insights. We'll have the following Kotlin code for it now:
 ```kotlin
 package theBuildSrcPackage
@@ -158,7 +158,7 @@ configure<MicroPluginSetup> {
 
 It is similar to what we have before. We apply the plugin first and pass the configuration of it
 as the second step. It is a good point to realize that we use a too long API to achieve the
-goal. Let's try to make the API more expressive and short. Check out my [talk](/talks#australia2019)
+goal. Let's try to make the API more expressive and short. Check out my [talk](https://jonnyzzz.com/talks#australia2019)
 on Expressive APIs in Kotlin for more hints. We do not need to repeat the intent to enable a
 Gradle plugin more than once. It means all other types and configuration parameters should be
 included implicitly. Let's add the following helper function for that:
@@ -185,7 +185,7 @@ team to deal with Gradle scripting faster.
 ## Conclusion
 
 In the post we've seen how to convert an 
-[ad-hoc plugin]({% post_url blog/2018-08-07-ad-hoc-gradle %})
+[ad-hoc plugin](https://jonnyzzz.com/blog/2018/08/07/ad-hoc-gradle/)
 to Gradle/Kotlin. It is easier to re-use Gradle code that way.
 
 [Kotlin](https://kotlinlang.org) as a statically typed programming language
@@ -198,6 +198,6 @@ nested lambda with receivers.
 
 I will cover more aspects in the coming posts, stay tuned!
 Check out the 
-- [first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %}) - First steps of the migration
-- [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}) - Kotlin tasks in Gradle Kotlin DSL,
-- [fourth post]({% post_url blog/2019-06-25-gradle-kotlin-migration-4 %}) - Groovy Closure and Kotlin DSL
+- [first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/) - First steps of the migration
+- [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/) - Kotlin tasks in Gradle Kotlin DSL,
+- [fourth post](https://jonnyzzz.com/blog/2019/06/25/gradle-kotlin-migration-4/) - Groovy Closure and Kotlin DSL

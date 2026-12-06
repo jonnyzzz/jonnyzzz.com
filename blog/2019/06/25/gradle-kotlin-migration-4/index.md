@@ -12,12 +12,12 @@ Throughout the post series, we will together learn how to
 convert to Gradle Kotlin DSL faster and easier.
 
 New to Gradle Kotlin DSL? Take a look at the 
-[first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+[first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 for practical recommendations on migrating from Groovy to Kotlin
-build scripts. In the [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}),
+build scripts. In the [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/),
 we cover Kotlin tasks setup on Gradle Kotlin DSL scripts. Few more findings of mine
 towards `buildSrc`, plugins and extensions are presented in the 
-[third post]({% post_url blog/2019-05-20-gradle-kotlin-migration-3 %}).
+[third post](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/).
 
 In that post, I'll share my findings for the
 migrating a Groovy Closure to Gradle Kotlin DSL. In that post
@@ -65,7 +65,7 @@ ext.dependency_okhttp(project)
 
 ## Gradle Kotlin DSL
 
-To follow the [one-by-one migration strategy]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+To follow the [one-by-one migration strategy](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 we need the way to call the same code from Kotlin DSL.
 I found the following code for it:
 ```kotlin
@@ -79,7 +79,7 @@ to `Closure<*>` with a cast to, say, `Function1<Project,*>` or something differe
 ## Moving ext to buildSrc and Kotlin
 
 The better place for all extensions in Kotlin (also in Groovy) is `buildSrc`.
-We've [covered it]({% post_url blog/2019-05-20-gradle-kotlin-migration-3 %}) in the
+We've [covered it](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/) in the
 previous post. Let's move the definition of the `dependency_okhttp` function into Kotlin code 
 and place the code under the `buildSrc` folder. For that, I created a Kotlin file and added the
 following function there:
@@ -153,7 +153,7 @@ Use the following syntax to access Kotlin declarations from Groovy:
 - Kotlin `companion object` --- use `TypeName.@Companion.functionName`
  
 You may find more details in the
-[JVM bytecode for Kotlin Object and Companion Object]({% post_url blog/2019-02-04-companion-and-object %})
+[JVM bytecode for Kotlin Object and Companion Object](https://jonnyzzz.com/blog/2019/02/04/companion-and-object/)
 declarations post. Frankly, I was happy to find the possibility to write `@Companion` in Groovy.
 
 ## Calling Kotlin from Groovy
@@ -175,7 +175,7 @@ ext {
 That code is stable, and it is unlikely to break if we change something code under `buildSrc`.
 The Kotlin version is easy to use from Kotlin DSL, and the Groovy version is only needed
 for the time of the migration from Gradle to Kotlin. We've covered the migration plan
-in the very [first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+in the very [first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 of this series. 
 
 ## Conclusion
@@ -193,6 +193,6 @@ nested lambda with receivers.
 
 I will cover more aspects in the coming posts, stay tuned!
 Check out the 
-- [first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %}) --- First steps of the migration
-- [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}) --- Kotlin tasks in Gradle Kotlin DSL,
-- [third post]({% post_url blog/2019-05-20-gradle-kotlin-migration-3 %}) --- a `buildSrc` project with Kotlin, ad-hoc plugins and extensions
+- [first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/) --- First steps of the migration
+- [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/) --- Kotlin tasks in Gradle Kotlin DSL,
+- [third post](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/) --- a `buildSrc` project with Kotlin, ad-hoc plugins and extensions

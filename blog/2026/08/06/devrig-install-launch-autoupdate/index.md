@@ -24,7 +24,7 @@ every one of those machines has to get there without you.
 
 We hit this wall with [`devrig`][devrig-doc], the CLI that bridges AI Agents to IntelliJ-family IDEs in
 [MCP Steroid][mcp-steroid]. When I wrote about `devrig` reaching
-[Level 3 autonomy]({% post_url blog/2026-06-02-devrig-mcp-steroid-level-3 %}), the honest "cons" list
+[Level 3 autonomy](https://jonnyzzz.com/blog/2026/06/02/devrig-mcp-steroid-level-3/), the honest "cons" list
 opened with this:
 
 > **JDK 25 is a hard requirement.** `devrig` doesn't bundle a JVM in 0.100; the host must provide

@@ -10,7 +10,7 @@ The most trivial [Kotlin/Native](https://kotlinlang.org/docs/reference/native-ov
 example of using `C` library
 
 Some time ago I stuck linking a C binary into an executable with 
-[___isOSVersionAtLeast is undefined]({% post_url blog/2018-05-16-link-error %}). 
+[___isOSVersionAtLeast is undefined](https://jonnyzzz.com/blog/2018/05/16/link-error/). 
 And thus I decided to simplify things to localize the problem. I will write 
 a dedicated post with the solution for `___isOSVersionAtLeast is undefined`. 
 
@@ -29,7 +29,7 @@ C Library
 ---------
 
 The `lib.h` file looks as follows
-{% highlight c %}{% raw %}
+```c
 #ifndef LIB2_H_INCLUDED
 #define LIB2_H_INCLUDED
 
@@ -43,19 +43,19 @@ int foo();
    }
 #endif
 #endif //LIB2_H_INCLUDED
-{% endraw %}{% endhighlight %}
+```
 
 The `extern "C"` block is not needed (unless you use C++) and left here 
 for [C++ compatibility](https://stackoverflow.com/questions/1041866/what-is-the-effect-of-extern-c-in-c).
 Thus you may shrink the file to `lib.h`:
-{% highlight c %}{% raw %}
+```c
 #ifndef LIB2_H_INCLUDED
 #define LIB2_H_INCLUDED
 
 int foo();
 
 #endif //LIB2_H_INCLUDED
-{% endraw %}{% endhighlight %}
+```
 
 [#include guards](https://stackoverflow.com/questions/1653958/why-are-ifndef-and-define-used-in-c-header-files)
 in your `.h` files are a standard ritual. They are necessary for multiple `.h` files projects. 
@@ -65,21 +65,21 @@ with Kotlin/Native `cinterop` tool import the function into Kotlin/Native.
 
 Let's create a `lib.c` for implementation for the `foo` function in C:
 
-{% highlight c %}{% raw %}
+```c
 #include "lib.h"
 
 int foo() {
   return 42;
 }
-{% endraw %}{% endhighlight %}
+```
 
 Now we compile the C sources into a C library. For that we call `gcc` to compile (and link)
 the `.c` sources into a C static library:
 
-{% highlight bash %}{% raw %}
+```bash
 gcc -c "-I$(pwd)" lib.c -o lib.o
 ar rcs lib.a lib.o
-{% endraw %}{% endhighlight %}
+```
 
 It will be a bit more complicated if you have several `.c` source files.
 
@@ -98,18 +98,18 @@ calling a `cinterop` tool.
 
 The `cinterop` tool uses the definition file for my library `lib.def`:
 
-{% highlight text %}{% raw %}
+```text
 headers = lib.h
-{% endraw %}{% endhighlight %}
+```
 
 The file helps to specify all necessary options for bigger libraries. 
 
 Not it is the time to call the `cinterop` with the following options:
 
-{% highlight bash %}{% raw %}
+```bash
 
 cinterop -def lib.def -compilerOpts "-I$(pwd)" -o lib.klib
-{% endraw %}{% endhighlight %}
+```
 
 The result is a `lib.klib` file. A Kotlin/Native library file. It contains Kotlin APIs for 
 our `lib.h`. It bridges C types and Kotlin/Native types (trivial `Int` in our case) and helps
@@ -128,18 +128,18 @@ Compiling with Kotlin/Native
 
 We need an entry point and Kotlin sources. I created the `main.kt` file for that
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 
 fun main(args: Array<String>) {
   val z = lib.foo()
   println("The foo() from lib.h returned $z")
 }
-{% endraw %}{% endhighlight %}
+```
 
 And I compile it with the following command
-{% highlight bash %}{% raw %}
+```bash
 konanc -l lib.klib main.kt -linkerOpts lib.a -o main.kexe
-{% endraw %}{% endhighlight %}
+```
 
 and run the `./main.kexe` to see the resulting text is being printed:
 

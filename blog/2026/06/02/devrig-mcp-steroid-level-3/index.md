@@ -17,7 +17,7 @@ no matter how many are open. If the right IDE is not running, `devrig` downloads
 And the agent's MCP config? `devrig install claude` writes it for you — and from then on `devrig mcp`
 connects to every running IDE that has the MCP Steroid plugin installed.
 
-![One devrig bridge connects your AI Agent to all running IDEs at once — and can start more]({{ site.url }}/images/posts/2026-06-02-devrig-bridge.svg)
+![One devrig bridge connects your AI Agent to all running IDEs at once — and can start more](https://jonnyzzz.com/images/posts/2026-06-02-devrig-bridge.svg)
 
 **This is what I call Level 3 of MCP Steroid:** the agent is no longer the customer of a manually
 configured environment. The environment configures itself for the agent.
@@ -88,7 +88,7 @@ stock IDE with no plugin installed — is planned for a future release.
 
 The current subcommand surface, straight from `devrig --help`:
 
-![devrig --help in iTerm2 with JetBrains Mono]({{ site.url }}/images/posts/2026-06-02-devrig-help.png)
+![devrig --help in iTerm2 with JetBrains Mono](https://jonnyzzz.com/images/posts/2026-06-02-devrig-help.png)
 
 The agent only ever sees `devrig mcp`. Everything else is for humans or CLI integrations, or for swarm scripts
 ([run-agent.sh][run-agent] and friends) orchestrating fleets. `devrig` ships without a bundled
@@ -102,7 +102,7 @@ We are going to automatically fetch the required runtime JDK in the next version
 For most users, the very first command they run is the one that wires `devrig` into their coding
 agent. It landed in 0.100 to close [issue #64][issue-64]:
 
-![devrig install claude in iTerm2 with JetBrains Mono]({{ site.url }}/images/posts/2026-06-02-devrig-install.png)
+![devrig install claude in iTerm2 with JetBrains Mono](https://jonnyzzz.com/images/posts/2026-06-02-devrig-install.png)
 
 Three flavors, all delegating to the agent's own CLI under the hood so the resulting config is
 exactly the one the agent itself expects:
@@ -130,7 +130,7 @@ the user actually has on their host is the one the agent will use, not whatever 
 Pop a few JetBrains IDEs open and run `devrig backend`. On my workstation right now, with one real
 IntelliJ open and one previously-downloaded managed Community sitting on disk:
 
-![devrig backend discovery in iTerm2 with JetBrains Mono]({{ site.url }}/images/posts/2026-06-02-devrig-backend.png)
+![devrig backend discovery in iTerm2 with JetBrains Mono](https://jonnyzzz.com/images/posts/2026-06-02-devrig-backend.png)
 
 Two paths feed that list:
 
@@ -164,7 +164,7 @@ Same scheme as above — `<slug>-<projectHash>` — applied per project per IDE 
 become two distinct exposed names. Windows route the same way (used by screenshots and
 window-targeted actions).
 
-![devrig project listing in iTerm2 with JetBrains Mono]({{ site.url }}/images/posts/2026-06-02-devrig-project.png)
+![devrig project listing in iTerm2 with JetBrains Mono](https://jonnyzzz.com/images/posts/2026-06-02-devrig-project.png)
 
 There is one subtlety worth knowing, and it is where the first follow-up to 0.100 landed. In 0.100, when
 the agent called `steroid_open_project`, `devrig` *guessed* the target IDE — any running *managed*
@@ -185,7 +185,7 @@ The biggest jump from Level 2 to Level 3. `devrig backend download` (no id) list
 available, *and* declares which IDEs are compatible with the plugin version that ships in this
 build of `devrig`:
 
-![devrig backend download list in iTerm2 with JetBrains Mono]({{ site.url }}/images/posts/2026-06-02-devrig-backend-download.png)
+![devrig backend download list in iTerm2 with JetBrains Mono](https://jonnyzzz.com/images/posts/2026-06-02-devrig-backend-download.png)
 
 A few interesting things here:
 
@@ -361,7 +361,7 @@ I have been writing about [Agentic Experience and Tools][aet-post] as the discip
 products with the AI Agent as the *user*, not as a feature bolted onto a human-facing UI. MCP
 Steroid is that bet, and it has a deliberate arc:
 
-![MCP Steroid's arc — the in-IDE plugin, then devrig the bridge, then remote IDE fleets]({{ site.url }}/images/posts/2026-06-02-mcp-steroid-arc.svg)
+![MCP Steroid's arc — the in-IDE plugin, then devrig the bridge, then remote IDE fleets](https://jonnyzzz.com/images/posts/2026-06-02-mcp-steroid-arc.svg)
 
 The plugin came first: hand the agent the **full** IntelliJ runtime instead of a curated tool menu.
 `devrig` is the next move — wrap that capability in one stdio bridge so the agent reaches *every*
@@ -387,9 +387,9 @@ one is yours.
 [e2e-test]: https://github.com/jonnyzzz/mcp-steroid/blob/main/test-integration/src/test/kotlin/com/jonnyzzz/mcpSteroid/integration/tests/DevrigManagedBackendAgentE2ETest.kt
 [devrig-doc]: https://mcp-steroid.jonnyzzz.com/docs/devrig/
 [keycloak]: https://github.com/keycloak/keycloak
-[original]: {% post_url blog/2026-01-04-mcp-steroids-intellij %}
-[aet-post]: {% post_url blog/2026-03-24-agentic-experience-and-tools %}
-[run-agent]: {% post_url blog/2026-03-17-run-agent-v2-release %}
+[original]: https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/
+[aet-post]: https://jonnyzzz.com/blog/2026/03/24/agentic-experience-and-tools/
+[run-agent]: https://jonnyzzz.com/blog/2026/03/17/run-agent-v2-release/
 [mcp-transports]: https://modelcontextprotocol.io/specification/2025-03-26/basic/transports
 [mcp-stats]: https://www.digitalapplied.com/blog/mcp-adoption-statistics-2026-model-context-protocol
 [swarmia]: https://www.swarmia.com/blog/five-levels-ai-agent-autonomy/

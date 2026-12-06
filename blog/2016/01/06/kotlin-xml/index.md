@@ -17,7 +17,7 @@ In Kotlin I used
 to achieve better readability, avoid explicit type names for serialization/deserialization rules.
 
 Let's consider an example. Say you have an XML:
-{% highlight xml %}{% raw %}
+```xml
 <project>
   <settings type="q">
      <name>Foo</name>
@@ -28,13 +28,13 @@ Let's consider an example. Say you have an XML:
      <key>C</key>   
   </keys>
 </project>
-{% endraw %}{% endhighlight %}
+```
 
 
 Thanks to the [kotlin.xml.bind](https://github.com/jonnyzzz/kotlin.xml.bind), you may 
 parse it with the following DSL in Kotlin:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 class Project {
   var type by JXML / XAttribute("type")
   var name by JXML / "name" / XText
@@ -42,7 +42,7 @@ class Project {
   var any by JXML / "parameters" / XAnyElements / XSub(Sub::class.java)
   var unknownElements by JXML / XUnknown
 }
-{% endraw %}{% endhighlight %}
+```
 
 Kotlin compiler infers types for properties, so one should not write types at all. 
 In the example above `type` and `name` properties are `String?`, 
@@ -78,7 +78,7 @@ For tests I created yet another DSL to generate XML easily.
 You may find more details in [kotlin.xml.dsl](https://github.com/jonnyzzz/kotlin.xml.dsl) on GitHub. 
 This is an example of unit test
 
-{% highlight xml %}{% raw %}
+```xml
 @Test
 public fun test_read_any_element_does_not_include_parsed() {
   class Data {
@@ -100,7 +100,7 @@ public fun test_read_any_element_does_not_include_parsed() {
   Assert.assertEquals(d.Z?.get(0)?.name, "z")
   Assert.assertEquals(d.Z?.get(1)?.name, "p")
 }
-{% endraw %}{% endhighlight %}
+```
 
 I use [Gradle](https://gradle.org/) as project model now. 
 Artifacts are deployed to [Bintray](https://bintray.com/jonnyzzz/maven)

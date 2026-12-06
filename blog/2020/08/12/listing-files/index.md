@@ -111,7 +111,7 @@ the `Files.walkFileTree` API does not give any sensible performance win.
 Quick CPU profile in [IntelliJ IDEA](https://www.jetbrains.com/help/idea/cpu-profiler.html)
 shown the most of the time it was spending calling the `lstat` POSIX function:
 
-![CPU Profiles Samples]({{ site.real_url }}/images/posts/2020-08-12-java-lstat.png)
+![CPU Profiles Samples](https://jonnyzzz.com/images/posts/2020-08-12-java-lstat.png)
 
 It started to look a native approach that uses another native APIs would work better.
 
@@ -373,7 +373,7 @@ to list all my files that way.
 A quick [profiling in CLion](https://blog.jetbrains.com/clion/2018/10/clion-2018-3-eap-profiler-multiline-todo/)
 show that the most of the work is done in the kernel, in the `getattrlistbulk` call.
 
-![CPU Profiles Samples]({{ site.real_url }}/images/posts/2020-08-12-getattrsbulk.png)
+![CPU Profiles Samples](https://jonnyzzz.com/images/posts/2020-08-12-getattrsbulk.png)
 
 # FTS API
 

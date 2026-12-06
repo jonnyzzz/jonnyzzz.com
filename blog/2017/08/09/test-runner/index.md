@@ -29,7 +29,7 @@ a failure from success. That is necessary to be able to run every test and only 
 
 Finally, I created the following test runner:
 
-{% highlight bash %}{% raw %}
+```bash
 #!/bin/bash
 set -e -x -u
 cd "$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -49,7 +49,7 @@ for TEST in tests/* ; do
 done
 
 echo " ${TC}[testSuiteFinished name='integration-tests'] "
-{% endraw %}{% endhighlight %}
+```
 
 
 By the time, I'm still uncertain, if I need to use this one. Or, maybe I should switch to `go test` in the future. 
@@ -67,4 +67,4 @@ necessary KV state too. The whole approach makes it simpler to write tests.
 I'm able to run all of my tests from [Gogland](https://www.jetbrains.com/go/). 
 The test assumes Consul is running by checking a particular file under the `GOPATH`. 
 There is a setup bash script that downloads and starts Consul dev server both for development and continuous integration. 
-I extended the [bash script]({% post_url blog/2017-07-05-go-build %}) for that.
+I extended the [bash script](https://jonnyzzz.com/blog/2017/07/05/go-build/) for that.

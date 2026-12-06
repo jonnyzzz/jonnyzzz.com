@@ -39,13 +39,13 @@ for non-empty path, or to use the base `root_resource_id` instead, for the empty
 
 In a pseudo-code the problem looks as follows:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
   if (root_path == "") {
     root_resource_id
   } else { 
     (resource "aws_api_gateway_resource").id
   }
-{% endraw %}{% endhighlight %}
+```
 
 ## A Condition Implementation
 
@@ -60,7 +60,7 @@ aka `condition ? foo : bar`, which helps me to extract the right resource ID at 
 The overall condition for a resource did not look trivial. I decided to extract it as a dedicated module
 from the very beginning. That is what I created:
 
-{% highlight text %}{% raw %}
+```text
 variable "api_gateway_id" {}
 variable "parent_resource_id" {}
 
@@ -85,7 +85,7 @@ output "handler_id" {
   }"
 }
 
-{% endraw %}{% endhighlight %}
+```
 
 I do several tricks in that module. The first trick is to set `count` for `aws_api_gateway_resource`
 to zero when I need no resource created. Otherwise, I put `count = 1`, which is the default.
@@ -98,7 +98,7 @@ either the created ID or the `parent_resource_id` parameter.
 You may want to ask, why is it so complicated, me too. I started with the more 
 trivial variant of the second condition: 
 
-{% highlight text %}{% raw %}
+```text
 output "handler_id" {
   value = "${
     var.path_part == ""
@@ -107,7 +107,7 @@ output "handler_id" {
   }"
 }
 
-{% endraw %}{% endhighlight %}
+```
 
 And then, I found out that Terraform computes both expressions in the ternary
 expression. It differs from the semantics we got used from C-like languages. And so, 
@@ -124,14 +124,14 @@ I was speaking with a colleague on that, and realized, the code can be simplifie
 Instead of the conditional operator, 
 now I join two lists and pick the first element:
 
-{% highlight text %}{% raw %}
+```text
 output "handler_id" {
   value = "${
     element(concat(aws_api_gateway_resource.handler.*.id, list(root_resource_id)), 0) 
   }"
 }
 
-{% endraw %}{% endhighlight %}
+```
 
 The `aws_api_gateway_resource.handler.*.id` gives me an empty list if `count = 0`.
 That works the same way, but better and shorter. We have only one real condition in 

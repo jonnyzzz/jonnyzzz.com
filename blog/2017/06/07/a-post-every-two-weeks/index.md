@@ -29,7 +29,7 @@ In average it takes 3-4 evenings for a post to be ready to go. I like to leave a
 in a draft for some time. Fresh re-read always helps to improve.
  
 I use Git repository and Markdown to store all my posts. There is the older post with
-more [info]({% post_url blog/2015-11-22-MoveMoveMove %}) on the technical part of the process.
+more [info](https://jonnyzzz.com/blog/2015/11/22/MoveMoveMove/) on the technical part of the process.
 
 Channels
 ========
@@ -54,14 +54,14 @@ I installed the FeedBurner feed on April, 15-th 2017. All RSS Feed readers of th
 were kindly asked to switch to another RSS Feed URL. It was not possible to implement
 good tracking without altering the URL for this static blog.
 
-![Feedburner]({{ site.real_url }}/images/posts/2017-06-07-feedburner.png)
+![Feedburner](https://jonnyzzz.com/images/posts/2017-06-07-feedburner.png)
 
 Analytics
 =========
 
 The site has Google Analytics. Let me show what I have out of the analytics. 
 
-![Google Analytics]({{ site.real_url }}/images/posts/2017-06-07-analytics3.png)
+![Google Analytics](https://jonnyzzz.com/images/posts/2017-06-07-analytics3.png)
 
 That is +37% in sessions, and +58% in users. 
 

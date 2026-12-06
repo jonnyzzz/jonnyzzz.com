@@ -102,7 +102,7 @@ and create our first `curl` application in Windows.
 
 Let's create the file `curl.kt` with the following contents:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 import libcurl.*
 import kotlinx.cinterop.*
 
@@ -118,7 +118,7 @@ fun main(args: Array<String>) {
         curl_easy_cleanup(curl)
     }
 }
-{% endraw %}{% endhighlight %}
+```
 
 Now we call the command to build the executable with Kotlin/Native:
 ```

@@ -8,16 +8,16 @@
 
 I wanted my AI Agent to act like a real teammate inside IntelliJ: open a project, run inspections, click through dialogs, and keep enough context to avoid guessing. Text-only tools were not enough. So I built **[MCP Steroid](https://mcp-steroid.jonnyzzz.com/)**.
 
-![MCP Steroid logo]({{ site.url }}/images/mcp-steroid-logo.png)
+![MCP Steroid logo](https://jonnyzzz.com/images/mcp-steroid-logo.png)
 
 The project grew to 253 commits over a month of intense holiday hacking. It started as a simple Kotlin script executor and evolved into a full MCP server with vision, OCR, and human review gates.
 
 ## Series: Holiday Sprint with AI
 
-- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex]({% post_url blog/2025-01-06-holiday-sprint-with-ai %})
-- [MCP Steroid: An IntelliJ MCP Server with Vision]({% post_url blog/2026-01-04-mcp-steroids-intellij %})
-- [Plugin Hot Reload: A Faster IntelliJ Dev Loop]({% post_url blog/2026-01-05-intellij-plugin-hot-reload %})
-- [Roomtone: A Single-Room Call for Home]({% post_url blog/2026-01-03-roomtone-single-room-call %})
+- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex](https://jonnyzzz.com/blog/2025/01/06/holiday-sprint-with-ai/)
+- [MCP Steroid: An IntelliJ MCP Server with Vision](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/)
+- [Plugin Hot Reload: A Faster IntelliJ Dev Loop](https://jonnyzzz.com/blog/2026/01/05/intellij-plugin-hot-reload/)
+- [Roomtone: A Single-Room Call for Home](https://jonnyzzz.com/blog/2026/01/03/roomtone-single-room-call/)
 
 ## The MCP Server Inside IntelliJ
 
@@ -178,7 +178,7 @@ end-to-end, including a full execute→feedback→execute cycle.
 ## The Bigger Picture
 
 MCP Steroid is part of my AI-assisted development setup, running 
-alongside [Stevedore]({% post_url blog/2025-12-24-introducing-stevedore %}) deployments 
+alongside [Stevedore](https://jonnyzzz.com/blog/2025/12/24/introducing-stevedore/) deployments 
 on my homelab infrastructure.
 
 The goal is to make the IDE a first-class tool for AI Agents—not just a text editor they talk to, 

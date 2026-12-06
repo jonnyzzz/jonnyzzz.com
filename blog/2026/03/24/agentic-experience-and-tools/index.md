@@ -9,11 +9,11 @@
 > AI Agents can think. They cannot always act. I build the **bridges** between
 > agent intelligence and the real-world tools that agents cannot reach.
 
-![Agentic Experience and Tools]({{ site.url }}/images/agentic-experience-and-tools.png)
+![Agentic Experience and Tools](https://jonnyzzz.com/images/agentic-experience-and-tools.png)
 
 I have spent twenty+ years at [JetBrains](https://jetbrains.com) making software developers more
 productive. I started [IDE Services](https://www.jetbrains.com/ide-services/) from zero, grew 
-it to 500+ enterprise customers, and handed it to the team. I have given fifty-plus [talks](/talks) on developer
+it to 500+ enterprise customers, and handed it to the team. I have given fifty-plus [talks](https://jonnyzzz.com/talks) on developer
 tooling around the world. **I am a founder** -- I create products, take them
 from inception to stable results, and move on to the next thing. That is
 what drives me.
@@ -154,7 +154,7 @@ The agents are capable.
 
 [mcp-steroid]: https://mcp-steroid.jonnyzzz.com/
 [run-agent]: https://run-agent.jonnyzzz.com/
-[rlm]: {% post_url blog/2026-01-05-rlm-multi-agent-orchestration %}
-[cli-post]: {% post_url blog/2026-02-20-cli-tools-for-ai-agents %}
+[rlm]: https://jonnyzzz.com/blog/2026/01/05/rlm-multi-agent-orchestration/
+[cli-post]: https://jonnyzzz.com/blog/2026/02/20/cli-tools-for-ai-agents/
 [linkedin]: https://www.linkedin.com/in/jonnyzzz/
 [x]: https://x.com/jonnyzzz

@@ -18,7 +18,7 @@ I found an easy way to make Gradle download dependencies and run a script.
 This makes the scripting done with groovy too.
 
 Here goes an example to run an Amazon API and wrap it as Gradle task:
-{% highlight groovy %}{% raw %}
+```groovy
 buildscript {
   repositories {
     jcenter();
@@ -38,7 +38,7 @@ task runScriptForAmazon << {
   def s3client = new AmazonS3Client(new ProfileCredentialsProvider())
   println "Working with endpoint: $s3client.endpoint"
 }
-{% endraw %}{% endhighlight %}
+```
 
 The only trick here is that Gradle includes all script dependencies into classpath 
 where tasks are loaded and executed. 

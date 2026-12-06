@@ -26,17 +26,17 @@ Fetching data in the console can be done simply too. I use [curl](https://curl.h
 
 The finally, to prepare the data, I use to following snipped
 
-{% highlight text %}{% raw %}
+```text
  
 curl -s http://gh-prod-blue-backend-01/~api/manage/metrics | \
   jq --raw-output \
   '[ .block[] |  { key: .id, value : .counters."outbound-traffic"  } ] | del (.[] | select(.value == null ) ) | from_entries '  
    
-{% endraw %}{% endhighlight %}
+```
 
 The output from the tool was like the following
 
-{% highlight js %}{% raw %}
+```js
 {
   "entity-name-1": 39090,
   "entity-name-2": 5533,
@@ -45,7 +45,7 @@ The output from the tool was like the following
   "entity-name-N": 7235017
 }
 
-{% endraw %}{% endhighlight %}
+```
 
 
 That is the data to feed into a words/tags cloud generator.
@@ -61,7 +61,7 @@ to my need in [PyCharm](https://www.jetbrains.com/pycharm/).
 
 That is the snipped I finally did
 
-{% highlight python %}{% raw %}
+```python
 
 import json
 import math
@@ -100,7 +100,7 @@ plt.imshow(wordcloud, interpolation="bilinear")
 plt.axis("off")
 plt.show()
 
-{% endraw %}{% endhighlight %}
+```
 
 
 Conclusion
@@ -108,6 +108,6 @@ Conclusion
 
 I'm happy I came across several amazing tools, and it turned to be easy and fun to generate some analytics 'reports' like that:
 
-![Marvell characters cloud]({{ site.real_url }}/images/posts/2017-05-10-tags-cloud-from-analytics.png)
+![Marvell characters cloud](https://jonnyzzz.com/images/posts/2017-05-10-tags-cloud-from-analytics.png)
 
 I use Marvell character names instead of real names :)

@@ -243,11 +243,11 @@ different security groups and WAF rules. It helps to avoid duplicates
 in the deployment code. Should something change in the company infrastructure,
 we could easily change only one file in the deployments code to replicate it.
 
-Do you use WAF? Check out [the previous post]({% post_url blog/2019-03-26-terraform-cloudfront-sg %})
+Do you use WAF? Check out [the previous post](https://jonnyzzz.com/blog/2019/03/26/terraform-cloudfront-sg/)
 to see how to configure a Security Group to allow access only from
 CloudFront IP addresses.
 Sometimes, one needs a `if` statement in Terraform. We discuss
-[the workaround]({% post_url blog/2018-07-23-terraform-if %}) in an older post too.
+[the workaround](https://jonnyzzz.com/blog/2018/07/23/terraform-if/) in an older post too.
  
 I code Terraform scripts in
 [IntelliJ IDEA](https://jetbrains.com/idea) with

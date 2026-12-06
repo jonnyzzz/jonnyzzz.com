@@ -18,7 +18,7 @@ supported well in IDEs.
 
 I'll show how to create a decent IDE support for Log4j configuration files
 *without* writing an IDE plugin at all. We illustrate 
-how [The DSL Way]({% post_url blog/2016-09-02-dsl-building %}) is applied here.
+how [The DSL Way](https://jonnyzzz.com/blog/2016/09/02/dsl-building/) is applied here.
 
 
 The Basic Assumptions
@@ -37,7 +37,7 @@ The Original Language
 
 A configuration of a Log4j loggers looks like this:
 
-{% highlight properties %}{% raw %} 
+```properties 
  log4j.rootLogger=ERROR,stdout
  log4j.logger.corp.mega=INFO
  # meaningful comment goes here
@@ -45,7 +45,7 @@ A configuration of a Log4j loggers looks like this:
  log4j.appender.stdout=org.apache.log4j.ConsoleAppender
  log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
  log4j.appender.stdout.layout.ConversionPattern=%p\t%d{ISO8601}\t%r\t%c\t[%t]\t%m%n
-{% endraw %}{% endhighlight %}
+```
 
 
 A Transformation
@@ -65,7 +65,7 @@ Log4j .properties & \xrightarrow{\mbox{generate}} & Generated Code & \xrightarro
 \end{equation}
 $$
 
-See [The DSL Way]({% post_url blog/2016-09-02-dsl-building %}) post for more details on the approach
+See [The DSL Way](https://jonnyzzz.com/blog/2016/09/02/dsl-building/) post for more details on the approach
 
 The implementation of \\(generate\\) and \\(execute\\) transitions is an engineering task of average complexity.
 Below I focus mostly on a creativity part -- on a build of a DSL API that provides good readability, refactoring 
@@ -95,7 +95,7 @@ As a starting point we need an entry function `log4j`, a builder interface `Log4
 two methods `comment` and `param`. `Log4JBase` is added here for compatibility with future
 code samples.
 
-{% highlight kotlin %}{% raw %} 
+```kotlin 
 interface Log4JBase {
   fun comment(text: String)
   fun param(name: String, value: String)
@@ -105,14 +105,14 @@ interface Log4J: Log4JBase
 
 fun log4j(builder: Log4J.() -> Unit) 
 
-{% endraw %}{% endhighlight %}
+```
 
 Please follow to [Kotlin](https://kotlinlang.org) documentation for better understanting 
 of the code above. 
 
 This allows us to \\(generate\\) the following Kotlin code for a Logger configurations
 
-{% highlight kotlin %}{% raw %}
+```kotlin
  log4j {
   param("log4j.rootLogger", "ERROR,stdout")
   param("log4j.logger.corp.mega", "INFO")
@@ -122,7 +122,7 @@ This allows us to \\(generate\\) the following Kotlin code for a Logger configur
   param("log4j.appender.stdout.layout", "org.apache.log4j.PatternLayout")
   param("log4j.appender.stdout.layout.ConversionPattern", "%p\t%d{ISO8601}\t%r\t%c\t[%t]\t%m%n")
  }
-{% endraw %}{% endhighlight %}
+```
 
 At that point we have a trivial DSL. Next we will be improving it. There is still no support 
 for semantic checks or model. We now have all Kotlin language features opened for crafting 
@@ -145,32 +145,32 @@ Finally, one may misprint the name of it.
 Let's replace it with an explicit call. For an 
 [extension property](https://kotlinlang.org/docs/reference/extensions.html) in Kotlin is used
   
-{% highlight kotlin %}{% raw %}
+```kotlin
 var Log4J.rootLogger : String
   set(value: String) = param("log4j.rootLogger", value)
   get() = throw Error("Read API is not implemented")
-{% endraw %}{% endhighlight %}
+```
 
 Now the improved part is 
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 log4j {
   rootLogger = "stdout"
 
   //instead of
   param("log4j.rootLogger", "stdout")
 }
-{% endraw %}{% endhighlight %}
+```
 
 Step 2. Builders for Appenders
 ==============================
 
 Let's take a look on the code 
-{% highlight kotlin %}{% raw %}
+```kotlin
   param("log4j.appender.stdout", "org.apache.log4j.ConsoleAppender")
   param("log4j.appender.stdout.layout", "org.apache.log4j.PatternLayout")
   param("log4j.appender.stdout.layout.ConversionPattern", "%p\t%d{ISO8601}\t%r\t%c\t[%t]\t%m%n")
-{% endraw %}{% endhighlight %}
+```
 
 Log4j uses a key name encoding to achieve the goal. This requires one to re-type similar strings 
 on and one. This may be a source of typos. From the other hand, this can be hard to read.
@@ -178,7 +178,7 @@ Let's avoid constant repeating strings and make those lines more expressive. For
 the following [extension methods](https://kotlinlang.org/docs/reference/extensions.html) in the 
 \\(DSL Library\\).
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 fun Log4J.appender(name : String, type : String, builder : Log4JAppender.() -> Unit)
            
 interface Log4JAppender : Log4JBase {
@@ -186,10 +186,10 @@ interface Log4JAppender : Log4JBase {
 }
 
 interface Log4JLayout : Log4JBase 
-{% endraw %}{% endhighlight %}
+```
 
 And this allows us to tune the \\(generator\\) to have the following Kotlin code
-{% highlight kotlin %}{% raw %}
+```kotlin
 
 //use this
 appender("stdout", "org.apache.log4j.ConsoleAppender") {
@@ -203,23 +203,23 @@ param("log4j.appender.stdout", "org.apache.log4j.ConsoleAppender")
 param("log4j.appender.stdout.layout", "org.apache.log4j.PatternLayout")
 param("log4j.appender.stdout.layout.ConversionPattern",             
    
-{% endraw %}{% endhighlight %}
+```
 
 Step 3. Builder for Loggers
 ===========================
 
 Let's simplify the rest of Log4j configuration code. Consider the following code 
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 rootLogger = "ERROR,stdout"
 param("log4j.logger.corp.mega", "INFO")
 param("log4j.additivity.corp.mega", "false")
-{% endraw %}{% endhighlight %}
+```
 
 Here we refer to a logger called `stdout` by typing it's name as a string. There are several keys used to encode
 the logger. Let's normalize values and improve readability by spliting appender binging and level.
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 interface Log4JLogger : Log4JBase {
   var additivity : Boolean?
   var level : Log4JLevel?
@@ -229,11 +229,11 @@ interface Log4JLogger : Log4JBase {
 fun Log4J.logger(category: String, builder : Log4JLogger.() -> Unit)
 
 fun Log4J.rootLogger(builder : Log4JLogger.() -> Unit)
-{% endraw %}{% endhighlight %}
+```
 
 
 Now the generated code would look like that
-{% highlight kotlin %}{% raw %}
+```kotlin
 rootLogger {
   level = ERROR
   appenders += "stdout"
@@ -243,7 +243,7 @@ logger("corp.mega") {
   additivity = false
   level = INFO
 }
-{% endraw %}{% endhighlight %}
+```
 
 Now one can specify parameters explicitly. And it reads way better.
 
@@ -292,7 +292,7 @@ Outcome
 
 This is a DSL for Log4j configurations usage example
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 log4j {
   val stdout = appender<ConsoleAppender>("stdout") {
     layout<PatternLayout> {
@@ -314,7 +314,7 @@ log4j {
     appenders += stdout
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 Creating a DSL is a iterative process. It is strongly dependent on subjective things like 'readability' 
 or 'good looking'. Different DSLs are possible. And the way they are created depends on one's taste.
@@ -330,9 +330,9 @@ The \\(generator\\) and \\(execution\\) parts implementation details are left un
 for details in the comments.
 
 The DSL we created illustrates how once can turn a IDE language support problem 
-into [The DSL Way]({% post_url blog/2016-09-02-dsl-building %}) approach.
+into [The DSL Way](https://jonnyzzz.com/blog/2016/09/02/dsl-building/) approach.
 
 You may have a look (or contribute) to the project sources on [my GitHub](https://github.com/jonnyzzz/Log4j2DSL)
 
-You may follow to [this post]( {% post_url blog/2016-03-08-gradle-for-dsl %}) for details on how to create 
+You may follow to [this post]( /blog/2016/03/08/gradle-for-dsl/) for details on how to create 
 a zero-configuration package for such DSLs and for The DSL Way approach.

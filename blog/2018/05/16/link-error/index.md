@@ -36,4 +36,4 @@ Kudos Nikolay!
 I should have compiled the curl with `10.13` as min version for Mac. I did that by setting
 `CFLAGS` environment variable to `-mmacosx-version-min=10.13` for `./configure` and `make` commands.  
 
-Continue reading the [next part of the investigation]({% post_url blog/2018-06-05-link-error-2 %})
+Continue reading the [next part of the investigation](https://jonnyzzz.com/blog/2018/06/05/link-error-2/)

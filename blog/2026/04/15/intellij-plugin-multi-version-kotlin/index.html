@@ -824,7 +824,7 @@ per Gradle invocation and IDEA only sees one set of source roots at a time.</p>
 
 <p>The intellij-rust plugin used a similar per-version properties file pattern:
 <code class="language-plaintext highlighter-rouge">gradle-252.properties</code>, <code class="language-plaintext highlighter-rouge">gradle-253.properties</code>, etc., with CI passing
-<code class="language-plaintext highlighter-rouge">-PplatformVersion=$</code> to select among them.</p>
+<code class="language-plaintext highlighter-rouge">-PplatformVersion=${{ matrix.platform-version }}</code> to select among them.</p>
 
 <hr />
 

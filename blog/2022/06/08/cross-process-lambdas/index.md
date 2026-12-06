@@ -109,7 +109,7 @@ The very first approach is to check if a generated lambda class
 has a default constructor. We could use the constructor to create
 an instance of that lambda in the second JVM process.
 
-![Test Run Result: Lambda constructors]({{ site.real_url }}/images/posts/2022-06-08-lambda-ctor.png)
+![Test Run Result: Lambda constructors](https://jonnyzzz.com/images/posts/2022-06-08-lambda-ctor.png)
 
 Lambdas in Kotlin and in Java do not have default constructors, 
 that is hot hard to check via an example application. Apparently, there is
@@ -165,7 +165,7 @@ val reloaded = bytes.inputStream().use { bis ->
 
 Now it's time to run all the experiments and see the outcomes:
 
-![Test Run Result: Lambda constructors]({{ site.real_url }}/images/posts/2022-06-08-lambda-serialized.png)
+![Test Run Result: Lambda constructors](https://jonnyzzz.com/images/posts/2022-06-08-lambda-serialized.png)
 
 We see the following from the [tests](https://github.com/jonnyzzz/serialized-lambda):
 - Java's lambdas are serializable when the respective functional interface implements `java.io.Serializable`

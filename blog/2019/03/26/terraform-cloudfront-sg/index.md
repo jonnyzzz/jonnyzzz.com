@@ -119,7 +119,7 @@ resource "aws_security_group" "cloudfront" {
 
 Terraform creates `count` resources for us, for every resource,
 the `count.index` expression returns the current index (from 0 to `count - 1`).
-In [the corner case]({% post_url blog/2018-07-23-terraform-if %}), when `count = 0`, it does not
+In [the corner case](https://jonnyzzz.com/blog/2018/07/23/terraform-if/), when `count = 0`, it does not
 create resources at all.
 
 We need to create `count = length(local.chunks_v4)` Security Groups.
@@ -133,5 +133,5 @@ to allow incoming traffic only from CloudFront IP addresses. We made Terraform t
 and maintain several Security Groups to overcome the limits.
 
 You may also want to read my previous post on how to implement
-[an If Statement]({% post_url blog/2018-07-23-terraform-if %})
+[an If Statement](https://jonnyzzz.com/blog/2018/07/23/terraform-if/)
 analog in Terraform.

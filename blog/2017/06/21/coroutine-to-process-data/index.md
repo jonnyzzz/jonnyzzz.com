@@ -13,11 +13,11 @@ coroutines that are used to process streams in a server-side Java application.
 There is an existing code that writes the output to a given `OutputStream` object. 
 One may write it in Java as:
 
-{% highlight java %}{% raw %}
+```java
 interface ExistingService {
   void callExistingCode(OutputStream resultOutput)
 }
-{% endraw %}{% endhighlight %}
+```
 
 We need to intercept the output that is bing written by the `#callExistingCode` function. 
 
@@ -33,9 +33,9 @@ Problem Statement
 =================
 Suppose the `ExistingService` writes output in the following format:
 
-{% highlight text %}{% raw %}
+```text
 (<SIZE><CHANNEL-ID><DATA>)*
-{% endraw %}{% endhighlight %}
+```
 
 Where `<SIZE>` is 4 bytes length message. `<CHANNEL-ID>` is a one-byte message. `<DATA>` is a 
 byte sequence of given size.
@@ -48,9 +48,9 @@ Out goal is to include additional messages to the stream on the fly, while it is
 by the call to an `ExistingService`.
 We just need to implement the method:
 
-{% highlight java %}{% raw %}
+```java
 OutputStream weaveStream(OutputStream target);
-{% endraw %}{% endhighlight %}
+```
 
 A Trivial Java Implementation
 =============================
@@ -59,7 +59,7 @@ In Java we have `PipedOutputStream`/`PipedInputStream` classes that may turn an 
 into an `InputStream`. Next, the processing can be done easily. 
 
 We have a thread, that reads data from an `InputStream`, e.g. 
-{% highlight java %}{% raw %}
+```java
 OutputStream weaveStream(OutputStream target) throws IOException {
   PipedOutputStream pos = new PipeOutputStream();
   PipedInputStream pis = new PipedInputStream(pos);
@@ -80,7 +80,7 @@ void weaveStream(InputStream source, OutputStream target) throws IOException {
       copyBlock(target, size, source);
     }
 }
-{% endraw %}{% endhighlight %}
+```
 
 The cost here is high. We need an additional thread to implement that. Additionally, 
 the whole data is copied to a buffer from which a `PipedInputStream` is reading. 
@@ -103,7 +103,7 @@ The implementation here can be quite complex. As an example, I show a byte-by-by
 processing. In real cases, it can be way more efficient to implement 
 `write(byte[], int, int)` method.
 
-{% highlight java %}{% raw %}
+```java
 OutputStream weaveStream(OutputStream target) throws IOException {
   return new OutputStream() {
     @Override
@@ -120,7 +120,7 @@ OutputStream weaveStream(OutputStream target) throws IOException {
     }
   };
 }
-{% endraw %}{% endhighlight %}
+```
 
 The benefit here is that we no longer need an extra thread to pipe the output as input. Sill, code 
 is getting more complex. 
@@ -133,23 +133,23 @@ to implement a state machine with the help of compiler, with way more readable, 
 
 First, we need to declare an interface with `suspend` functions, e.g.
 
-{% highlight java %}{% raw %}
+```java
 interface DataReader {
   suspend fun read() : Int
   
   suspend fun pipe(sz : Int, to: OutputStream)
 }
-{% endraw %}{% endhighlight %}
+```
 
 Also, we need an implementation of the `OutputStream` that allows us to use the `DataReader`. That is 
 the function `inverseRead`. We'll turn back to the implementation a bit later.
 
-{% highlight java %}{% raw %}
+```java
 fun inverseRead(reader: suspend DataReader.() -> Unit) : OutputStream { ... }
-{% endraw %}{% endhighlight %}
+```
 
 Finally, we are able to implement the data processing:
-{% highlight java %}{% raw %}
+```java
 fun weaveStream(target: OutputStream): OutputStream {
   return inverseRead { reader ->
     readStream(reader, target)
@@ -167,7 +167,7 @@ suspend fun readStream(source: DataReader, target: OutputStream) {
     source.pipe(sz, target)
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 Check the code above. It is quite similar to what we had in _A Trivial Java Implementation_. The difference
 is huge. Every call to `suspend` function pauses the execution of a method, so the execution turns to
@@ -183,7 +183,7 @@ to implement that. Great is there are many examples too.
 We implement `DataReader#read` and `DataReader#pipe` functions to suspend execution until there is enough data
 send to `OutputStream#write` method. We have the following state object for that:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 class DataReaderState {
   var readByteContinuation = null as Continuation<Int>?
 
@@ -191,11 +191,11 @@ class DataReaderState {
   var pipeTarget = null as OutputStream?
   var pipeSizeToWrite = 0
 }
-{% endraw %}{% endhighlight %}
+```
 
 Next, we are able to implement the `DataReader` interface in the following way:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 class DataReaderImpl(val state: DataReaderState) : DataReader {
   suspend override fun pipe(sz: Int, to: OutputStream): Unit = suspendCoroutine<Unit> { c ->
     state.pipeContinuation = c
@@ -207,7 +207,7 @@ class DataReaderImpl(val state: DataReaderState) : DataReader {
     state.readByteContinuation = c
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 All we have here is a call to the specific `suspendCoroutine` function in Kotlin, which does the suspend. I decided
 to omit for simplicity a defensive asserts that one may have in both `pipe` and `read` function implementation.  
@@ -215,7 +215,7 @@ to omit for simplicity a defensive asserts that one may have in both `pipe` and 
 The `OutputStream` implementation in the example is executing next suspended function in a loop. The current
 implementation does not check the state at the end of data too. The straightforward implementation is as follows:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 class DataReaderOutputStreamImpl(val state: DataReaderState) : OutputStream() {
   override fun write(b: Int) = write(byteArrayOf(b.toByte()))
 
@@ -238,11 +238,11 @@ class DataReaderOutputStreamImpl(val state: DataReaderState) : OutputStream() {
     throw Error("Illegal state")
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 At that moment we are ready to implement the `inverseRead` function.
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 fun inverseRead(reader: suspend (DataReader) -> Unit) : OutputStream {
   val state = DataReaderState()
   val outputStream = DataReaderOutputStreamImpl(state)
@@ -252,7 +252,7 @@ fun inverseRead(reader: suspend (DataReader) -> Unit) : OutputStream {
   reader.createCoroutine(dataReader,continuation).resume(Unit)
   return outputStream
 }
-{% endraw %}{% endhighlight %}
+```
 
 Coroutine vs State Machine
 ==========================

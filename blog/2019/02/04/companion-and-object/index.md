@@ -42,7 +42,7 @@ object class X {
 I use `Show Kotlin Bytecode` action in IntelliJ IDEA followed by the `Decompile` button click
 to analyze JVM bytecode and to see it as Java decompiled code
 
-![decompile bytecode image]({{ site.real_url }}/images/posts/2019-02-04-show-kotlin-bytecode2.png)
+![decompile bytecode image](https://jonnyzzz.com/images/posts/2019-02-04-show-kotlin-bytecode2.png)
 
 The class `X` contains an `INSTANCE` field that holds the only
 possible instance of the class `X`. The Kotlin compiler will take care and allow

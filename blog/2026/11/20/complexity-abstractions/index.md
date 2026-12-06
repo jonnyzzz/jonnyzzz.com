@@ -6,7 +6,7 @@
 
 ---
 
-In the [previous post]({% post_url blog/2026-11-18-rewriting-cheaper-than-maintaining %}) we discussed
+In the [previous post](https://jonnyzzz.com/blog/2026/11/18/rewriting-cheaper-than-maintaining/) we discussed
 whether rewriting software could become cheaper than maintaining it. This time I want to look
 at [abstractions](https://en.wikipedia.org/wiki/Abstraction_(computer_science)).
 
@@ -36,7 +36,7 @@ Joel Spolsky called it
 [The Law of Leaky Abstractions](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/) --
 every non-trivial abstraction leaks to some degree
 
-I hit that when [listing files on macOS]({% post_url blog/2020-08-12-listing-files %}) -- it ended up
+I hit that when [listing files on macOS](https://jonnyzzz.com/blog/2020/08/12/listing-files/) -- it ended up
 in native APIs and system calls.
 
 We accept complexity and abstractions when doing software.
@@ -48,7 +48,7 @@ With the rise of AI Agents I see another abstraction which comes into play.
 Now you may not even know how your application works, or what code is written there. You may
 trust your AI Agents did the right work and covered it with enough tests. It can be
 specs, it may be no specs, it may just work. I wrote before that
-[code review is the real bottleneck]({% post_url blog/2026-01-16-code-review-bottleneck %})
+[code review is the real bottleneck](https://jonnyzzz.com/blog/2026/01/16/code-review-bottleneck/)
 once AI Agents generate code faster than we can read it.
 
 Of course, for more complex applications, people tend to understand, review, test,
@@ -60,15 +60,15 @@ And if I were to review the code -- it would be a deep review with enough fixes 
 On the other hand, I can understand HTML, [CSS](https://en.wikipedia.org/wiki/CSS), JavaScript,
 [TypeScript](https://en.wikipedia.org/wiki/TypeScript) and other web technologies, but I have much less
 experience to have a deep opinion on the code, given the code renders decently.
-I wrote more about devrig [here]({% post_url blog/2026-06-02-devrig-mcp-steroid-level-3 %}).
+I wrote more about devrig [here](https://jonnyzzz.com/blog/2026/06/02/devrig-mcp-steroid-level-3/).
 
 ## The New Abstraction
 
 With AI Agents, we can create
-[Disposable Software]({% post_url blog/2026-11-18-rewriting-cheaper-than-maintaining %}) to solve problems faster.
+[Disposable Software](https://jonnyzzz.com/blog/2026/11/18/rewriting-cheaper-than-maintaining/) to solve problems faster.
 There is no requirement to fully understand that software, how it's tested, and so on. We may trust
 and validate an AI Agent's work.
-In my case, [integration tests kept the MCP contract]({% post_url blog/2026-05-20-http-mcp-to-stdio-lessons %})
+In my case, [integration tests kept the MCP contract](https://jonnyzzz.com/blog/2026/05/20/http-mcp-to-stdio-lessons/)
 while AI Agents and I rewrote the transport.
 
 Given that, I believe we are going to shift the abstraction level of complexity even further.
@@ -87,10 +87,10 @@ You may want to stop me and say that there are still huge and complex systems, w
 had been created for decades, such systems have way too many edge cases, and tricks, and
 details, and these are the details the business wants to keep untouched.
 
-I am not against that. And I personally believe I can [help](/services/) you use AI Agents to work with
+I am not against that. And I personally believe I can [help](https://jonnyzzz.com/services/) you use AI Agents to work with
 such big [monoliths](https://en.wikipedia.org/wiki/Monolithic_application). We did it for a
-[release roadmap of a large product]({% post_url blog/2026-04-28-ai-agent-roadmap-research %}),
-and with [MCP Steroid]({% post_url blog/2026-01-04-mcp-steroids-intellij %}) AI Agents work inside IntelliJ
+[release roadmap of a large product](https://jonnyzzz.com/blog/2026/04/28/ai-agent-roadmap-research/),
+and with [MCP Steroid](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/) AI Agents work inside IntelliJ
 on big codebases.
 
 Our industry invented [**microservices architecture**](https://en.wikipedia.org/wiki/Microservices)
@@ -110,8 +110,8 @@ My answer is to use Agentic Microservices. The whole idea is to turn a complex s
 into a swarm of smaller services, each created with AI Agents, and each is talking
 to each other to create a more complex solution. Even the binding of such services
 can be implemented as yet another service. It is similar to what we do with AI Agents
-themselves, when [AI Agents manage AI Agents]({% post_url blog/2026-01-30-orchestrating-ai-fleets %})
-via [run-agent.sh]({% post_url blog/2026-02-06-run-agent-multi-agent-orchestration %}).
+themselves, when [AI Agents manage AI Agents](https://jonnyzzz.com/blog/2026/01/30/orchestrating-ai-fleets/)
+via [run-agent.sh](https://jonnyzzz.com/blog/2026/02/06/run-agent-multi-agent-orchestration/).
 
 The interfaces and interactions still need to be tested, for example with
 [contract tests](https://martinfowler.com/bliki/ContractTest.html).
@@ -129,6 +129,6 @@ even more complex systems.
 
 This will move the most of our software development to use the natural language and prompts,
 to describe the system and its services, just as I wrote in
-[Coding in English with AI]({% post_url blog/2026-01-27-coding-in-english-with-ai %}).
+[Coding in English with AI](https://jonnyzzz.com/blog/2026/01/27/coding-in-english-with-ai/).
 Just like one may not know today how exactly the CPU's
 [L3 cache](https://en.wikipedia.org/wiki/CPU_cache#Multi-level_caches) works when a web page is rendered.

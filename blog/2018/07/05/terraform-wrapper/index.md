@@ -17,7 +17,7 @@ of the machine. And it plays nicely if you have several working machines too!
 
 Here is what I do to use Terraform in `bash`, tested on macOS:
 
-{% highlight bash %}{% raw %}
+```bash
 
 #!/bin/bash
 
@@ -35,7 +35,7 @@ docker run \
           --workdir "$(pwd)"  \
           hashicorp/terraform:${TERRAFORM_VERSION} $*
 
-{% endraw %}{% endhighlight %}
+```
 
 
 I code Terraform scripts in 

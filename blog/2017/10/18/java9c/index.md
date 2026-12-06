@@ -27,23 +27,23 @@ classpath for conflicts. So I created the plugin for Gradle.
 
 Usage is pretty simple.
 
-{% highlight groovy %}{% raw %}
+```groovy
 plugins {
  id 'org.jonnyzzz.java9c' version '0.2.1'  /// Mind the updates!
 }
-{% endraw %}{% endhighlight %}
+```
 
 Once the plugin is applied, it adds the `java9c` task. The task itself depends on several generated tasks for 
 every source set, e.g., `main` or `test`. `java9c` task, prints out the detected package conflicts for each source set.
 
 For the demonstration, I created a tiny project that has classes in the junit's main package. The report looks like that:
 
-![java9c task out example image]({{ site.real_url }}/images/posts/2017-10-18-task-output.png)
+![java9c task out example image](https://jonnyzzz.com/images/posts/2017-10-18-task-output.png)
 
 For multiple project Gradle projects, you may include the plugin in the following way, or, alternatively, 
 you may select only specific projects to check.
 
-{% highlight groovy %}{% raw %}
+```groovy
 plugins {
  id 'org.jonnyzzz.java9c' version '0.2.1'  /// Mind the updates!
 }
@@ -52,7 +52,7 @@ subprojects {
   apply plugin: 'org.jonnyzzz.java9c'
 }
 
-{% endraw %}{% endhighlight %}
+```
 
 The plugin is open source. You may find sources on [GitHub](https://github.com/jonnyzzz/gradle-java9c).
 

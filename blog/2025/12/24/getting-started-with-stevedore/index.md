@@ -10,11 +10,11 @@ Ready to turn your Raspberry Pi into a GitOps powerhouse? Let's install Stevedor
 
 ## Series: Stevedore on a Raspberry Pi
 
-- [Stevedore: GitOps for your Raspberry Pi]({% post_url blog/2025-12-24-introducing-stevedore %})
-- [Under the Hood: How Stevedore Works]({% post_url blog/2025-12-24-stevedore-architecture %})
-- [Tutorial: Deploying Your First App with Stevedore]({% post_url blog/2025-12-24-getting-started-with-stevedore %})
-- [Production Notes: Deploying Stevedore on a Raspberry Pi]({% post_url blog/2026-01-01-production-raspberry-pi-deployment %})
-- [Stevedore DynDNS: Dynamic DNS and HTTPS for Your Homelab]({% post_url blog/2026-01-02-stevedore-dyndns %})
+- [Stevedore: GitOps for your Raspberry Pi](https://jonnyzzz.com/blog/2025/12/24/introducing-stevedore/)
+- [Under the Hood: How Stevedore Works](https://jonnyzzz.com/blog/2025/12/24/stevedore-architecture/)
+- [Tutorial: Deploying Your First App with Stevedore](https://jonnyzzz.com/blog/2025/12/24/getting-started-with-stevedore/)
+- [Production Notes: Deploying Stevedore on a Raspberry Pi](https://jonnyzzz.com/blog/2026/01/01/production-raspberry-pi-deployment/)
+- [Stevedore DynDNS: Dynamic DNS and HTTPS for Your Homelab](https://jonnyzzz.com/blog/2026/01/02/stevedore-dyndns/)
 
 ## Prerequisites
 

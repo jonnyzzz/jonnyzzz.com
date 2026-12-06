@@ -80,7 +80,7 @@ the personal-agent space right now: [OpenClaw][openclaw-gh] and [Hermes Agent][h
 
 With this post I share how my AI Agents evolved into a personal assistant, given the right context,
 and the best tools. This appers in-line with 
-[my goals and program: Agentic Experience & Tools]({% post_url blog/2026-03-24-agentic-experience-and-tools %}).
+[my goals and program: Agentic Experience & Tools](https://jonnyzzz.com/blog/2026/03/24/agentic-experience-and-tools/).
 Find
 me on [LinkedIn][linkedin] or [Twitter][twitter], and if an assistant like this would fit your own workflow,
 get in touch — I am happy to help you shape one.
@@ -471,7 +471,7 @@ not hit yet.
 What stays, without hesitation: assist/manage/never-do as enforced architecture, deliver-first ordering with a
 loud failure path, and the repo as the only source of truth. The constraint made the design better — the same
 sentence closed a section of [the Tart desktop
-post]({% post_url blog/2026-07-16-a-real-macos-desktop-for-a-linux-agent %}) three days ago, and it earned its
+post](https://jonnyzzz.com/blog/2026/07/16/a-real-macos-desktop-for-a-linux-agent/) three days ago, and it earned its
 repeat
 
 ## Show Me Yours
@@ -487,9 +487,9 @@ conversation.
 ----
 
 *Related reading: how we audit what agents do to git in
-[Inside the Git Hooks for AI Agents]({% post_url blog/2026-06-26-inside-the-git-hooks-for-ai-agents %}), and
+[Inside the Git Hooks for AI Agents](https://jonnyzzz.com/blog/2026/06/26/inside-the-git-hooks-for-ai-agents/), and
 how we gave a Linux Agent eyes and hands on macOS in
-[A Real macOS Desktop for a Linux Agent]({% post_url blog/2026-07-16-a-real-macos-desktop-for-a-linux-agent %}).*
+[A Real macOS Desktop for a Linux Agent](https://jonnyzzz.com/blog/2026/07/16/a-real-macos-desktop-for-a-linux-agent/).*
 
 [cc-headless]: https://code.claude.com/docs/en/headless
 [run-agent]: https://run-agent.sh

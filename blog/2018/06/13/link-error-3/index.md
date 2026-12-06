@@ -12,12 +12,12 @@ Include
 -------
 
 I came across with the linker problem. My application was not able to link with the
-[___isOSVersionAtLeast symbol is undefined]({% post_url blog/2018-05-16-link-error %}) error.
+[___isOSVersionAtLeast symbol is undefined](https://jonnyzzz.com/blog/2018/05/16/link-error/) error.
 It was the problem linking `curl` with a
 [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html)
 app. I did a tiny project to [reproduce the linker error](https://github.com/jonnyzzz/demo-static-lib).
-As a side effect, here is a [Minimalistic C library and Kotlin/Native]({% post_url blog/2018-05-28-minimalistic-kn %})
-example. And finally, the main [rant and investigation post]({% post_url blog/2018-06-05-link-error-2 %}). The good part
+As a side effect, here is a [Minimalistic C library and Kotlin/Native](https://jonnyzzz.com/blog/2018/05/28/minimalistic-kn/)
+example. And finally, the main [rant and investigation post](https://jonnyzzz.com/blog/2018/06/05/link-error-2/). The good part
 is I got a suggestion to try. 
 
 
@@ -25,14 +25,14 @@ Use clang not ld
 ----------------
 
 The suggestion I got (and I say thank you for that) was to use `clang` command, not the `ld` one:
-{% highlight bash %}{% raw %}
+```bash
 clang -mmacosx-version-min=10.10 -lc main.o lib.a
-{% endraw %}{% endhighlight %}
+```
 
 It did work. It was able to link. Next, we may try `-v` switch to see how it works inside, 
 with arguments split per lines and long paths simplified:
  
-{% highlight text %}{% raw %}
+```text
 > clang -mmacosx-version-min=10.10 -lc main.o lib.a -v
 
 Apple LLVM version 9.1.0 (clang-902.0.39.2)
@@ -53,9 +53,9 @@ InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault
     -lSystem 
     /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/9.1.0/lib/darwin/libclang_rt.osx.a
     
-{% endraw %}{% endhighlight %}
+```
  
-The right path (and I did it wrong in the [previous post]({% post_url blog/2018-06-05-link-error-2 %})) is 
+The right path (and I did it wrong in the [previous post](https://jonnyzzz.com/blog/2018/06/05/link-error-2/)) is 
 ```
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/9.1.0/lib/darwin/libclang_rt.osx.a
 ```
@@ -77,7 +77,7 @@ At that point, we have a workable `inc.sh` script to compile and link the static
 [in the repository on GitHub](https://github.com/jonnyzzz/demo-static-lib). Time to fix `in.sh` that links
 the static C library with a [Kotlin/Native](https://kotlinlang.org/docs/reference/native-overview.html)
 executable. You may want to have a look at the introductory post
-[here]({% post_url blog/2018-05-28-minimalistic-kn %}).
+[here](https://jonnyzzz.com/blog/2018/05/28/minimalistic-kn/).
 
 A Dumb Approach
 ---------------
@@ -93,7 +93,7 @@ Let's debug how Kotlin/Native executes the linker first. You pass the `--verbose
 from the linking phase (use `konanc --list_phases` to learn all phases). The output on my machine is as follows, 
 with arguments split per lines and long paths simplified:
 
-{% highlight text %}{% raw %}
+```text
 > konanc -l lib.klib main.kt -linkerOpts  lib.a  -linkerOpts $L -o main.kexe --verbose linker
 
 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld \
@@ -115,7 +115,7 @@ with arguments split per lines and long paths simplified:
     lib.a 
     <our hack path to>/libclang_rt.osx.a
 
-{% endraw %}{% endhighlight %}
+```
 
 Let's compare the commands. The linker executable is selected right from both sides. The sensible difference
 is we miss `libclang_rt.osx.a` from the Kotlin/Native command. There are two ways to go:
@@ -143,7 +143,7 @@ Building Curl
 
 A pre-history. I first saw the missing `___isOSVersionAtLeast` symbol error
 while 
-[building and static linking]({% post_url blog/2018-05-16-link-error %})
+[building and static linking](https://jonnyzzz.com/blog/2018/05/16/link-error/)
 the [libcurl](https://curl.haxx.se). My goal is to have a
 self-contained static library out of it. 
 

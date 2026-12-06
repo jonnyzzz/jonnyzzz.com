@@ -6,9 +6,9 @@
 
 ---
 
-This is the third part of the series. [Part 1]({% post_url blog/2026-06-20-auditing-git-for-ai-agents %})
+This is the third part of the series. [Part 1](https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/)
 laid out the approach — keep the keys away from the agent, a git proxy as the hard boundary, git hooks as
-the lighter alternative. [Part 2]({% post_url blog/2026-06-22-inside-the-git-proxy-for-ai-agents %}) was the
+the lighter alternative. [Part 2](https://jonnyzzz.com/blog/2026/06/22/inside-the-git-proxy-for-ai-agents/) was the
 build of the proxy. This one is the build of the **hooks**: the in-container layer you reach for when you
 own the image but not the network path.
 
@@ -116,7 +116,7 @@ if the final message somehow has no tag — a guard against a future regression,
 never blocks the commit
 
 Where does the session id come from? From a fixed file the environment writes once per session — covered in
-[Part 1]({% post_url blog/2026-06-20-auditing-git-for-ai-agents %}). The resolver reads the first line of
+[Part 1](https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/). The resolver reads the first line of
 that file and sanitizes it into a trailer-safe token: keep the `:` so an ISO-8601 timestamp survives, drop
 `/` so it can never break a path you later build from the id. No file, or a blank one, means "skip
 tagging" — the hooks never block on a missing id.
@@ -258,7 +258,7 @@ in a branch name becomes a dash) so a branch like `feature/x` does not blow up t
 
 ## The Limits, Again — Briefly
 
-Everything in [Part 1's "hooks can be broken"]({% post_url blog/2026-06-20-auditing-git-for-ai-agents %})
+Everything in [Part 1's "hooks can be broken"](https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/)
 still holds and I will not repeat it in full: `core.hooksPath` can be overridden from a per-user config or
 `-c` on the command line, `git push --no-verify` skips `pre-push`, and an agent with `sudo` can simply
 delete the hook directory. None of that is a defect — it is the definition of an in-sandbox layer. The
@@ -272,7 +272,7 @@ observability, a tool that breaks the thing it observes is worse than no tool.
 
 ## Where This Sits in the Series
 
-Two builds, one goal. The [proxy]({% post_url blog/2026-06-22-inside-the-git-proxy-for-ai-agents %}) is the
+Two builds, one goal. The [proxy](https://jonnyzzz.com/blog/2026/06/22/inside-the-git-proxy-for-ai-agents/) is the
 wall outside the sandbox that the agent cannot route around; these hooks are the diligent assistant inside
 it. Run the proxy when you control the network, run the hooks when you control the image, and run both when
 you can — the hooks enrich the common case while the proxy guarantees the floor.
@@ -299,7 +299,7 @@ and let's scope it together.
 - [git-bundle](https://git-scm.com/docs/git-bundle), [git-pack-objects](https://git-scm.com/docs/git-pack-objects), [git-format-patch](https://git-scm.com/docs/git-format-patch) — the capture artifacts
 
 *Related reading on this blog:
-[What Did the Agent Just Push? (Part 1)]({% post_url blog/2026-06-20-auditing-git-for-ai-agents %}),
-[Inside the Git Proxy (Part 2)]({% post_url blog/2026-06-22-inside-the-git-proxy-for-ai-agents %}),
-[Git Fork Pattern]({% post_url blog/2026-02-02-git-fork-pattern %}), and
-[Efficient Git Replication]({% post_url blog/2019-04-09-git-replication %}).*
+[What Did the Agent Just Push? (Part 1)](https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/),
+[Inside the Git Proxy (Part 2)](https://jonnyzzz.com/blog/2026/06/22/inside-the-git-proxy-for-ai-agents/),
+[Git Fork Pattern](https://jonnyzzz.com/blog/2026/02/02/git-fork-pattern/), and
+[Efficient Git Replication](https://jonnyzzz.com/blog/2019/04/09/git-replication/).*

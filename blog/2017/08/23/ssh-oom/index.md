@@ -22,7 +22,7 @@ to easily implement
 [Rolling Updates](https://en.wikipedia.org/wiki/Rolling_release)
 or say 
 [A/B Testing](https://en.wikipedia.org/wiki/A/B_testing).
-I [wrote in a previous post]({% post_url blog/2017-05-24-ssh-haproxy %})
+I [wrote in a previous post](https://jonnyzzz.com/blog/2017/05/24/ssh-haproxy/)
 more details on our HAProxy setup some time ago
 
 The outage as seen by users
@@ -44,7 +44,7 @@ The outage as seen from the server-side
 
 We are running several SSH servers behind HAProxy. Servers were running 
 in JVM. I use amazing [Apache Mina SSHD](https://mina.apache.org/sshd-project/)
-to implement our [SSH server]({{ site.real_url }}/contrib/#apache-mina-sshd). 
+to implement our [SSH server](https://jonnyzzz.com/contrib/#apache-mina-sshd). 
 
 Alerts appeared for our SSH servers. HAProxy started to drain traffic from dead SSH 
 servers, based on health checks. It was good since other requests were still 
@@ -108,7 +108,7 @@ channel writes too. SSH window size is checked before calling the method, so
 the command writer is blocked to wait while queued messages are sent.
 
 In memory dumps of the session object, I saw the window was barely unlimited.
-![Memory Snapshot](/images/posts/2017-08-23-snapshot.jpg)
+![Memory Snapshot](https://jonnyzzz.com/images/posts/2017-08-23-snapshot.jpg)
 
 Having unlimited window and a slow network is enough for a server to consume all memory
 with messages queue. In my case SSH, command was streaming several gigabytes of data from memory.
@@ -141,7 +141,7 @@ I created an issue for the Apache Mina SSHD project to let anyone know there is 
 
 I did a trivial patch on for the server. I decided to limit write queue for channel messages
 to block the sender even in the case send window is unlimited. I simply use a semaphore for it:
-{% highlight kotlin %}{% raw %}
+```kotlin
   private val CHANNEL_STDOUT_LOCK = PressureLock()
   private val CHANNEL_STDERR_LOCK = PressureLock()
 
@@ -164,14 +164,14 @@ to block the sender even in the case send window is unlimited. I simply use a se
     return future
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 The code above is included in my inheritor of the `org.apache.sshd.common.session.AbstractSession`.
 I like Apache Mina SSHD library is designed in an extensible way making such workaround possible.
 
 And the `PressureLock` was implemented this way:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 class PressureLock {
   private val semaphore = Semaphore(100)
 
@@ -186,7 +186,7 @@ class PressureLock {
     return listener
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 I checked the fix with my tests. The problem was solved. 
 
@@ -207,7 +207,7 @@ Putty 0.67 was using 16K for it.
 And I found the change [b22c0b6f3e6f5254270a89f86df3edfc4da829d2](https://git.tartarus.org/?p=simon/putty.git;a=commit;h=b22c0b6f3e6f5254270a89f86df3edfc4da829d2)
 and the [winplink.c file](https://git.tartarus.org/?p=simon/putty.git;a=blobdiff;f=windows/winplink.c;h=99e269fdc106687e7edff5c51fb778ee22d545b7;hp=a0458b39a878b0ad8af99d9a7294e2129b3bf787;hb=b22c0b6f3e6f5254270a89f86df3edfc4da829d2;hpb=34add87ad249205d4ed36381bfb506a431dc0e7a) 
 
-{% highlight diff %}{% raw %}
+```diff
 --- a/windows/winplink.c
 +++ b/windows/winplink.c
 @@ -618,6 +618,17 @@ int main(int argc, char **argv)
@@ -225,21 +225,21 @@ and the [winplink.c file](https://git.tartarus.org/?p=simon/putty.git;a=blobdiff
 +       !conf_get_str_nthstrkey(conf, CONF_portfwd, 0))
 +       conf_set_int(conf, CONF_ssh_simple, TRUE);
 +
-{% endraw %}{% endhighlight %}
+```
 
 The change was to flip `CONF_ssh_simple` mode on Windows. The change 
 did enable 2GB receive window, as you may see from the usages.
 
 In `ssh.c` in [Putty 0.70](https://the.earth.li/~sgtatham/putty/latest/putty-0.70.tar.gz) we have defines:
 
-{% highlight cpp %}{% raw %}
+```cpp
 #define OUR_V2_BIGWIN 0x7fffffff
 #define OUR_V2_WINSIZE 16384
-{% endraw %}{% endhighlight %}
+```
 
 And the code-block:
 
-{% highlight cpp %}{% raw %}
+```cpp
 static int ssh_is_simple(Ssh ssh)
 {
     /*
@@ -272,14 +272,14 @@ static void ssh_channel_init(struct ssh_channel *c)
     }
     add234(ssh->channels, c);
 }
-{% endraw %}{% endhighlight %}
+```
 
 The windows size is computed by the following expression:
 
-{% highlight cpp %}{% raw %}
+```cpp
 	c->v.v2.locwindow = c->v.v2.locmaxwin = c->v.v2.remlocwin =
 	    ssh_is_simple(ssh) ? OUR_V2_BIGWIN : OUR_V2_WINSIZE;
-{% endraw %}{% endhighlight %}
+```
 
 The windows sizes are exactly the same as I saw in debugger both for
 `0.67` and `0.69` versions.

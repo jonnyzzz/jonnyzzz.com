@@ -120,7 +120,7 @@ Example
 
 Let's consider [Log4j](http://logging.apache.org/log4j/1.2/) configuration in `.properties` file as \\(Original Language\\).
 
-{% highlight properties %}{% raw %}
+```properties
 
 log4j.rootLogger=ERROR,stdout
 log4j.logger.corp.mega=INFO,stdout
@@ -131,14 +131,14 @@ log4j.appender.stdout=org.apache.log4j.ConsoleAppender
 log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
 log4j.appender.stdout.layout.ConversionPattern=%p\t%d{ISO8601}\t%r\t%c\t[%t]\t%m%n
 
-{% endraw %}{% endhighlight %}
+```
 
 I decided to use [IntelliJ IDEA](https://www.jetbrains.com/idea/) as IDE 
 and [Kotlin](https://kotlinlang.org) as \\(Target Language \\).
  
 The configuration below can be turned into the following Kotlin code.
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 log4j {
   val stdout = appender<ConsoleAppender>("stdout") {
     layout<PatternLayout> {
@@ -160,7 +160,7 @@ log4j {
     appenders += stdout
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 The evaluation of this Kotlin program yields the similar `.properties` file back. 
 
@@ -182,7 +182,7 @@ In the post we discussed The DSL Way of doing an IDE support **without** writing
 The created DSL can be used not only with IDE. It can easily be re-used in any possible applications like code sharing,
 automatic test, continuous integration and so on.
 
-You may follow to [this post]( {% post_url blog/2016-03-08-gradle-for-dsl %}) for details on how to create decent package
+You may follow to [this post]( /blog/2016/03/08/gradle-for-dsl/) for details on how to create decent package
 for The DSL Way toolset.
 
 *PS*. Do you have more examples for \\(Original Language\\)? Please share in comments below

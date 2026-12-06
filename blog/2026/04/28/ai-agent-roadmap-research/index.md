@@ -420,7 +420,7 @@ Find me on [LinkedIn][linkedin] or [X][twitter].
 [run-agent-site]: https://run-agent.sh
 [mcp-steroid]: https://mcp-steroid.jonnyzzz.com
 [mcp-steroid-site]: https://mcp-steroid.jonnyzzz.com
-[run-agent-post]: {% post_url blog/2026-02-06-run-agent-multi-agent-orchestration %}
-[rlm-post]: {% post_url blog/2026-01-05-rlm-multi-agent-orchestration %}
+[run-agent-post]: https://jonnyzzz.com/blog/2026/02/06/run-agent-multi-agent-orchestration/
+[rlm-post]: https://jonnyzzz.com/blog/2026/01/05/rlm-multi-agent-orchestration/
 [linkedin]: https://www.linkedin.com/in/jonnyzzz/
 [twitter]: https://x.com/jonnyzzz

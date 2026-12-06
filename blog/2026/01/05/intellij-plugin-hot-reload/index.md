@@ -8,17 +8,17 @@
 
 > **Update (April 2026):** The hot-reload plugin now supports `?local-disk-file=<path>` for
 > plugins exceeding IntelliJ's 180 MB body limit. See
-> [My IntelliJ Plugin Hit HTTP 413]({% post_url blog/2026-04-17-intellij-plugin-hot-reload-413 %})
+> [My IntelliJ Plugin Hit HTTP 413](https://jonnyzzz.com/blog/2026/04/17/intellij-plugin-hot-reload-413/)
 > for the full story.
 
 Restarting IntelliJ for every plugin tweak is a productivity tax. The wait breaks flow, and by the time the IDE is back up you've lost the tiny detail you were trying to test. I wanted a tighter loop, so I built **intellij-plugin-hot-reload**.
 
 ## Series: Holiday Sprint with AI
 
-- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex]({% post_url blog/2025-01-06-holiday-sprint-with-ai %})
-- [MCP Steroid: An IntelliJ MCP Server with Vision]({% post_url blog/2026-01-04-mcp-steroids-intellij %})
-- [Plugin Hot Reload: A Faster IntelliJ Dev Loop]({% post_url blog/2026-01-05-intellij-plugin-hot-reload %})
-- [Roomtone: A Single-Room Call for Home]({% post_url blog/2026-01-03-roomtone-single-room-call %})
+- [290 AI-Assisted Commits: My Holiday Sprint with Claude and Codex](https://jonnyzzz.com/blog/2025/01/06/holiday-sprint-with-ai/)
+- [MCP Steroid: An IntelliJ MCP Server with Vision](https://jonnyzzz.com/blog/2026/01/04/mcp-steroids-intellij/)
+- [Plugin Hot Reload: A Faster IntelliJ Dev Loop](https://jonnyzzz.com/blog/2026/01/05/intellij-plugin-hot-reload/)
+- [Roomtone: A Single-Room Call for Home](https://jonnyzzz.com/blog/2026/01/03/roomtone-single-room-call/)
 
 ## The Endpoint
 

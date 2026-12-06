@@ -15,7 +15,7 @@ wizard — the first-boot configuration screen — does not appear on the serial
 NVIDIA's own forum has a thread about it. After hitting the same wall, we worked through the
 workaround. This post is the reference we wish had existed.
 
-![NVIDIA Jetson AGX Thor Developer Kit]({{ site.url }}/images/posts/2026-04-09-jetson-agx-thor-setup.png)
+![NVIDIA Jetson AGX Thor Developer Kit](https://jonnyzzz.com/images/posts/2026-04-09-jetson-agx-thor-setup.png)
 
 ## The Hardware
 
@@ -296,7 +296,7 @@ Questions or corrections: reach me on [LinkedIn][linkedin] or [X][twitter].
 
 [jetpack-downloads]: https://developer.nvidia.com/embedded/jetpack/downloads
 [oobe-bug]: https://forums.developer.nvidia.com/t/first-boot-headless-mode-asks-for-login-password/351064
-[spark-cable-post]: {% post_url blog/2025-11-26-junie-cage-spark %}
+[spark-cable-post]: https://jonnyzzz.com/blog/2025/11/26/junie-cage-spark/
 [dgx-spark-hw]: https://docs.nvidia.com/dgx/dgx-spark/hardware.html
 [linkedin]: https://www.linkedin.com/in/jonnyzzz/
 [twitter]: https://x.com/jonnyzzz

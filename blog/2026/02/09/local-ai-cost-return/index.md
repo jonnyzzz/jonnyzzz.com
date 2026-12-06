@@ -451,9 +451,9 @@ financial advice.*
 [LinkedIn](https://www.linkedin.com/in/jonnyzzz/) or
 [Twitter/X](https://x.com/jonnyzzz). Let's compare notes.*
 
-[spark-post]: {% post_url blog/2025-11-26-junie-cage-spark %}
-[agents-post]: {% post_url blog/2026-02-06-run-agent-multi-agent-orchestration %}
-[calculator]: {{ site.url }}/downloads/local-ai-payoff-calculator.py
+[spark-post]: https://jonnyzzz.com/blog/2025/11/26/junie-cage-spark/
+[agents-post]: https://jonnyzzz.com/blog/2026/02/06/run-agent-multi-agent-orchestration/
+[calculator]: https://jonnyzzz.com/downloads/local-ai-payoff-calculator.py
 [openclaw]: https://openclaw.ai/
 [openclaw-dev]: https://dev.to/mechcloud_academy/unleashing-openclaw-the-ultimate-guide-to-local-ai-agents-for-developers-in-2026-3k0h
 

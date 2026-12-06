@@ -13,7 +13,7 @@ In the post, we will cover several configuration tricks I found
 very useful for my Kotlin projects in Gradle.
 
 New to Gradle Kotlin DSL? Take a look at the 
-[previous post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+[previous post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 for practical recommendations on migrating from Groovy to Kotlin
 build scripts.
 
@@ -139,13 +139,13 @@ the available functions and properties in a given scope, even inside a 5th level
 nested lambda with receivers. 
 
 You may remember from the
-[previous post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %})
+[previous post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/)
 that our example project is written entirely in Kotlin, in that post we 
 learned how to configure Kotlin compilation tasks and dependencies in
 Kotlin.
 
 I will cover more aspects in the coming posts, stay tuned!
 Check out the: 
-- [first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %}) - First steps of the migration
-- [third post]({% post_url blog/2019-05-20-gradle-kotlin-migration-3 %}) - Diving deeper with plugins, extension, buildSrc
-- [fourth post]({% post_url blog/2019-06-25-gradle-kotlin-migration-4 %}) - Groovy Closure and Kotlin DSL
+- [first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/) - First steps of the migration
+- [third post](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/) - Diving deeper with plugins, extension, buildSrc
+- [fourth post](https://jonnyzzz.com/blog/2019/06/25/gradle-kotlin-migration-4/) - Groovy Closure and Kotlin DSL

@@ -74,9 +74,9 @@ It may generate tricky issues when child first classloader attempts to load wron
 those classes will likely register themselves in the OS.
 
 The solution here is the following. We crete a classloader:
-{% highlight java %}{% raw %}
+```java
   val jvmClassLoaderDelegate = URLClassLoader(new URL[0], null)
-{% endraw %}{% endhighlight %}
+```
 
 This classloader is the first one to check in the child classloader implementation. It is the easiest way I know
 to delegate to the system classloader. The Classloader itself uses native method in order to delegate to it.
@@ -124,7 +124,7 @@ with classes, since it is the limitation of `java.lang.reflect.Proxy`.
 
 The overall trick is implemented as follows
 
-{% highlight java %}{% raw %}
+```java
 /*
  * creates a proxy for an object obj loaded in sourceLoader hierarchy 
  * that is visible in destLoader as destClass interface
@@ -161,7 +161,7 @@ Object proxy(final Object obj,
                     return proxy(result, sourceLoader, destLoader, method.getReturnType());
                   }));
   }
-{% endraw %}{% endhighlight %}
+```
 
 Limitations
 ===========

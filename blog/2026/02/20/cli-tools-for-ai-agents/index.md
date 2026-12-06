@@ -206,7 +206,7 @@ Agents on the other hand work much better with the agentic loop, where feedback
 flows in.
 
 This is connected to a point I made in
-[the code review bottleneck post]({% post_url blog/2026-01-16-code-review-bottleneck %}).
+[the code review bottleneck post](https://jonnyzzz.com/blog/2026/01/16/code-review-bottleneck/).
 
 Generation speed is only one part of the pipeline.
 

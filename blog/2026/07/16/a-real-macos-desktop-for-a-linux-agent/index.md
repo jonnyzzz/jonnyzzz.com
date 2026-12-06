@@ -177,8 +177,8 @@ Agent take its first macOS screenshot. If you built the Docker variant from the 
 half of the same idea. Then show me what your Agent drove — tell me on [LinkedIn][linkedin] or
 [Twitter][twitter], or open an issue on the repo.
 
-[hero-img]: {{ site.url }}/images/posts/2026-07-16-tart-macos-desktop.png
-[ide-img]: {{ site.url }}/images/posts/2026-07-16-tart-intellij-launched.png
+[hero-img]: https://jonnyzzz.com/images/posts/2026-07-16-tart-macos-desktop.png
+[ide-img]: https://jonnyzzz.com/images/posts/2026-07-16-tart-intellij-launched.png
 [repo]: https://github.com/jonnyzzz/tart-skills
 [tr]: https://github.com/jonnyzzz/tart-skills/blob/main/bin/tart-remote
 [prov]: https://github.com/jonnyzzz/tart-skills/blob/main/provision/provision.sh
@@ -186,7 +186,7 @@ half of the same idea. Then show me what your Agent drove — tell me on [Linked
 [cirrus-img]: https://github.com/cirruslabs/macos-image-templates
 [askpass]: https://man.openbsd.org/ssh#SSH_ASKPASS
 [openssh-98]: https://www.openssh.com/releasenotes.html
-[docker-post]: {% post_url blog/2026-07-05-intellij-in-docker-integration-tests %}
+[docker-post]: https://jonnyzzz.com/blog/2026/07/05/intellij-in-docker-integration-tests/
 [demo-video]: https://youtu.be/rA-pBJR9wh0
 [tart]: https://tart.run/
 [tart-faq]: https://tart.run/faq/

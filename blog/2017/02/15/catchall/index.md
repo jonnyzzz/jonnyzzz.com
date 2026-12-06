@@ -23,7 +23,7 @@ outer login.
 A trivial solution is to use `try/catch`. But it makes a code quite ugly when you have several statements to call. It 
 may look like that
 
-{% highlight kotlin %}{% raw %}
+```kotlin
  try {
    callAction1()
  } catch(t : ExceptionType) {
@@ -40,7 +40,7 @@ may look like that
  } catch(t : ExceptionType) {
    handleActionNError()
  }
-{% endraw %}{% endhighlight %}
+```
 
 A good think here is that `try/catch` is expression in Kotlin, but still it is quite long to use.
 
@@ -57,7 +57,7 @@ One can implement similar `catchAll` function in Kotlin too. Thanks to
 it has no overhead at all.
 
 This is the function I use:
-{% highlight kotlin %}{% raw %}
+```kotlin
 inline fun catchAll(LOG: Logger, message: String, action: () -> Unit) {
   try {
     action()
@@ -65,11 +65,11 @@ inline fun catchAll(LOG: Logger, message: String, action: () -> Unit) {
     LOG.warn("Failed to $message. ${t.message}", t)
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 So now I may rewrite the above example in a way consise fashion
 
-{% highlight kotlin %}{% raw %}
+```kotlin
  catchAll(LOG, "action1") {
    callAction1()
  }
@@ -80,26 +80,26 @@ So now I may rewrite the above example in a way consise fashion
  catchAll(LOG, "actionN") {
    callActionN()
  }
-{% endraw %}{% endhighlight %}
+```
 
 Every usage of the function `catchAll` is inlined by Kotlin compiler in to a caller method bodies. Kotlin compiler also
 inlines the action anonymous function `action` too. There is no overhead! Let's consider the following
 example:
 
-{% highlight kotlin %}{% raw %}
+```kotlin
 fun main(args: Array<String>) {
   catchAll(LOG, "println") {
     println("Test console output")
   }
 }
-{% endraw %}{% endhighlight %}
+```
 
 
 The following bytecode is generated out of it. Note. I use IntelliJ IDEA 2017.1 EAP with Kotlin 1.0.6 plugin. The generated
 bytecode may change with a future version of tools.
 
 
-{% highlight text %}{% raw %}
+```text
 public final static main([Ljava/lang/String;)V
     @Lorg/jetbrains/annotations/NotNull;() // invisible, parameter 0
     TRYCATCHBLOCK L0 L1 L2 java/lang/Throwable
@@ -179,7 +179,7 @@ public final static main([Ljava/lang/String;)V
     LOCALVARIABLE args [Ljava/lang/String; L3 L19 0
     MAXSTACK = 3
     MAXLOCALS = 6
-{% endraw %}{% endhighlight %}
+```
 
 
 As we see the `catchAll` function call is inlined. We have `println` call as-is, without any anonymous function 

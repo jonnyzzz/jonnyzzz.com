@@ -410,6 +410,6 @@ about it -- reach out on [LinkedIn][linkedin] or [Twitter][twitter].
 
 
 [mcp-steroid]: https://mcp-steroid.jonnyzzz.com
-[cli-post]: {% post_url blog/2026-02-20-cli-tools-for-ai-agents %}
+[cli-post]: https://jonnyzzz.com/blog/2026/02/20/cli-tools-for-ai-agents/
 [linkedin]: https://www.linkedin.com/in/jonnyzzz/
 [twitter]: https://twitter.com/jonnyzzz

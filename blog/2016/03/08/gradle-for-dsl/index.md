@@ -49,7 +49,7 @@ A Gradle Plugin Usage Example
 
 This is `build.gradle` script that is only required to have both TeamCity2DSL tasks (`dsl2xml` and `xml2dsl`) supported
 
-{% highlight groovy %}{% raw %}
+```groovy
 buildscript {
   repositories {
     jcenter()
@@ -63,7 +63,7 @@ buildscript {
 }
 
 apply plugin: 'org.jonnyzzz.teamcity.dsl'
-{% endraw %}{% endhighlight %}
+```
 
 *NOTE*. Replace `<PLUGIN VERSION>` with the latest version 
 from the [maven repository](https://bintray.com/jonnyzzz/maven/teamcity2dsl/view)  
@@ -88,35 +88,35 @@ The first trick is the plugin itself declares a dependency on
 [Kotlin Gradle plugin](https://kotlinlang.org/docs/reference/using-gradle.html). The version of Kotlin
 is selected from plugin dependency. This allows to avoid
 explicit configuration for Kotlin. 
-{% highlight groovy %}{% raw %}
+```groovy
 project.apply { config ->
   config.plugin("java")
   config.plugin("kotlin")
 }
-{% endraw %}{% endhighlight %}
+```
 
 The plugin includes DSL dependencies to itself into `compile` configuration. Those jars are predefined and 
 we make Gradle download them from Maven repository.
-{% highlight groovy %}{% raw %}
+```groovy
 val dsl2xml = project.tasks.create("dsl2xml", Dsl2Xml::class.java)
 dsl2xml.dependsOn(project.tasks.getByName("classes"))
-{% endraw %}{% endhighlight %}
+```
 
 Next, we include all `buildScript` block repositories into code repositories. This helps to avoid 
 duplicates in repositories declaration. 
-{% highlight groovy %}{% raw %}
+```groovy
 project.buildscript.repositories.forEach { project.repositories.add(it) }
-{% endraw %}{% endhighlight %}
+```
 
 To add extra source directory we use the following code (that depends on Gradle's Java plugin)
 
-{% highlight groovy %}{% raw %}
+```groovy
 println("Adding DSL path to Kotlin source set: ${settings.dslPath}")
 val sourceSets = project.convention.getPlugin(JavaPluginConvention::class.java).sourceSets
 
 println("Source sets: ${sourceSets.names}")
 sourceSets.getByName("main").java.srcDir( settings.dslPath!!.path )
-{% endraw %}{% endhighlight %}
+```
 
 We know Kotlin plugin checks Java output path for kotlin sources too. So we depend here only on Java plugin,
 not on a private API of the Kotlin plugin.

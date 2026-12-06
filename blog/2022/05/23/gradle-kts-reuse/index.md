@@ -254,10 +254,10 @@ please [let me know](https://twitter.com/jonnyzzz) of any.
 
 I have covered many mode aspects of Gradle Kotlin DSL in the older posts,
 check out:
-- [first post]({% post_url blog/2019-03-04-gradle-kotlin-migration-1 %}) --- First steps of the migration
-- [second post]({% post_url blog/2019-04-02-gradle-kotlin-migration-2 %}) --- Kotlin tasks in Gradle Kotlin DSL,
-- [third post]({% post_url blog/2019-05-20-gradle-kotlin-migration-3 %}) --- a `buildSrc` project with Kotlin, ad-hoc plugins and extensions
-- [fourth post]({% post_url blog/2019-06-25-gradle-kotlin-migration-4 %}) --- Groovy Closure and Kotlin DSL
+- [first post](https://jonnyzzz.com/blog/2019/03/04/gradle-kotlin-migration-1/) --- First steps of the migration
+- [second post](https://jonnyzzz.com/blog/2019/04/02/gradle-kotlin-migration-2/) --- Kotlin tasks in Gradle Kotlin DSL,
+- [third post](https://jonnyzzz.com/blog/2019/05/20/gradle-kotlin-migration-3/) --- a `buildSrc` project with Kotlin, ad-hoc plugins and extensions
+- [fourth post](https://jonnyzzz.com/blog/2019/06/25/gradle-kotlin-migration-4/) --- Groovy Closure and Kotlin DSL
 
 I'd like to thank [Vladimir Sitnikov](https://twitter.com/VladimirSitnikv) for corrections
 and suggestions to that port.
