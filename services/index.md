@@ -1,4 +1,4 @@
-# Work with me
+# Services
 
 > Consulting · Agentic Experience & Tools · AI Agents for software and products · ex-JetBrains.
 

@@ -10,7 +10,7 @@ I help founders and CTOs build developer tools and AI-agent products and make AI
 
 Today I build agentic tooling hands-on and work with clients as a [consultant](https://jonnyzzz.com/services), fractional CTO, or 0→1 builder.
 
-[Work with me →](https://jonnyzzz.com/services/)
+[Services →](https://jonnyzzz.com/services/)
 
 ![Eugene at the Stanford Graduate School of Business](https://jonnyzzz.com/images/me@stanford25.jpg)
 
@@ -40,7 +40,7 @@ At JetBrains for [over 22 years](https://jonnyzzz.com/blog/2024/09/17/Eugene-20-
 
 I’ve led projects, teams, and departments while staying hands-on, in both B2C and B2B, and I’m used to starting new products from zero quickly: Toolbox App began as a hackathon project, and IDE Services grew to 550+ enterprise customers.
 
-I’m available for consulting, fractional CTO and 0→1 work, as well as AI engineering and JetBrains integrations. See [Work with me](https://jonnyzzz.com/services/) for how we can work together.
+I’m available for consulting, fractional CTO and 0→1 work, as well as AI engineering and JetBrains integrations. See [Services](https://jonnyzzz.com/services/) for how we can work together.
 
 ## Education & Certificates
 
@@ -88,4 +88,4 @@ Your sponsorship directly funds development of my [projects](https://jonnyzzz.co
 
 ## Connect with me
 
-Have a project? See [Work with me](https://jonnyzzz.com/services/) for how we can work together.
+Have a project? See [Services](https://jonnyzzz.com/services/) for how we can work together.

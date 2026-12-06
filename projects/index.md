@@ -2,7 +2,7 @@
 
 > Information on projects I do on free time
 
-This is what I do in my free time, and some of it is now my work: I test IntelliJ plugins with AI Agents for teams, see [Work with me](https://jonnyzzz.com/services/). You may also check for my [contributions to open source](https://jonnyzzz.com/contrib) or [talks](https://jonnyzzz.com/talks). [GitHub](https://github.com/jonnyzzz) profile contains some experiments I work with.
+This is what I do in my free time, and some of it is now my work: I test IntelliJ plugins with AI Agents for teams, see [Services](https://jonnyzzz.com/services/). You may also check for my [contributions to open source](https://jonnyzzz.com/contrib) or [talks](https://jonnyzzz.com/talks). [GitHub](https://github.com/jonnyzzz) profile contains some experiments I work with.
 
 ![redvig logo](https://jonnyzzz.com/images/redvig-logo.png)
 
@@ -30,7 +30,7 @@ There are three ways to use it:
 * **As a service** – I run your scenarios
 * **Consulting** – I help you build it in your CI
 
-[Work with me](https://jonnyzzz.com/services/) · [Plugin Testing](https://redvig.dev/plugin-testing/) · [poc@redvig.dev](mailto:poc@redvig.dev) Tags: [ai-agents](https://jonnyzzz.com/tags/#ai-agents), [intellij](https://jonnyzzz.com/tags/#intellij), [plugin-development](https://jonnyzzz.com/tags/#plugin-development)
+[Services](https://jonnyzzz.com/services/) · [Plugin Testing](https://redvig.dev/plugin-testing/) · [poc@redvig.dev](mailto:poc@redvig.dev) Tags: [ai-agents](https://jonnyzzz.com/tags/#ai-agents), [intellij](https://jonnyzzz.com/tags/#intellij), [plugin-development](https://jonnyzzz.com/tags/#plugin-development)
 
 ![MCP Steroid logo](https://jonnyzzz.com/images/mcp-steroid-logo.png)
 
