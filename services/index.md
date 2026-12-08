@@ -1,8 +1,8 @@
-# Services
+# Services & Subscriptions
 
 > Consulting · Agentic Experience & Tools · AI Agents for software and products · ex-JetBrains.
 
-I help founders and CTOs turn ambitious ideas into working products, make sound technical decisions, and build effective engineering teams with and without AI.
+I help founders and CTOs put AI to work in their products and company processes: on a subscription with regular days at your office, or as a consultant, in a role, as an advisor, or on a project. Together we turn ambitious ideas into working products and build effective engineering teams, with and without AI.
 
 I’m an ex-JetBrains engineering leader and Principal Engineer with [22 years of experience at JetBrains](https://jonnyzzz.com/blog/2024/09/17/Eugene-20-years/) and the industry. I led IDE Services and helped build Toolbox App. Created MCP Steroid and devrig. More about my [background](https://jonnyzzz.com/about/) and [projects](https://jonnyzzz.com/projects/). See my [CV](https://jonnyzzz.com/cv/).
 
@@ -10,21 +10,100 @@ Agentic AI and developer tools are a core part of my current hands-on work. I bu
 
 [Book a free intro call Pick a time in my calendar](https://calendar.app.google/k4BbMLYjtTg9VjFh8)
 
-## AI Engineering & Developer Tools
+## Subscription: Agentic Experience & Tools
 
-I build AI-powered features and custom AI tools into existing products, connecting models and AI agents to your APIs, data, tools, and workflows.
+Regular on-site days to plan, follow, and adjust your AI adoption: product, engineering, and operations, 1 or 4 days a month
 
-I help teams integrate AI tools into development and business processes, including IDEs, CI/CD, testing, and internal tools. We look for useful applications that fit your architecture and data, and work with your team to put them into practice.
+We meet with your teams at your office on a regular schedule, learn your internal processes, and build the AI plan for your products, development, and other processes with you. On the next visit we follow how the plan is implemented.
 
-## 0→1 Product Development
+AI changes fast. It is not only about implementing a plan, it is about adjusting it to stay relevant and steering the adoption to the best tools of the day.
+
+### AI in your product
+
+AI features and AI Agents in what you sell, connected to your APIs, data, and workflows, designed together with your product and engineering teams.
+
+### AI in how your company works
+
+Your development process, from IDEs and code review to testing and CI/CD, and any other process: support, sales, operations, finance, HR, documentation. Wherever people repeat work, AI can take part of it.
+
+### Plans
+
+* Plan: Small
+
+  1 day a month
+
+  at your office
+
+  A focused day every month to keep one team or one AI initiative moving.
+
+* Plan: Enterprise
+
+  4 days a month
+
+  at your office
+
+  About one day a week, for several teams or an AI rollout across the company.
+
+### Every plan includes
+
+* **Days with your teams.** We learn how you work and design the AI-powered approaches together with the people who will use them.
+* **Clear next steps.** Every visit ends with a written plan for your team and the date of the next visit.
+* **Follow-up and adjustments.** Every visit starts with how the plan went. We adjust it to what changed in your company and in AI tools.
+* **A shared chat group** between your company and our team, on your company messenger if you like. We read your messages and answer your questions between visits, up to 1 hour a week.
+* **Adjustable plans.** Talk to us to change the days, the focus, or the teams.
+
+**Price:** let’s talk.
+
+### Terms
+
+Minimum term is 3 months, with 1 month notice. Travel and accommodation are billed separately. Remote days are possible, but we find on-site work more effective. Unused chat hours do not carry over. We work in English and Russian, and basic German.
+
+### Add-ons
+
+booked and billed separately
+
+* **Kick-off assessment.** After the first meeting, for subscriptions of 6 months or more: a written report on where AI helps your teams today, where it does not, and a roadmap for 3 months.
+* **Quarterly leadership review.** An hour with your CTO or leadership team on progress, metrics, and changes to the plan.
+* **Remote check-in** between visits, a 1-hour video call.
+* **Team workshop or internal talk**, e.g. on AI Coding with Claude Code, Codex, and Gemini, or multi-agent workflows.
+* **Tool setup in your environment.** Setup, support, and early access for redvig, MCP Steroid, and run-agent.sh.
+* **Agent setup library.** AGENTS.md and CLAUDE.md templates, review loops, and skills for your codebase.
+* **Shared knowledge base.** Next steps, decisions, prompts, and agent setups from every visit, kept in a repository or document you own.
+* **Hiring help.** Job descriptions and interviews for AI and developer tools roles.
+* **Introductions** to specialists we know, when a topic is outside the subscription.
+* **Priority booking** for extra days, workshops, or project work.
+
+[Book the meeting Pick a time in my calendar](https://calendar.app.google/k4BbMLYjtTg9VjFh8)
+
+## Consulting: Roles & Projects
+
+Fractional or interim leadership, advice, or hands-on projects, billed hourly or per project
+
+### A Role in Your Company
+
+I work for your company in the role you need: CTO, VP Engineering, Director, Head of AI, or Principal Engineer. Fractional, part-time and ongoing, or interim, through a transition. I connect technical direction and priorities to product goals, and work with your team on architecture, hiring, and delivery.
+
+### Advisor
+
+Regular calls with you as a founder or CTO, or a seat on your advisory board. A second opinion on technology and AI strategy, architecture, the team, and vendors before you commit to the big decisions.
+
+We agree the scope, decision authority, and time commitment before starting.
+
+### AI Engineering & Developer Tools
+
+When you need it built, not only designed. I build AI-powered features and custom AI tools into existing products, connecting models and AI Agents to your APIs, data, tools, and workflows.
+
+I integrate AI tools into development and business processes, including IDEs, CI/CD, testing, and internal tools. We look for useful applications that fit your architecture and data, and work with your team to put them into practice.
+
+### 0→1 Product Development
 
 I take a technical idea to a first working product or service: exploring the architecture, testing assumptions, and writing code alongside your team. We can focus on a prototype to test one risky idea, with code you own.
 
-## JetBrains Integrations & Plugins
+### JetBrains Integrations & Plugins
 
 I bring [deep experience with JetBrains technology and developer tools](https://jonnyzzz.com/about/). I can build integrations and plugins for IntelliJ-based IDEs, including Android Studio, and JetBrains TeamCity. I also know IDE Services and Toolbox Enterprise from the inside and can help with migration, its architecture, and integrations.
 
-I can connect your AI Agents and tools with your JetBrains experiences to empower your AI Agents and/or people.
+I connect your AI Agents and internal tools to JetBrains IDEs.
 
 ### IntelliJ Plugin Testing with AI Agents
 
@@ -38,13 +117,9 @@ Every run records video, screenshots, agent tool calls, and IDE logs, with a thr
 
 [redvig.dev/plugin-testing](https://redvig.dev/plugin-testing/) · [poc@redvig.dev](mailto:poc@redvig.dev)
 
-## Fractional & Interim CTO
-
-I provide ongoing part-time technology leadership or temporary leadership through a transition. Depending on your needs, engagements can be at Director, VP Engineering, or CTO level. I connect technical direction and priorities to product goals, working with your team on architecture, hiring, and delivery.
-
-We agree the scope, decision authority, and time commitment before starting.
-
 ## Testimonials
+
+What people I worked with say
 
 * > “The depth of knowledge that Eugene has is outstanding. I’ve seen it first hand. Best wishes for this journey, Eugene.”
 
@@ -71,20 +146,39 @@ We agree the scope, decision authority, and time commitment before starting.
 
   Alexey Barsov Software Developer at JetBrains Worked with Eugene on the same team · [LinkedIn](https://www.linkedin.com/in/jonnyzzz/details/recommendations/)
 
-## Projects
+## Highlights from my current work
 
-* [redvig](https://jonnyzzz.com/projects/#redvig) — gives your coding agent a real IDE: project model, refactorings, debugger, and test runs.
-* [MCP Steroid](https://jonnyzzz.com/projects/#mcp-steroid) — an IntelliJ MCP server where AI Agents run Kotlin code inside the IDE, with vision and review gates.
-* [run-agent.sh](https://jonnyzzz.com/projects/#run-agent) — multi-agent orchestration for Claude, Codex, and Gemini working on the same codebase.
-* [Plugin Hot Reload](https://jonnyzzz.com/projects/#plugin-hot-reload) — reload IntelliJ plugins over HTTP without restarting the IDE.
+redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
+
+* [redvig](https://jonnyzzz.com/projects/#redvig)
+  Gives your coding agent a real IDE: the project model, refactorings, a debugger, and real test runs, with any AI Agent and model provider.
+
+  [redvig.dev](https://redvig.dev/)
+
+* [MCP Steroid](https://jonnyzzz.com/projects/#mcp-steroid)
+  An IntelliJ MCP server where AI Agents run Kotlin code inside the IDE, with vision, OCR, and human review gates.
+
+  [GitHub](https://github.com/jonnyzzz/mcp-steroid)
+
+* [run-agent.sh](https://jonnyzzz.com/projects/#run-agent)
+  Multi-agent orchestration: dozens of AI Agents, Claude, Codex, and Gemini, in parallel on the same codebase.
+
+  [run-agent.sh](https://run-agent.sh/)
+
+* [Plugin Hot Reload](https://jonnyzzz.com/projects/#plugin-hot-reload)
+  Reload IntelliJ plugins over HTTP without restarting the IDE.
+
+  [GitHub](https://github.com/jonnyzzz/intellij-plugin-hot-reload)
 
 [All projects →](https://jonnyzzz.com/projects/)
 
 ## How to work with me
 
+A free intro call, then we agree the next step together
+
 1.  **Free introductory call.** We discuss your product, team, needs, and goals to see whether we’re a good fit and decide what comes next.
 2.  **Agree the next step.** We agree priorities, scope, budget, and commitment before paid work begins. The introductory call carries no obligation.
-3.  **Start with practical work.** We tackle useful improvements first, through hands-on engineering or technology leadership, as agreed.
+3.  **Start with practical work.** We tackle useful improvements first, as agreed: with the subscription, a role in your company, advising, or a project.
 
 Tell me what you’re building and where you need a technical partner. A few sentences are enough: the product, the stage, and what is blocking you.
 
