@@ -3,7 +3,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <link href="https://jonnyzzz.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://jonnyzzz.com/" rel="alternate" type="text/html" />
-  <updated>2026-12-08T16:51:17+00:00</updated>
+  <updated>2026-12-22T10:40:14+00:00</updated>
   <id>https://jonnyzzz.com/</id>
 
   
@@ -17,6 +17,287 @@
   
 
   
+  
+  <entry>
+    <title type="html">Rattle in IntelliJ: From a Function to Its Proof in One Click</title>
+    <link href="https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/" rel="alternate" type="text/html" title="Rattle in IntelliJ: From a Function to Its Proof in One Click" />
+    <published>2026-12-22T00:00:00+00:00</published>
+    <updated>2026-12-22T00:00:00+00:00</updated>
+    <id>https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij</id>
+    <content type="html" xml:base="https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/">&lt;p&gt;One function, three files. The code is in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;src/&lt;/code&gt;, the definitions its contract uses are in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;specs/&lt;/code&gt;,
+and the proof that it does what it says is in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;proofs/&lt;/code&gt;. How do you read that without an IDE?&lt;/p&gt;
+
+&lt;p&gt;On December 17, Anthropic released &lt;a href=&quot;https://github.com/anthropics/rattle&quot;&gt;Rattle&lt;/a&gt;, a Rust-like, dependently-typed language, as a research preview.
+In a plain text editor, reading its code means a lot of searching.
+So there is now &lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle&quot;&gt;Rattle and AnTT&lt;/a&gt;, an open-source plugin for IntelliJ IDEA, Android Studio, and
+other IntelliJ-based IDEs.&lt;/p&gt;
+
+&lt;p&gt;Here is the whole tour in 55 seconds, without sound:&lt;/p&gt;
+
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;https://www.youtube.com/embed/Q4tq-J0325A&quot; title=&quot;Rattle and AnTT plugin for IntelliJ IDEA and Android Studio&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen=&quot;&quot;&gt;&lt;/iframe&gt;
+
+&lt;p&gt;The rest of this post is the same tour, only slower.&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Do you want a full Rattle IDE?&lt;/strong&gt; That is the next big idea, and I’d like to know if you need it.
+&lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle/issues/4&quot;&gt;Vote for it on GitHub&lt;/a&gt; with a 👍&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;two-languages-in-one-file&quot;&gt;Two Languages in One File&lt;/h2&gt;
+
+&lt;p&gt;Rattle looks like Rust. What is new are the contracts. A function can say what it &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;requires&lt;/code&gt; and what it &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ensures&lt;/code&gt;,
+and the compiler wants a proof of it. Contracts and proofs are written in the second language, AnTT,
+which is a proof assistant of its own.&lt;/p&gt;
+
+&lt;p&gt;I use the &lt;a href=&quot;https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;exprc&lt;/code&gt; example&lt;/a&gt; from the Rattle repository for this tour. It is a small verified compiler:
+it turns expressions such as &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;1 2 add 7 mul neg&lt;/code&gt; into an x86 Linux executable. This is its central function:&lt;/p&gt;
+
+&lt;div class=&quot;language-rust highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;k&quot;&gt;pub&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;evaluate&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;expr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Expr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;-&amp;gt;&lt;/span&gt; &lt;span class=&quot;nb&quot;&gt;Vec&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;u8&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;ensures&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;Computes&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;result&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;twin&lt;/span&gt;&lt;span class=&quot;py&quot;&gt;.eval&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;expr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;mut&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;code&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;Vec&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;new&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;();&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;mut&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tasks&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nd&quot;&gt;vec!&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;nn&quot;&gt;Task&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;Visit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;expr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)];&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;while&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;Some&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;task&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tasks&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;.pop&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+        &lt;span class=&quot;k&quot;&gt;match&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;task&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+            &lt;span class=&quot;nn&quot;&gt;Task&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;Visit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;part&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;visit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;mut&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;tasks&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;part&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
+            &lt;span class=&quot;nn&quot;&gt;Task&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;::&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;Emit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;instr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;k&quot;&gt;=&amp;gt;&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;encode&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;&amp;amp;&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;mut&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;code&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;instr&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;
+        &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+    &lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;tasks&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;.destroy_empty&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;();&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;code&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;The &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ensures&lt;/code&gt; line says that the returned bytes, when a processor runs them, compute the value of the expression.
+Everything between these braces is AnTT, with its own keywords, comments, and rules for names.
+In AnTT &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;x+y&lt;/code&gt; without spaces is one name, not a sum!&lt;/p&gt;
+
+&lt;p&gt;So the plugin switches languages at the brace. A clause gets AnTT highlighting, and the
+code around it stays Rattle:&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-22-rattle-overview.png&quot; alt=&quot;A Rattle function with its contract, next to the project tree and the structure view&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Mutable variables are underlined, parameters and fields have their own colors, and the structure view lists
+functions, types and their variants. Colors are configurable for each of the languages&lt;/p&gt;
+
+&lt;h2 id=&quot;read-the-contract-where-you-call&quot;&gt;Read the Contract Where You Call&lt;/h2&gt;
+
+&lt;p&gt;When you call a function in Rattle, its contract is what you get to know about it. The proof of the caller only
+sees the contracts of functions it calls. That makes the contract the most useful part of documentation,
+so Quick Documentation shows all of it, together with the comment:&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-22-rattle-documentation.png&quot; alt=&quot;A popup with the signature, the contract and the comment of the visit function&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;No need to leave the line you are reading.&lt;/p&gt;
+
+&lt;h2 id=&quot;from-the-function-to-its-proof&quot;&gt;From the Function to Its Proof&lt;/h2&gt;
+
+&lt;p&gt;This is the part you will not find in a plugin for Rust. Take the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;unary&lt;/code&gt; function from the same file:&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;fn unary(op: UnOp) -&amp;gt; Instr
+    ensures {
+        (code : List ℕ)
+        → Encodes code result
+        → SetsRax code 0 λ before. twin.UnOp-eval op (rax before)
+    }
+{
+    match op {
+        UnOp::Neg =&amp;gt; Neg(Rax),
+        UnOp::Not =&amp;gt; Not(Rax),
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;Where is the proof? There is no link to it in the code. The Rattle compiler generates a &lt;em&gt;goal&lt;/em&gt; from the contract and
+names it after the function. A proof in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;proofs/Evaluate.antt&lt;/code&gt; then refers to that name:&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;pub evaluate-unary-returns : needs.evaluate-unary-returns-goal
+evaluate-unary-returns it = elim it.match-op.branch [
+  | inl way ↦ rw (way.in-Neg.is, way.value-is) negates
+  | inr way ↦ rw (way.in-Not.is, way.value-is) inverts
+]
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;evaluate&lt;/code&gt; is the file, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;unary&lt;/code&gt; is the function, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;returns&lt;/code&gt; is about its result. The plugin knows this naming scheme,
+so there is an icon in the gutter next to &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;unary&lt;/code&gt; that opens the proof, and an icon next to the proof that
+brings you back:&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-22-rattle-proof.png&quot; alt=&quot;The unary function on the left, and its proof in AnTT on the right&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;With both in a split editor you see how two branches of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;match&lt;/code&gt; become two cases of the proof.&lt;/p&gt;
+
+&lt;h2 id=&quot;following-the-names&quot;&gt;Following the Names&lt;/h2&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Go to Declaration&lt;/code&gt; works across the two languages. In a contract, click on &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;DoesAll&lt;/code&gt;, and you land in
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;specs/Evaluate.antt&lt;/code&gt;, where it is defined. From there, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Find Usages&lt;/code&gt; goes in the opposite direction, and finds all 19
+places in code, specs and proofs:&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-22-rattle-usages.png&quot; alt=&quot;A popup with the 19 usages of DoesAll in .antt and .rt files&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Rename uses the same knowledge, so changing a definition in the specs also updates the contracts that mention it.
+Go to Class and Go to Symbol work too&lt;/p&gt;
+
+&lt;h2 id=&quot;how-do-i-type-&quot;&gt;How Do I Type &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;→&lt;/code&gt;?&lt;/h2&gt;
+
+&lt;p&gt;AnTT code is full of symbols: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;→&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;≡&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;∷&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;λ&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ℕ&lt;/code&gt;. None of them is on a usual keyboard. In the plugin you type a backslash
+and a name. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;\to&lt;/code&gt; gives &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;→&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;\==&lt;/code&gt; gives &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;≡&lt;/code&gt;, and completion shows the rest:&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-22-rattle-symbols.png&quot; alt=&quot;The completion popup with symbols and their names&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;There was a funny side effect. IntelliJ has an inspection that warns about non-ASCII characters in code. That is a good
+idea for Java, and a terrible one for a language where the arrow is a part of the syntax.
+We turned it off for AnTT.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-obvious-index-was-too-slow&quot;&gt;The Obvious Index Was Too Slow&lt;/h2&gt;
+
+&lt;p&gt;An IDE needs to know where every name is declared. The obvious way is to parse each file and put its
+declarations to an index. It worked great on the examples. Then I opened the whole Rattle repository, and the IDE
+took too long to analyze it.&lt;/p&gt;
+
+&lt;p&gt;The reason is the proofs. The repository has more than 500 MB of AnTT files, a big part of it is Mathlib
+translated from Lean. There were two problems:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Indexing parsed every proof&lt;/strong&gt;, only to find names at its beginning.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Resolving a name parsed too much.&lt;/strong&gt; A name like &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;new&lt;/code&gt; is declared in hundreds of files, and we parsed
+each of them to pick the right one.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;What we do now:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;For AnTT files, the index doesn’t use the parser. It looks only at how lines start, because in AnTT the
+layout tells where a declaration begins. A test compares it with the real parser on the Rattle sources, without Mathlib.&lt;/li&gt;
+  &lt;li&gt;The index stores enough about each declaration to choose the right one. Only the
+target file is parsed in the end.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The other lesson is about broken code. Code in an editor is broken most of the time, simply because you are typing it.
+Our first parsers could hang on some of such inputs, for example on a line starting with &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;=&lt;/code&gt;.
+Now every lookahead has a limit, and tests cut and damage the examples in many ways to check that nothing hangs.&lt;/p&gt;
+
+&lt;h2 id=&quot;built-with-ai-agents&quot;&gt;Built with AI Agents&lt;/h2&gt;
+
+&lt;p&gt;I did not write this code by hand. Claude Code wrote the plugin, and I was telling it what to do, what to check, and what I
+did not like when I tried it. Then I asked Codex to review the result. It found real bugs in scopes and
+renaming, and fixed them in a branch. Claude reviewed that branch before we merged it.&lt;/p&gt;
+
+&lt;p&gt;The first commit was in the evening of December 21, and version 1.142 was released next morning.&lt;/p&gt;
+
+&lt;p&gt;What made it possible is the feedback loop. AI Agents need a way to know that they are wrong, and here
+the Rattle repository itself is the best test data. GitHub Actions run all of this on every push:&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Check&lt;/th&gt;
+      &lt;th&gt;Result&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Tests of the plugin&lt;/td&gt;
+      &lt;td&gt;141&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Rattle and AnTT files parsed, without Mathlib&lt;/td&gt;
+      &lt;td&gt;38,097&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Names in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.rt&lt;/code&gt; files of Rattle’s tests that resolve&lt;/td&gt;
+      &lt;td&gt;95.2%&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;The same for &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.antt&lt;/code&gt; files&lt;/td&gt;
+      &lt;td&gt;87.4%&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;IDEs checked with the Plugin Verifier&lt;/td&gt;
+      &lt;td&gt;IntelliJ IDEA 2026.2 and 2026.3, Android Studio 2026.2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;The percentages leave out built-in words, such as &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;u8&lt;/code&gt;, which have no declaration to open.&lt;/p&gt;
+
+&lt;p&gt;I wrote more about testing plugins in a real IDE in
+&lt;a href=&quot;/blog/2026/07/05/intellij-in-docker-integration-tests/&quot;&gt;A Real IntelliJ IDEA Inside Docker&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-it-does-not-do-yet&quot;&gt;What It Does Not Do Yet&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;It does not check proofs.&lt;/strong&gt; The plugin reads code by itself and never runs the Rattle tools. A proof without red
+marks in the IDE may still be wrong. There are no official Rattle binaries yet, and
+&lt;a href=&quot;https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source&quot;&gt;building the compiler&lt;/a&gt; takes four to six hours. Once there are binaries for every OS, I plan to
+download them from the plugin.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;It does not infer types like the compiler does.&lt;/strong&gt; A method after a long chain of calls may lead to several places,
+or to nowhere. The same is true for names that macros generate.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Rattle itself is a research preview.&lt;/strong&gt; Its README says that it is not maintained and not security audited,
+and that it supports only x86-64 Linux. The plugin works on any OS, since it only reads the code.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;If you need the real checker today, AnTT has a language server. Build &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;antt&lt;/code&gt; from source, and you can connect
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;antt lsp&lt;/code&gt; with any LSP client for IntelliJ, next to the plugin.&lt;/p&gt;
+
+&lt;h2 id=&quot;try-it&quot;&gt;Try It&lt;/h2&gt;
+
+&lt;p&gt;The plugin is in review on JetBrains Marketplace right now. You do not need to wait for it:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Download &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ij-rattle-1.142.zip&lt;/code&gt; from &lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle/releases&quot;&gt;GitHub Releases&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;In the IDE, open &lt;strong&gt;Settings → Plugins → ⚙ → Install Plugin from Disk…&lt;/strong&gt; and select the ZIP.
+You need version 2026.2 or newer&lt;/li&gt;
+  &lt;li&gt;Clone &lt;a href=&quot;https://github.com/anthropics/rattle&quot;&gt;Rattle&lt;/a&gt;, and open it in the IDE&lt;/li&gt;
+  &lt;li&gt;Start from &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;rattle/examples/exprc/src/evaluate.rt&lt;/code&gt;, and click the icon next to &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;unary&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;The &lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle&quot;&gt;source code&lt;/a&gt; is under Apache 2.0. It is an unofficial community plugin, it is not affiliated with Anthropic
+or JetBrains.&lt;/p&gt;
+
+&lt;p&gt;Find a name in the Rattle sources that leads to a wrong place, or to nowhere, and
+&lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle/issues&quot;&gt;open an issue&lt;/a&gt; with that line of code. We’ll turn it into a test.&lt;/p&gt;
+
+&lt;h2 id=&quot;vote-for-the-rattle-ide&quot;&gt;Vote for the Rattle IDE&lt;/h2&gt;
+
+&lt;p&gt;A plugin is a good start. The goal is bigger: turn it into a full-fledged open-source IDE for Rattle.
+That means a focused and lightweight application only for this language, with support for
+language servers, and the other features you need to work on code and proofs.&lt;/p&gt;
+
+&lt;p&gt;It does not exist yet, and it is a complex project. Before going there, I want to see how many people need it:&lt;/p&gt;
+
+&lt;p&gt;👉 &lt;a href=&quot;https://github.com/jonnyzzz/ij-rattle/issues/4&quot;&gt;Vote for the Rattle IDE in issue #4&lt;/a&gt;, add a 👍 there&lt;/p&gt;
+
+&lt;p&gt;A comment helps even more. What do you do with Rattle, and what is missing in your editor today?
+I am also looking for pre-seed or other funding for this work, the contact is in the issue&lt;/p&gt;</content>
+
+  
+  
+  
+  
+  
+
+    <author>
+      <name>Eugene Petrenko</name>
+    </author>
+
+  
+    <category term="rattle" />
+  
+    <category term="intellij" />
+  
+    <category term="android-studio" />
+  
+    <category term="plugin-development" />
+  
+    <category term="formal-verification" />
+  
+    <category term="open-source" />
+  
+    <category term="ai-coding" />
+  
+    <summary type="html">Rattle is a new Rust-like language from Anthropic, where functions carry contracts and proofs. I made an open-source plugin that supports it in IntelliJ IDEA and Android Studio. Here is a walk-through, with a video, and the story of how it was built with AI Agents.</summary>
+  
+  </entry>
   
   <entry>
     <title type="html">Disposable Software – Abstractions Are the Complexity?</title>
@@ -3649,414 +3930,6 @@ tree — the protocol and format docs themselves were promoted to the top-level 
     <category term="workflow" />
   
     <summary type="html">Part 2 — how the git proxy intercepts HTTPS, forces a parseable pack, logs every commit, pins the objects with marker refs, and survives the sharp edges of a signed, atomic protocol.</summary>
-  
-  </entry>
-  
-  <entry>
-    <title type="html">What Did the Agent Just Push? Auditing Git for AI Agents</title>
-    <link href="https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/" rel="alternate" type="text/html" title="What Did the Agent Just Push? Auditing Git for AI Agents" />
-    <published>2026-06-20T00:00:00+00:00</published>
-    <updated>2026-06-20T00:00:00+00:00</updated>
-    <id>https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents</id>
-    <content type="html" xml:base="https://jonnyzzz.com/blog/2026/06/20/auditing-git-for-ai-agents/">&lt;p&gt;You hand a repository to an autonomous AI Agent and let it work. It clones, branches, commits, pushes,
-maybe opens a pull request. A few minutes later it tells you it is done. Two questions stay on the table,
-and neither has a comfortable answer:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Which commits did it actually produce?&lt;/strong&gt; Not the summary it wrote for you — the real objects that
-landed on the server.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Are you sure it only touched the branches you allowed?&lt;/strong&gt; One confused agent force-pushing &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;main&lt;/code&gt; is
-a bad afternoon.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;I have been running fleets of agents on the same codebases for a while now (see
-&lt;a href=&quot;/blog/2026/01/30/orchestrating-ai-fleets/&quot;&gt;Orchestrating AI Fleets&lt;/a&gt; and the
-&lt;a href=&quot;/blog/2026/02/02/git-fork-pattern/&quot;&gt;Git Fork Pattern&lt;/a&gt;), and the more agents you run, the
-more these two questions turn from curiosity into operational risk. This post is about answering them at
-the layer where the truth lives: &lt;strong&gt;git itself&lt;/strong&gt;.&lt;/p&gt;
-
-&lt;p&gt;This post is the approach: why this is a git problem, the one rule that makes everything else possible, and
-the two mechanisms — a git proxy and git hooks — at a level you can reason about and act on. The deepest
-wire-protocol mechanics of the proxy are involved enough that they get their own follow-up; here we cover
-the shape and the decisions, with enough pseudo-code that your AI Agent can start implementing it in your
-stack.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;h2 id=&quot;why-this-is-a-git-problem-not-a-policy-document&quot;&gt;Why This Is a Git Problem, Not a Policy Document&lt;/h2&gt;
-
-&lt;p&gt;The naive answer is “just tell the agent which branches it may touch.” That is a policy. Policies are
-suggestions to a process that has a shell, a network, and a strong urge to finish its task. Agents are
-smart — give one a constraint phrased as a request and it may find a creative way around it, not out of
-bad intent but because working around obstacles is literally what we trained it to do.&lt;/p&gt;
-
-&lt;p&gt;So we do not rely on asking nicely. We rely on two properties:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Blast radius&lt;/strong&gt; — only the heads we selected can change on the real server, enforced somewhere the
-agent cannot route around.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Provenance&lt;/strong&gt; — every commit the agent created is captured and attributed, so we can recover, review,
-and audit it after the fact. This will be a great source for iterative learning later.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;There are two ways to get there. The first is a &lt;strong&gt;git proxy&lt;/strong&gt; that sits outside the agent’s sandbox — the
-hard boundary. The second is &lt;strong&gt;git hooks&lt;/strong&gt; baked into the sandbox image — a lighter, best-effort layer for
-when you own the image but not the network path. We use the proxy as the real wall and treat hooks as
-extra telemetry. Here is why.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-one-rule-underneath-everything-dont-give-agents-the-real-keys&quot;&gt;The One Rule Underneath Everything: Don’t Give Agents the Real Keys&lt;/h2&gt;
-
-&lt;p&gt;Before any proxy or hook, there is a decision that makes the rest possible.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The agent never holds the credentials to the real git server.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;Inside the sandbox, the agent gets a short-lived, scoped token that authenticates it to &lt;em&gt;our&lt;/em&gt; endpoint —
-not to GitHub or Space, not to your internal git host. We inject that token the boring way: a git credential helper
-or a URL rewrite, never the real key on disk. The real push credential lives in the proxy, which the agent
-cannot read. When a push is allowed, the proxy authenticates upstream with its own service credential.&lt;/p&gt;
-
-&lt;p&gt;This is the property that survives a clever agent. A sandbox is a permission boundary, and inside its own
-sandbox an agent may have enough rights to do almost anything — read its environment, rewrite files,
-disable the tooling we installed. If the real key were anywhere in that environment, a determined agent
-could find it and talk to the Git server directly, and every control we built would be decoration. Because the
-key is &lt;em&gt;not&lt;/em&gt; there, the worst an escaped agent can reach is the proxy — and the proxy enforces policy and
-holds the key. The blast radius is bounded by where the credential lives, not by how well-behaved the
-agent is&lt;/p&gt;
-
-&lt;p&gt;I want to note – the pattern how we are going to limit the agent push/pull operations is not standard,
-and potentially is hard-to-impossible to implement out of the box with GitHub, Space or any third-party Git host.
-Agentic AI opens yet another direction for us – software is now very cheap to build, given you know how.&lt;/p&gt;
-
-&lt;p&gt;Below we explain enough ideas to implement it. Git supports multiple protocols, including HTTP, SSH, &lt;del&gt;and Git over TCP&lt;/del&gt;.
-We decided to use HTTP below, but the same technique can be applied to other protocols as well, mainly to SSH.&lt;/p&gt;
-
-&lt;h2 id=&quot;solution-1-the-git-proxy--the-hard-boundary&quot;&gt;Solution 1: The Git Proxy — the Hard Boundary&lt;/h2&gt;
-
-&lt;p&gt;A git push over HTTP is a surprisingly inspectable conversation. If you put a proxy on the path between the
-agent and the server, you can read the whole exchange, decide whether to allow it, and capture everything
-that flows through — without the agent being able to tell the difference, and without it being able to go
-around you, because it has nowhere else to go&lt;/p&gt;
-
-&lt;h3 id=&quot;what-a-push-actually-looks-like-on-the-wire&quot;&gt;What a push actually looks like on the wire&lt;/h3&gt;
-
-&lt;p&gt;Git’s “smart HTTP” protocol does a push in two HTTP requests
-(&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-http&quot;&gt;gitprotocol-http&lt;/a&gt;):&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;&lt;strong&gt;Ref advertisement&lt;/strong&gt; — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;GET /info/refs?service=git-receive-pack&lt;/code&gt;. After a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;# service=git-receive-pack&lt;/code&gt;
-header line and a flush, the server lists every ref and its current object id, and on the &lt;em&gt;first&lt;/em&gt; ref
-line it appends a NUL byte followed by the
-&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-capabilities&quot;&gt;capabilities&lt;/a&gt; it supports.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;The push itself&lt;/strong&gt; — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;POST /git-receive-pack&lt;/code&gt;. The body is a sequence of commands (“update
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;refs/heads/x&lt;/code&gt; from &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;&amp;lt;old&amp;gt;&lt;/code&gt; to &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;&amp;lt;new&amp;gt;&lt;/code&gt;”) followed by a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PACK&lt;/code&gt; — the binary blob of objects being
-transferred.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;The advertisement, the command list and the status report are all framed in &lt;strong&gt;pkt-lines&lt;/strong&gt;: a 4-byte hex
-length prefix in front of each chunk, with a special &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;0000&lt;/code&gt; “flush” packet as a separator
-(&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-common&quot;&gt;gitprotocol-common&lt;/a&gt;). The &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PACK&lt;/code&gt; payload itself is raw
-bytes that follow the command section. That framing is the whole reason a proxy can parse the stream
-cheaply — you always know where the next record starts.&lt;/p&gt;
-
-&lt;h3 id=&quot;enforcement-reject-the-heads-you-didnt-allow&quot;&gt;Enforcement: reject the heads you didn’t allow&lt;/h3&gt;
-
-&lt;p&gt;This is the easy and most valuable half. The &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ref-update&lt;/code&gt; commands sit in plain pkt-lines at the front of the
-POST body, &lt;em&gt;before&lt;/em&gt; the pack. Parse them, compare each target ref against your allow-list, and refuse the
-ones that don’t match — before a single byte reaches the real server.&lt;/p&gt;
-
-&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;on POST /git-receive-pack(body):
-    # read pkt-lines until the 0000 flush that ends the
-    # command list; the pack begins right after it.
-    # --signed wraps the commands in a push-cert ...
-    # push-cert-end block (then push-options): parse the
-    # commands from inside it and forward the cert
-    # byte-for-byte — the signature covers it
-    commands, pack = split_at_pack(body)
-
-    for (old, new, ref) in parse_commands(commands):
-
-        # e.g. only refs/heads/agent/* may change
-        if not allowed(ref):                      
-            return reject(ref, &quot;ref not in allow-list&quot;)
-
-        if is_delete(new) and not allow_deletes(ref):
-            return reject(ref, &quot;deletes not permitted&quot;)
-
-    # only now, with our real credential
-    response = forward_upstream(body)
-
-    # the audit trail — the capture step, in a follow-up
-    capture(response, pack)
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;Because the proxy holds the credential and the agent does not, this is a wall, not a request. An agent
-that dislikes the wall cannot push around it — its token only opens the proxy.&lt;/p&gt;
-
-&lt;p&gt;That is the enforcement half — the part that bounds the blast radius, and the part you can ship first. The
-other half is &lt;em&gt;capture&lt;/em&gt;: getting the traffic to the proxy in the first place, reading the pushed pack,
-logging every commit, and keeping the objects alive for recovery. It turns out to be a meaty topic on its
-own — MITM and endpoint classification, thin packs and the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;no-thin&lt;/code&gt; trick, why a pack gives you whole
-files and not diffs, backup marker refs, and the side-effects of sitting in the middle of a signed, atomic
-protocol — so I’ll give the build its own follow-up post. If
-you only ever do one thing, do enforcement; if you want the audit trail too, that follow-up is where it
-gets built.&lt;/p&gt;
-
-&lt;h2 id=&quot;solution-2-git-hooks--the-lighter-in-container-alternative&quot;&gt;Solution 2: Git Hooks — the Lighter, In-Container Alternative&lt;/h2&gt;
-
-&lt;p&gt;The proxy needs you to control the network path. Sometimes you don’t — you control the &lt;em&gt;image&lt;/em&gt; the agent
-runs in, but the egress is whatever it is. In that case &lt;a href=&quot;https://git-scm.com/docs/githooks&quot;&gt;git hooks&lt;/a&gt; get
-you most of the provenance, with none of the wire-protocol work.&lt;/p&gt;
-
-&lt;p&gt;The idea: stamp every commit with a session id as it is created, and capture artifacts on push.&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;prepare-commit-msg&lt;/code&gt;&lt;/strong&gt; is the primary tagging point. It fires for commit, amend, merge, cherry-pick and
-the rebase reword/squash/fixup paths — and, crucially, it is &lt;strong&gt;not&lt;/strong&gt; suppressed by &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git commit
---no-verify&lt;/code&gt; (unlike &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pre-commit&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;commit-msg&lt;/code&gt;, which are). That is exactly why it is the &lt;em&gt;primary&lt;/em&gt;
-tag: the one commit-time hook the agent can’t wave away. Have it append
-a &lt;a href=&quot;https://git-scm.com/docs/git-interpret-trailers&quot;&gt;trailer&lt;/a&gt; like &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Agent-Session: &amp;lt;id&amp;gt;&lt;/code&gt; to the message. A
-trailer is a structured &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Key: value&lt;/code&gt; line at the end of the message, the same machinery as
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Signed-off-by&lt;/code&gt;, so it survives rebases and you can grep for it later. Re-collect existing values and
-re-emit one block, so a squash &lt;em&gt;preserves distinct&lt;/em&gt; sessions and &lt;em&gt;dedups identical&lt;/em&gt; ones.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;commit-msg&lt;/code&gt;&lt;/strong&gt; is a thin validator — a second chance to confirm the trailer is present. Like the
-others, it only observes and never blocks the commit.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;post-rewrite&lt;/code&gt;&lt;/strong&gt; records old→new commit mapping after amend/rebase, so provenance follows the rewrite.
-(Mind the detail: its stdin is &lt;em&gt;space&lt;/em&gt;-separated, not tab.)&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pre-push&lt;/code&gt;&lt;/strong&gt; is the enforcement-and-capture net. If it finds an untagged commit, it rewrites the whole
-pushed suffix in topological order with a checkout-free
-&lt;a href=&quot;https://git-scm.com/docs/git-commit-tree&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git commit-tree&lt;/code&gt;&lt;/a&gt; — no rebase, so no dirty-tree or
-empty-commit hazards — re-parenting each descendant onto its rewritten ancestor (and keeping every parent
-of a merge with repeated &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-p&lt;/code&gt;), then moves the branch and &lt;strong&gt;aborts the push&lt;/strong&gt; so the corrected commits go
-out on the retry. That auto-rewrite only makes sense when the pushed &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;&amp;lt;local-ref&amp;gt;&lt;/code&gt; is a real
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;refs/heads/*&lt;/code&gt; branch; for a delete, a detached-HEAD push or a raw-SHA push there is no branch to move, so
-abort with instructions instead. On a clean push it captures — a
-&lt;a href=&quot;https://git-scm.com/docs/git-bundle&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git bundle&lt;/code&gt;&lt;/a&gt; (validate it with &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git bundle verify&lt;/code&gt;), per-commit
-patches, and a small &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;metadata.json&lt;/code&gt;. Be honest about what this is, though: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pre-push&lt;/code&gt; fires &lt;em&gt;before&lt;/em&gt; the
-remote answers, so these are &lt;strong&gt;attempted-push artifacts&lt;/strong&gt; — they record what the agent tried to send, not
-what the server finally accepted. For “what actually landed”, you need the proxy or a server-side hook.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;To make the hooks apply to &lt;em&gt;every&lt;/em&gt; repository — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/workspace&lt;/code&gt; and any clone the agent makes later — wire
-them through &lt;a href=&quot;https://git-scm.com/docs/git-config&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;core.hooksPath&lt;/code&gt;&lt;/a&gt; rather than copying files into each
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.git/hooks&lt;/code&gt;. Bake the hooks into the image root-owned and read-only, and set &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;core.hooksPath&lt;/code&gt; in the
-root-owned &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/gitconfig&lt;/code&gt;.&lt;/p&gt;
-
-&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;# Dockerfile (sketch)
-COPY --chmod=555 --chown=root:root githooks/ /opt/githooks/
-RUN git config --system core.hooksPath /opt/githooks
-# resolve one canonical Agent-Session id in the entrypoint and write it to a fixed, well-known FILE
-# (say /.session_id) that the hooks read — NOT an env var. A file is harder for the agent to unset or
-# forge than the environment, and it survives sub-shells and `git` wrappers. Pre-create it owner-writable
-# in the image (the entrypoint runs non-root); a missing or blank file just means &quot;skip tagging&quot; — the
-# hooks still never block.
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;Why a file and not the obvious environment variable: the agent shares that environment. It can &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;unset&lt;/code&gt; the
-variable, override it, or spawn &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git&lt;/code&gt; with a scrubbed env — the same class of bypass we just saw with
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;GIT_CONFIG_*&lt;/code&gt;. A fixed path the entrypoint writes once, before the agent runs, is a smaller target. It is
-still inside the sandbox, so still defeat-able by a determined agent — but it removes the easy footgun, and
-that is the right bar for a best-effort layer.&lt;/p&gt;
-
-&lt;h3 id=&quot;hooks-can-be-broken-by-the-agent-or-an-ide--and-thats-expected&quot;&gt;Hooks Can Be Broken by the Agent or an IDE — and That’s Expected&lt;/h3&gt;
-
-&lt;p&gt;Here is the part most write-ups skip, and the reason hooks are the &lt;em&gt;second&lt;/em&gt; solution, not the first.&lt;/p&gt;
-
-&lt;p&gt;A hook runs &lt;em&gt;inside the agent’s sandbox&lt;/em&gt;, which means it lives in a place where the agent often has enough
-permissions to defeat it. The honest list of holes:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Config precedence runs the wrong way for you.&lt;/strong&gt; It is tempting to think &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/gitconfig&lt;/code&gt; is
-authoritative because it is “system”. It is the opposite — system config is the &lt;em&gt;lowest&lt;/em&gt; precedence, and
-a per-user &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;~/.gitconfig&lt;/code&gt; overrides it (&lt;a href=&quot;https://git-scm.com/docs/git-config&quot;&gt;git-config&lt;/a&gt;, SCOPES). So an
-agent that can write its own global config can point &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;core.hooksPath&lt;/code&gt; somewhere empty. Root-owned
-read-only files raise the bar, but precedence is not on your side.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;And precedence is only the easy bypass.&lt;/strong&gt; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git -c core.hooksPath=…&lt;/code&gt; on the command line, a repo-local
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.git/config&lt;/code&gt;, or the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;GIT_CONFIG_COUNT&lt;/code&gt; / &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;GIT_CONFIG_NOSYSTEM&lt;/code&gt; environment variables all override the
-system file too. A &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git&lt;/code&gt; wrapper that scrubs &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;GIT_CONFIG_*&lt;/code&gt; and refuses &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-c core.hooksPath=&lt;/code&gt; would close
-these, but now you are maintaining a wrapper — and you are still inside the sandbox.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git push --no-verify&lt;/code&gt; skips &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pre-push&lt;/code&gt;&lt;/strong&gt; entirely, unless you also wrap the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;git&lt;/code&gt; binary.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;A sufficiently privileged agent can just remove the hooks.&lt;/strong&gt; In a dedicated sandbox the agent may well
-have &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;sudo&lt;/code&gt; or own the filesystem. If it decides to delete &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/opt/githooks&lt;/code&gt;, it can.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;We do not treat any of this as a defect. &lt;strong&gt;Hooks are best-effort observability, not a security boundary.&lt;/strong&gt;
-They give you clean provenance for the overwhelmingly common case where the agent is doing ordinary work,
-and they cost almost nothing. The moment you need a guarantee rather than a strong default, you are back to
-the proxy — because the proxy is the one control the agent cannot reach, and the credential isolation
-behind it is the one fact the agent cannot wish away.&lt;/p&gt;
-
-&lt;p&gt;That is the whole reason for the ordering. Proxy first, hooks as a helpful layer on top.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-two-solutions-side-by-side&quot;&gt;The Two Solutions, Side by Side&lt;/h2&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;Property&lt;/th&gt;
-      &lt;th&gt;Git Proxy (Solution 1)&lt;/th&gt;
-      &lt;th&gt;Git Hooks (Solution 2)&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Where it runs&lt;/td&gt;
-      &lt;td&gt;Outside the sandbox, on the path&lt;/td&gt;
-      &lt;td&gt;Inside the sandbox image&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Can the agent bypass it?&lt;/td&gt;
-      &lt;td&gt;No — it holds the keys, agent can’t&lt;/td&gt;
-      &lt;td&gt;Yes — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;--no-verify&lt;/code&gt;, sudo, config&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Enforces blast radius&lt;/td&gt;
-      &lt;td&gt;Yes, before bytes reach the server&lt;/td&gt;
-      &lt;td&gt;Best-effort (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pre-push&lt;/code&gt; only)&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Captures every commit&lt;/td&gt;
-      &lt;td&gt;Yes (raw pack if &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;no-thin&lt;/code&gt; skipped)&lt;/td&gt;
-      &lt;td&gt;Attempts only, until a hook is off&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Needs control of the network&lt;/td&gt;
-      &lt;td&gt;Yes&lt;/td&gt;
-      &lt;td&gt;No&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Needs control of the image&lt;/td&gt;
-      &lt;td&gt;No&lt;/td&gt;
-      &lt;td&gt;Yes&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Right mental model&lt;/td&gt;
-      &lt;td&gt;A wall&lt;/td&gt;
-      &lt;td&gt;A diligent assistant&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;Access possible outside of the session&lt;/td&gt;
-      &lt;td&gt;Controlled by the proxy&lt;/td&gt;
-      &lt;td&gt;Controlled by the Git Hosting&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;If you can run only one, run the proxy. If you can run both, the hooks make the common case richer while
-the proxy guarantees the floor.&lt;/p&gt;
-
-&lt;p&gt;The long answer actually is to design and use the combination of both. For example, I believe that we
-still need to keep track of all changes that were created by the AI Agent; it will help in the future us
-better understand what happened, how quality and other project metrics were affected. It will definitely
-help us to improve the agent’s performance and the project’s quality. This information will be necessary
-to measure the impact of the agent on the project.&lt;/p&gt;
-
-&lt;p&gt;We are missing &lt;strong&gt;Solution 3&lt;/strong&gt;. The pipeline to mark, backup, and analyze all the AI-made changes at scale. I’m
-building it now.&lt;/p&gt;
-
-&lt;h2 id=&quot;meanwhile-git-itself-is-being-rebuilt-for-agents&quot;&gt;Meanwhile, Git Itself Is Being Rebuilt for Agents&lt;/h2&gt;
-
-&lt;p&gt;It is worth zooming out, because the ground under all of this is moving. In June 2026 two projects landed
-that take the same problem somewhere very different. &lt;strong&gt;Cursor Origin&lt;/strong&gt;
-(&lt;a href=&quot;https://explainx.ai/blog/cursor-origin-git-hosting-github-alternative-ai-agents-2026&quot;&gt;overview&lt;/a&gt;) is a git
-&lt;em&gt;forge&lt;/em&gt; built for agents rather than humans — its whole premise is that when dozens of background agents
-clone, branch and push against one repository at once, git’s human-scale assumptions become the bottleneck.
-And &lt;a href=&quot;https://github.com/EpicGames/lore&quot;&gt;&lt;strong&gt;Lore&lt;/strong&gt;&lt;/a&gt;, Epic Games’ new open-source version control system,
-rebuilds the &lt;em&gt;substrate&lt;/em&gt; — content-addressed, local-first, and equally at home with code and the
-multi-gigabyte binaries that games and film drag around.&lt;/p&gt;
-
-&lt;p&gt;Two different layers, one signal: version control is being rethought for a world where most commits are not
-typed by a person. That does not retire anything in this post. Most teams still run plain git against
-GitHub, GitLab or an internal host today — and even an agent-first forge has to answer the same two
-questions this whole write-up is about: &lt;em&gt;which commits did the agent produce, and did it touch only what we
-allowed?&lt;/em&gt; The boundary and the audit trail travel with you whatever the substrate; the proxy and the hooks
-are how you get them on the git you already have.&lt;/p&gt;
-
-&lt;h2 id=&quot;conclusion-ai-automation-is-not-just-running-the-jobs&quot;&gt;Conclusion: AI Automation Is Not Just Running the Jobs&lt;/h2&gt;
-
-&lt;p&gt;It is easy to think the hard part of agent automation is getting the agent to &lt;em&gt;do&lt;/em&gt; the work. It is not.
-The agent does the work happily. The hard part is everything around the work:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Bound the blast radius.&lt;/strong&gt; Assume the agent is capable and occasionally wrong, keep the real
-credentials out of its reach, and put enforcement somewhere it cannot route around. A boundary the
-agent can edit is a preference, not a boundary.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Collect the data.&lt;/strong&gt; Every commit, every push, attributed to a session and stored. Not because you
-expect disaster, but because that log is the raw material for the &lt;em&gt;next&lt;/em&gt; iteration — which prompts
-produce which diffs, where agents go off the rails, what a good run looks like versus a bad one. You
-cannot improve a system you cannot see, and an agent that pushes into a black box teaches you nothing.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;That second point is the one our team keeps coming back to. The capture is not just an audit trail; it is a
-feedback loop. The same data that lets you recover a lost branch lets you measure your fleet and tune it —
-the kind of self-improvement loop I wrote about in
-&lt;a href=&quot;/blog/2026/04/28/ai-agent-roadmap-research/&quot;&gt;the AI Agent roadmap research&lt;/a&gt; and the
-&lt;a href=&quot;/blog/2026/02/06/run-agent-multi-agent-orchestration/&quot;&gt;multi-agent orchestration&lt;/a&gt; work. Give
-agents room to run, take away the keys to the things they shouldn’t touch, and write down everything they
-do. Then read it back and make the next run better.&lt;/p&gt;
-
-&lt;p&gt;The mechanics of the proxy — how it intercepts the traffic, forces a parseable pack, logs every commit, and
-pins the objects so nothing gets garbage-collected — are involved enough to deserve their own follow-up
-post: &lt;a href=&quot;/blog/2026/06/22/inside-the-git-proxy-for-ai-agents/&quot;&gt;Inside the Git Proxy: Capturing What an AI Agent Pushed (Part 2)&lt;/a&gt;.
-And the lighter, in-container alternative — the git hooks that stamp a session id on every commit and
-capture each push from inside the sandbox — gets its own build in
-&lt;a href=&quot;/blog/2026/06/26/inside-the-git-hooks-for-ai-agents/&quot;&gt;Inside the Git Hooks: Tagging Every AI Agent Commit (Part 3)&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;If you have built something similar — a different boundary, a smarter capture, a hook trick I missed — I
-would love to hear it. Find me on &lt;a href=&quot;https://www.linkedin.com/in/jonnyzzz/&quot;&gt;LinkedIn&lt;/a&gt; or
-&lt;a href=&quot;https://twitter.com/jonnyzzz&quot;&gt;Twitter&lt;/a&gt;, and tell me what your agents tried to get away with.&lt;/p&gt;
-
-&lt;p&gt;And if your team is wiring AI Agents into real infrastructure and wants a second pair of hands on the
-isolation and audit layer — the proxy, the credential boundary, the capture pipeline — this is exactly the
-kind of problem I enjoy. I am happy to &lt;strong&gt;consult and help you build it&lt;/strong&gt;: from a quick architecture review
-to designing the whole thing with your team. Reach out on
-&lt;a href=&quot;https://www.linkedin.com/in/jonnyzzz/&quot;&gt;LinkedIn&lt;/a&gt; and let’s scope it together.&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;h2 id=&quot;git-documentation-used-in-this-post&quot;&gt;Git Documentation Used in This Post&lt;/h2&gt;
-
-&lt;p&gt;Everything above leans on the public Git documentation rather than any one implementation:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-http&quot;&gt;gitprotocol-http&lt;/a&gt; — the smart HTTP transport&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-common&quot;&gt;gitprotocol-common&lt;/a&gt; — pkt-line framing&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;https://git-scm.com/docs/gitprotocol-capabilities&quot;&gt;gitprotocol-capabilities&lt;/a&gt; — capabilities on the advertisement&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;https://git-scm.com/docs/githooks&quot;&gt;githooks&lt;/a&gt; and &lt;a href=&quot;https://git-scm.com/docs/git-config&quot;&gt;git-config&lt;/a&gt; — hooks and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;core.hooksPath&lt;/code&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;a href=&quot;https://git-scm.com/docs/git-interpret-trailers&quot;&gt;git-interpret-trailers&lt;/a&gt;, &lt;a href=&quot;https://git-scm.com/docs/git-bundle&quot;&gt;git-bundle&lt;/a&gt;, &lt;a href=&quot;https://git-scm.com/docs/git-commit-tree&quot;&gt;git-commit-tree&lt;/a&gt;, &lt;a href=&quot;https://git-scm.com/docs/git-index-pack&quot;&gt;git-index-pack&lt;/a&gt; — the hook toolbox&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;The wire-protocol and packfile internals — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;report-status&lt;/code&gt;, the pack format, push certificates — are
-covered in the follow-up post.&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;Related reading on this blog:
-&lt;a href=&quot;/blog/2026/06/22/inside-the-git-proxy-for-ai-agents/&quot;&gt;Inside the Git Proxy (Part 2)&lt;/a&gt;,
-&lt;a href=&quot;/blog/2026/06/26/inside-the-git-hooks-for-ai-agents/&quot;&gt;Inside the Git Hooks (Part 3)&lt;/a&gt;,
-&lt;a href=&quot;/blog/2026/02/02/git-fork-pattern/&quot;&gt;Git Fork Pattern&lt;/a&gt;,
-&lt;a href=&quot;/blog/2019/04/09/git-replication/&quot;&gt;Efficient Git Replication&lt;/a&gt;, and
-&lt;a href=&quot;/blog/2026/01/16/code-review-bottleneck/&quot;&gt;the code review bottleneck&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content>
-
-  
-  
-  
-  
-  
-
-    <author>
-      <name>Eugene Petrenko</name>
-    </author>
-
-  
-    <category term="ai-agents" />
-  
-    <category term="ai-coding" />
-  
-    <category term="git" />
-  
-    <category term="infrastructure" />
-  
-    <category term="workflow" />
-  
-    <summary type="html">When you hand a repo to an autonomous AI Agent, you need to bound what it can touch and capture what it did. Part 1 — the approach — keep the keys away from the agent, a git proxy as the hard boundary, and git hooks as the lighter alternative.</summary>
   
   </entry>
   

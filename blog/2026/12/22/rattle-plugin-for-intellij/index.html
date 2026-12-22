@@ -1,0 +1,597 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rattle in IntelliJ: From a Function to Its Proof in One Click &#8211; Eugene Petrenko</title>
+
+
+<meta name="description" content="Rattle is a new Rust-like language from Anthropic, where functions carry contracts and proofs. I made an open-source plugin that supports it in IntelliJ IDEA and Android Studio. Here is a walk-through, with a video, and the story of how it was built with AI Agents.
+"/>
+<meta name="keywords" content="jonnyzzz, Евгений Петренко, Eugene Petrenko, rattle, intellij, android-studio, plugin-development, formal-verification, open-source, ai-coding" />
+
+
+<!-- Twitter Cards -->
+<meta name="twitter:title" content="Rattle in IntelliJ: From a Function to Its Proof in One Click -- Eugene Petrenko" />
+<meta name="twitter:description" content="Rattle is a new Rust-like language from Anthropic, where functions carry contracts and proofs. I made an open-source plugin that supports it in IntelliJ IDEA and Android Studio. Here is a walk-through, with a video, and the story of how it was built with AI Agents." />
+<meta name="twitter:site" content="@jonnyzzz" />
+<meta name="twitter:creator" content="@jonnyzzz" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jonnyzzz.com/images/posts/2026-12-22-rattle-share.png" />
+
+<!-- Open Graph -->
+
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://jonnyzzz.com/images/posts/2026-12-22-rattle-share.png" />
+<meta property="og:title" content="Rattle in IntelliJ: From a Function to Its Proof in One Click -- Eugene Petrenko" />
+<meta property="og:description" content="Rattle is a new Rust-like language from Anthropic, where functions carry contracts and proofs. I made an open-source plugin that supports it in IntelliJ IDEA and Android Studio. Here is a walk-through, with a video, and the story of how it was built with AI Agents." />
+<meta property="og:url" content="https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/" />
+<meta property="og:site_name" content="Eugene Petrenko" />
+
+<meta property="article:tag" content="jonnyzzz" />
+
+<meta property="article:tag" content="Евгений Петренко" />
+
+<meta property="article:tag" content="Eugene Petrenko" />
+
+
+<meta property="article:tag" content="rattle" />
+
+<meta property="article:tag" content="intellij" />
+
+<meta property="article:tag" content="android-studio" />
+
+<meta property="article:tag" content="plugin-development" />
+
+<meta property="article:tag" content="formal-verification" />
+
+<meta property="article:tag" content="open-source" />
+
+<meta property="article:tag" content="ai-coding" />
+
+
+
+<!-- Webmaster Tools verfication -->
+<meta name="google-site-verification" content="MJZCyfst2Tx4KyxbOIQu1fZyOSwA_JkQu73zJcfsl2g" />
+
+
+
+
+<link rel="canonical" href="https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/" />
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="ATOM Feed" />
+<link href="https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/index.md" type="text/markdown" rel="alternate" title="Markdown" />
+<link href="https://jonnyzzz.com/blog/llms.txt" type="text/plain" rel="describedby" title="llms.txt" />
+
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+<!-- JetBrains Mono font for blockquotes and code -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="apple-touch-icon" sizes="57x57" href="/images/apple-icon-57x57.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="/images/apple-icon-60x60.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="/images/apple-icon-72x72.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="/images/apple-icon-76x76.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="/images/apple-icon-114x114.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="/images/apple-icon-120x120.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="/images/apple-icon-144x144.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="/images/apple-icon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png" />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="192x192" href="/images/android-icon-192x192.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=portrait-fullhead-20261113" />
+<link rel="manifest" href="/images/manifest.json" />
+<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="msapplication-TileImage" content="/images/ms-icon-144x144.png" />
+<meta name="theme-color" content="#ffffff" />
+
+</head>
+
+<body id="post">
+
+<div class="navigation-wrapper">
+	<nav role="navigation" id="site-nav">
+	    <button class="nav-toggle" aria-label="Toggle navigation"
+	            onclick="this.closest('.navigation-wrapper').classList.toggle('nav-open')">
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	    </button>
+	    <ul>
+      
+        
+        
+		    <li><a href="/" >Home</a></li>
+		  
+        
+        
+		    <li><a href="/about/" >About</a></li>
+		  
+        
+        
+		    <li><a href="/services/" >Services</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/blog/" class="active">Blog</a></li>
+		  
+        
+        
+		    <li><a href="/projects/" >Projects</a></li>
+		  
+        
+        
+		    <li><a href="/talks/" >Talks</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/tags/" >Tags</a></li>
+		  
+        
+        
+		    <li><a href="/support/" ><svg class="nav-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-grad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support</a></li>
+		  
+	    </ul>
+	    <div class="nav-social-icons">
+	      <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+	      <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+	      <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+	      <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+	      <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+	    </div>
+	</nav>
+</div><!-- /.navigation-wrapper -->
+
+<header class="masthead">
+	<div class="wrap">
+    <h1 class="site-title"><a href="/">Eugene Petrenko</a></h1>
+		<h2 class="site-description">
+       <span class="site-desc-block"><a href="/services/">Consulting</a> ·</span> <span class="site-desc-block">Engineering Leader & Principal Engineer ·</span> <span class="site-desc-block">Agentic Experience & Tools ·</span> <span class="site-desc-block">ex-JetBrains</span></h2>
+	</div>
+</header><!-- /.masthead -->
+
+
+<div id="main" role="main">
+  <article class="hentry">
+    
+    <div class="entry-wrapper">
+      <header class="entry-header">
+        
+          <h1 class="entry-title">Rattle in IntelliJ: From a Function to Its Proof in One Click</h1>
+        
+        <ul class="entry-tags">
+          <li><a href="/tags/#rattle" title="Pages tagged rattle">rattle</a></li><li><a href="/tags/#intellij" title="Pages tagged intellij">intellij</a></li><li><a href="/tags/#android-studio" title="Pages tagged android-studio">android-studio</a></li><li><a href="/tags/#plugin-development" title="Pages tagged plugin-development">plugin-development</a></li><li><a href="/tags/#formal-verification" title="Pages tagged formal-verification">formal-verification</a></li><li><a href="/tags/#open-source" title="Pages tagged open-source">open-source</a></li><li><a href="/tags/#ai-coding" title="Pages tagged ai-coding">ai-coding</a></li>
+        </ul>
+      </header>
+      <footer class="entry-meta">
+        
+        
+          <img src="/images/me.jpg" class="bio-photo" alt="Eugene Petrenko bio photo">
+        
+        <span class="author vcard">By <span class="fn">Eugene Petrenko</span></span>
+        <span class="entry-date date published"><time datetime="2026-12-22T00:00:00+00:00">December 22, 2026</time></span>
+        
+        
+        <span class="social-share-x">
+  <a href="https://x.com/intent/tweet?text=Rattle+in+IntelliJ%3A+From+a+Function+to+Its+Proof+in+One+Click%20by%20%40jonnyzzz&amp;url=https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/&amp;hashtags=rattle,intellij,android-studio,plugin-development,formal-verification,open-source,ai-coding" title="Share on X" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Post</a>
+</span>
+<span class="social-share-linkedin">
+  <a href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Rattle+in+IntelliJ%3A+From+a+Function+to+Its+Proof+in+One+Click%20by%20Eugene%20Petrenko%20(https%3A%2F%2Flinkedin.com%2Fin%2Fjonnyzzz)%0A%0ARattle+is+a+new+Rust-like+language+from+Anthropic%2C+where+functions+carry+contracts+and+proofs.+I+made+an+open-source+plugin+that+supports+it+in+IntelliJ+IDEA+and+Android+Studio.+Here+is+a+walk-through%2C+with+a+video%2C+and+the+story+of+how+it+was+built+with+AI+Agents.%0A%0Ahttps://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/%0A%0A%23rattle%20%23intellij%20%23androidstudio%20%23plugindevelopment%20%23formalverification%20%23opensource%20%23aicoding" title="Share on LinkedIn" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> Post</a>
+</span>
+<!-- /.social-share -->
+
+      </footer>
+      <div class="entry-content">
+        <p>One function, three files. The code is in <code class="language-plaintext highlighter-rouge">src/</code>, the definitions its contract uses are in <code class="language-plaintext highlighter-rouge">specs/</code>,
+and the proof that it does what it says is in <code class="language-plaintext highlighter-rouge">proofs/</code>. How do you read that without an IDE?</p>
+
+<p>On December 17, Anthropic released <a href="https://github.com/anthropics/rattle">Rattle</a>, a Rust-like, dependently-typed language, as a research preview.
+In a plain text editor, reading its code means a lot of searching.
+So there is now <a href="https://github.com/jonnyzzz/ij-rattle">Rattle and AnTT</a>, an open-source plugin for IntelliJ IDEA, Android Studio, and
+other IntelliJ-based IDEs.</p>
+
+<p>Here is the whole tour in 55 seconds, without sound:</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Q4tq-J0325A" title="Rattle and AnTT plugin for IntelliJ IDEA and Android Studio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+<p>The rest of this post is the same tour, only slower.</p>
+
+<blockquote>
+  <p><strong>Do you want a full Rattle IDE?</strong> That is the next big idea, and I’d like to know if you need it.
+<a href="https://github.com/jonnyzzz/ij-rattle/issues/4">Vote for it on GitHub</a> with a 👍</p>
+</blockquote>
+
+<h2 id="two-languages-in-one-file">Two Languages in One File</h2>
+
+<p>Rattle looks like Rust. What is new are the contracts. A function can say what it <code class="language-plaintext highlighter-rouge">requires</code> and what it <code class="language-plaintext highlighter-rouge">ensures</code>,
+and the compiler wants a proof of it. Contracts and proofs are written in the second language, AnTT,
+which is a proof assistant of its own.</p>
+
+<p>I use the <a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc"><code class="language-plaintext highlighter-rouge">exprc</code> example</a> from the Rattle repository for this tour. It is a small verified compiler:
+it turns expressions such as <code class="language-plaintext highlighter-rouge">1 2 add 7 mul neg</code> into an x86 Linux executable. This is its central function:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">pub</span> <span class="k">fn</span> <span class="nf">evaluate</span><span class="p">(</span><span class="n">expr</span><span class="p">:</span> <span class="n">Expr</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u8</span><span class="o">&gt;</span>
+    <span class="n">ensures</span> <span class="p">{</span> <span class="n">Computes</span> <span class="nf">result</span> <span class="p">(</span><span class="n">twin</span><span class="py">.eval</span> <span class="n">expr</span><span class="p">)</span> <span class="p">}</span>
+<span class="p">{</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">code</span> <span class="o">=</span> <span class="nn">Vec</span><span class="p">::</span><span class="nf">new</span><span class="p">();</span>
+    <span class="k">let</span> <span class="k">mut</span> <span class="n">tasks</span> <span class="o">=</span> <span class="nd">vec!</span><span class="p">[</span><span class="nn">Task</span><span class="p">::</span><span class="nf">Visit</span><span class="p">(</span><span class="n">expr</span><span class="p">)];</span>
+    <span class="k">while</span> <span class="k">let</span> <span class="nf">Some</span><span class="p">(</span><span class="n">task</span><span class="p">)</span> <span class="o">=</span> <span class="n">tasks</span><span class="nf">.pop</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">match</span> <span class="n">task</span> <span class="p">{</span>
+            <span class="nn">Task</span><span class="p">::</span><span class="nf">Visit</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="nf">visit</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">tasks</span><span class="p">,</span> <span class="n">part</span><span class="p">),</span>
+            <span class="nn">Task</span><span class="p">::</span><span class="nf">Emit</span><span class="p">(</span><span class="n">instr</span><span class="p">)</span> <span class="k">=&gt;</span> <span class="nf">encode</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span> <span class="n">code</span><span class="p">,</span> <span class="n">instr</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">tasks</span><span class="nf">.destroy_empty</span><span class="p">();</span>
+    <span class="n">code</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">ensures</code> line says that the returned bytes, when a processor runs them, compute the value of the expression.
+Everything between these braces is AnTT, with its own keywords, comments, and rules for names.
+In AnTT <code class="language-plaintext highlighter-rouge">x+y</code> without spaces is one name, not a sum!</p>
+
+<p>So the plugin switches languages at the brace. A clause gets AnTT highlighting, and the
+code around it stays Rattle:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-22-rattle-overview.png" alt="A Rattle function with its contract, next to the project tree and the structure view" /></p>
+
+<p>Mutable variables are underlined, parameters and fields have their own colors, and the structure view lists
+functions, types and their variants. Colors are configurable for each of the languages</p>
+
+<h2 id="read-the-contract-where-you-call">Read the Contract Where You Call</h2>
+
+<p>When you call a function in Rattle, its contract is what you get to know about it. The proof of the caller only
+sees the contracts of functions it calls. That makes the contract the most useful part of documentation,
+so Quick Documentation shows all of it, together with the comment:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-22-rattle-documentation.png" alt="A popup with the signature, the contract and the comment of the visit function" /></p>
+
+<p>No need to leave the line you are reading.</p>
+
+<h2 id="from-the-function-to-its-proof">From the Function to Its Proof</h2>
+
+<p>This is the part you will not find in a plugin for Rust. Take the <code class="language-plaintext highlighter-rouge">unary</code> function from the same file:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>fn unary(op: UnOp) -&gt; Instr
+    ensures {
+        (code : List ℕ)
+        → Encodes code result
+        → SetsRax code 0 λ before. twin.UnOp-eval op (rax before)
+    }
+{
+    match op {
+        UnOp::Neg =&gt; Neg(Rax),
+        UnOp::Not =&gt; Not(Rax),
+    }
+}
+</code></pre></div></div>
+
+<p>Where is the proof? There is no link to it in the code. The Rattle compiler generates a <em>goal</em> from the contract and
+names it after the function. A proof in <code class="language-plaintext highlighter-rouge">proofs/Evaluate.antt</code> then refers to that name:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pub evaluate-unary-returns : needs.evaluate-unary-returns-goal
+evaluate-unary-returns it = elim it.match-op.branch [
+  | inl way ↦ rw (way.in-Neg.is, way.value-is) negates
+  | inr way ↦ rw (way.in-Not.is, way.value-is) inverts
+]
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">evaluate</code> is the file, <code class="language-plaintext highlighter-rouge">unary</code> is the function, <code class="language-plaintext highlighter-rouge">returns</code> is about its result. The plugin knows this naming scheme,
+so there is an icon in the gutter next to <code class="language-plaintext highlighter-rouge">unary</code> that opens the proof, and an icon next to the proof that
+brings you back:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-22-rattle-proof.png" alt="The unary function on the left, and its proof in AnTT on the right" /></p>
+
+<p>With both in a split editor you see how two branches of <code class="language-plaintext highlighter-rouge">match</code> become two cases of the proof.</p>
+
+<h2 id="following-the-names">Following the Names</h2>
+
+<p><code class="language-plaintext highlighter-rouge">Go to Declaration</code> works across the two languages. In a contract, click on <code class="language-plaintext highlighter-rouge">DoesAll</code>, and you land in
+<code class="language-plaintext highlighter-rouge">specs/Evaluate.antt</code>, where it is defined. From there, <code class="language-plaintext highlighter-rouge">Find Usages</code> goes in the opposite direction, and finds all 19
+places in code, specs and proofs:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-22-rattle-usages.png" alt="A popup with the 19 usages of DoesAll in .antt and .rt files" /></p>
+
+<p>Rename uses the same knowledge, so changing a definition in the specs also updates the contracts that mention it.
+Go to Class and Go to Symbol work too</p>
+
+<h2 id="how-do-i-type-">How Do I Type <code class="language-plaintext highlighter-rouge">→</code>?</h2>
+
+<p>AnTT code is full of symbols: <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">≡</code>, <code class="language-plaintext highlighter-rouge">∷</code>, <code class="language-plaintext highlighter-rouge">λ</code>, <code class="language-plaintext highlighter-rouge">ℕ</code>. None of them is on a usual keyboard. In the plugin you type a backslash
+and a name. <code class="language-plaintext highlighter-rouge">\to</code> gives <code class="language-plaintext highlighter-rouge">→</code>, <code class="language-plaintext highlighter-rouge">\==</code> gives <code class="language-plaintext highlighter-rouge">≡</code>, and completion shows the rest:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-22-rattle-symbols.png" alt="The completion popup with symbols and their names" /></p>
+
+<p>There was a funny side effect. IntelliJ has an inspection that warns about non-ASCII characters in code. That is a good
+idea for Java, and a terrible one for a language where the arrow is a part of the syntax.
+We turned it off for AnTT.</p>
+
+<h2 id="the-obvious-index-was-too-slow">The Obvious Index Was Too Slow</h2>
+
+<p>An IDE needs to know where every name is declared. The obvious way is to parse each file and put its
+declarations to an index. It worked great on the examples. Then I opened the whole Rattle repository, and the IDE
+took too long to analyze it.</p>
+
+<p>The reason is the proofs. The repository has more than 500 MB of AnTT files, a big part of it is Mathlib
+translated from Lean. There were two problems:</p>
+
+<ul>
+  <li><strong>Indexing parsed every proof</strong>, only to find names at its beginning.</li>
+  <li><strong>Resolving a name parsed too much.</strong> A name like <code class="language-plaintext highlighter-rouge">new</code> is declared in hundreds of files, and we parsed
+each of them to pick the right one.</li>
+</ul>
+
+<p>What we do now:</p>
+
+<ul>
+  <li>For AnTT files, the index doesn’t use the parser. It looks only at how lines start, because in AnTT the
+layout tells where a declaration begins. A test compares it with the real parser on the Rattle sources, without Mathlib.</li>
+  <li>The index stores enough about each declaration to choose the right one. Only the
+target file is parsed in the end.</li>
+</ul>
+
+<p>The other lesson is about broken code. Code in an editor is broken most of the time, simply because you are typing it.
+Our first parsers could hang on some of such inputs, for example on a line starting with <code class="language-plaintext highlighter-rouge">=</code>.
+Now every lookahead has a limit, and tests cut and damage the examples in many ways to check that nothing hangs.</p>
+
+<h2 id="built-with-ai-agents">Built with AI Agents</h2>
+
+<p>I did not write this code by hand. Claude Code wrote the plugin, and I was telling it what to do, what to check, and what I
+did not like when I tried it. Then I asked Codex to review the result. It found real bugs in scopes and
+renaming, and fixed them in a branch. Claude reviewed that branch before we merged it.</p>
+
+<p>The first commit was in the evening of December 21, and version 1.142 was released next morning.</p>
+
+<p>What made it possible is the feedback loop. AI Agents need a way to know that they are wrong, and here
+the Rattle repository itself is the best test data. GitHub Actions run all of this on every push:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Check</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tests of the plugin</td>
+      <td>141</td>
+    </tr>
+    <tr>
+      <td>Rattle and AnTT files parsed, without Mathlib</td>
+      <td>38,097</td>
+    </tr>
+    <tr>
+      <td>Names in <code class="language-plaintext highlighter-rouge">.rt</code> files of Rattle’s tests that resolve</td>
+      <td>95.2%</td>
+    </tr>
+    <tr>
+      <td>The same for <code class="language-plaintext highlighter-rouge">.antt</code> files</td>
+      <td>87.4%</td>
+    </tr>
+    <tr>
+      <td>IDEs checked with the Plugin Verifier</td>
+      <td>IntelliJ IDEA 2026.2 and 2026.3, Android Studio 2026.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The percentages leave out built-in words, such as <code class="language-plaintext highlighter-rouge">u8</code>, which have no declaration to open.</p>
+
+<p>I wrote more about testing plugins in a real IDE in
+<a href="/blog/2026/07/05/intellij-in-docker-integration-tests/">A Real IntelliJ IDEA Inside Docker</a>.</p>
+
+<h2 id="what-it-does-not-do-yet">What It Does Not Do Yet</h2>
+
+<ul>
+  <li><strong>It does not check proofs.</strong> The plugin reads code by itself and never runs the Rattle tools. A proof without red
+marks in the IDE may still be wrong. There are no official Rattle binaries yet, and
+<a href="https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source">building the compiler</a> takes four to six hours. Once there are binaries for every OS, I plan to
+download them from the plugin.</li>
+  <li><strong>It does not infer types like the compiler does.</strong> A method after a long chain of calls may lead to several places,
+or to nowhere. The same is true for names that macros generate.</li>
+  <li><strong>Rattle itself is a research preview.</strong> Its README says that it is not maintained and not security audited,
+and that it supports only x86-64 Linux. The plugin works on any OS, since it only reads the code.</li>
+</ul>
+
+<p>If you need the real checker today, AnTT has a language server. Build <code class="language-plaintext highlighter-rouge">antt</code> from source, and you can connect
+<code class="language-plaintext highlighter-rouge">antt lsp</code> with any LSP client for IntelliJ, next to the plugin.</p>
+
+<h2 id="try-it">Try It</h2>
+
+<p>The plugin is in review on JetBrains Marketplace right now. You do not need to wait for it:</p>
+
+<ol>
+  <li>Download <code class="language-plaintext highlighter-rouge">ij-rattle-1.142.zip</code> from <a href="https://github.com/jonnyzzz/ij-rattle/releases">GitHub Releases</a></li>
+  <li>In the IDE, open <strong>Settings → Plugins → ⚙ → Install Plugin from Disk…</strong> and select the ZIP.
+You need version 2026.2 or newer</li>
+  <li>Clone <a href="https://github.com/anthropics/rattle">Rattle</a>, and open it in the IDE</li>
+  <li>Start from <code class="language-plaintext highlighter-rouge">rattle/examples/exprc/src/evaluate.rt</code>, and click the icon next to <code class="language-plaintext highlighter-rouge">unary</code></li>
+</ol>
+
+<p>The <a href="https://github.com/jonnyzzz/ij-rattle">source code</a> is under Apache 2.0. It is an unofficial community plugin, it is not affiliated with Anthropic
+or JetBrains.</p>
+
+<p>Find a name in the Rattle sources that leads to a wrong place, or to nowhere, and
+<a href="https://github.com/jonnyzzz/ij-rattle/issues">open an issue</a> with that line of code. We’ll turn it into a test.</p>
+
+<h2 id="vote-for-the-rattle-ide">Vote for the Rattle IDE</h2>
+
+<p>A plugin is a good start. The goal is bigger: turn it into a full-fledged open-source IDE for Rattle.
+That means a focused and lightweight application only for this language, with support for
+language servers, and the other features you need to work on code and proofs.</p>
+
+<p>It does not exist yet, and it is a complex project. Before going there, I want to see how many people need it:</p>
+
+<p>👉 <a href="https://github.com/jonnyzzz/ij-rattle/issues/4">Vote for the Rattle IDE in issue #4</a>, add a 👍 there</p>
+
+<p>A comment helps even more. What do you do with Rattle, and what is missing in your editor today?
+I am also looking for pre-seed or other funding for this work, the contact is in the issue</p>
+
+
+        <p class="post-support"><a href="/support/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" style="vertical-align: -2px;"><defs><linearGradient id="heart-post" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-post)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support my work</a> · <a href="/services/">Work with me</a></p>
+        
+      </div><!-- /.entry-content -->
+    </div><!-- /.entry-wrapper -->
+  </article>
+</div><!-- /#main -->
+
+<div class="footer-wrapper">
+  <footer role="contentinfo" class="entry-wrapper">
+    
+
+<span>
+  &copy; 2005—2026 Eugene Petrenko
+</span>
+<div class="social-icons">
+  <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+  <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+  <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+  <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+</div><!-- /.social-icons -->
+
+  </footer>
+</div><!-- /.footer-wrapper -->
+
+<script>
+  // Open external links in new tab
+  Array.from(document.links).forEach(link => {
+    // For development: 0.0.0.0, localhost, 127.0.0.1 are all local
+    const localHosts = ['localhost', '127.0.0.1', '0.0.0.0'];
+    const linkIsLocal = localHosts.includes(link.hostname);
+    const pageIsLocal = localHosts.includes(window.location.hostname);
+
+    // Internal if: both are local dev hosts, or hostnames match exactly
+    const isInternal = (linkIsLocal && pageIsLocal) ||
+                       (link.hostname === window.location.hostname);
+
+    if (!isInternal) {
+      link.target = '_blank';
+    }
+  });
+</script>
+
+
+<!-- Google Analytics (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BXXDX0ERFP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BXXDX0ERFP');
+</script>
+<!-- End Google Analytics -->
+
+<!-- PostHog Analytics -->
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init rs ls wi ns us ts ss capture calculateEventProperties vs register register_once register_for_session unregister unregister_for_session gs getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fs ds createPersonProfile setInternalOrTestUser ps Qr opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing hs debug M cs getPageViewId captureTraceFeedback captureTraceMetric Kr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_IPtbjwwy9YIGg0YNHNxYBePijvTvHEcKAjohah6obYW', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-11-30',
+        person_profiles: 'identified_only',
+    })
+</script>
+<!-- End PostHog Analytics -->
+
+
+
+
+<!-- Mermaid diagrams - lazy loads Mermaid.js only when Mermaid code blocks are present -->
+<script>
+(function() {
+  var mermaidCodeBlocks = document.querySelectorAll('pre code.language-mermaid, pre code.mermaid');
+  if (!mermaidCodeBlocks.length) return;
+
+  Array.prototype.forEach.call(mermaidCodeBlocks, function(codeBlock) {
+    var pre = codeBlock.parentNode;
+    if (!pre || !pre.parentNode) return;
+
+    var diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = codeBlock.textContent;
+    pre.parentNode.replaceChild(diagram, pre);
+  });
+
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+  script.onload = function() {
+    if (!window.mermaid) return;
+
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose'
+    });
+
+    window.mermaid.run({
+      querySelector: '.mermaid'
+    });
+  };
+  document.head.appendChild(script);
+})();
+</script>
+
+<!--SYNTAX HIGHLIGHTER - Lazy loads PrismJS only when code blocks are present-->
+<script>
+(function() {
+  // Check if page has any code blocks that need highlighting
+  if (!document.querySelector('pre code, code[class*="language-"]')) return;
+
+  // Load CSS
+  var cssFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css'
+  ];
+  cssFiles.forEach(function(href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+
+  // Load JS in sequence (core first, then plugins)
+  var jsFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.min.js'
+  ];
+
+  function loadScript(index) {
+    if (index >= jsFiles.length) {
+      // All scripts loaded, highlight code
+      if (window.Prism) Prism.highlightAll();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = jsFiles[index];
+    script.onload = function() { loadScript(index + 1); };
+    document.head.appendChild(script);
+  }
+  loadScript(0);
+})();
+</script>
+
+
+
+</body>
+</html>
