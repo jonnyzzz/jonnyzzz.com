@@ -20,8 +20,8 @@ Here is the whole tour in 55 seconds, without sound:
 
 The rest of this post is the same tour, only slower.
 
-> **Do you want a full Rattle IDE?** That is the next big idea, and I'd like to know if you need it.
-> [Vote for it on GitHub][ide-issue] with a 👍
+> **We plan to build an open-source IDE for Rattle.** We already have [rattle-ide.dev][ide].
+> Would you use it? [Vote with a 👍 on GitHub issue #4][ide-issue]
 
 ## Two Languages in One File
 
@@ -211,13 +211,10 @@ Find a name in the Rattle sources that leads to a wrong place, or to nowhere, an
 
 ## Vote for the Rattle IDE
 
-A plugin is a good start. The goal is bigger: turn it into a full-fledged open-source IDE for Rattle.
-That means a focused and lightweight application only for this language, with support for
-language servers, and the other features you need to work on code and proofs.
+We want to turn the plugin into a lightweight, standalone IDE for Rattle, with language server support
+for working on code and proofs. We have the domain [rattle-ide.dev][ide]. Now we need to build the IDE
 
-It does not exist yet, and it is a complex project. Before going there, I want to see how many people need it:
-
-👉 [Vote for the Rattle IDE in issue #4][ide-issue], add a 👍 there
+👉 [Give issue #4 a 👍][ide-issue] if you'd use it.
 
 A comment helps even more. What do you do with Rattle, and what is missing in your editor today?
 I am also looking for pre-seed or other funding for this work, the contact is in the issue
@@ -228,4 +225,5 @@ I am also looking for pre-seed or other funding for this work, the contact is in
 [plugin]: https://github.com/jonnyzzz/ij-rattle
 [releases]: https://github.com/jonnyzzz/ij-rattle/releases
 [issues]: https://github.com/jonnyzzz/ij-rattle/issues
+[ide]: https://rattle-ide.dev/
 [ide-issue]: https://github.com/jonnyzzz/ij-rattle/issues/4

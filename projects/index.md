@@ -17,6 +17,8 @@ It is an unofficial open-source plugin. The build is on GitHub, and it is in rev
 [Rattle and AnTT plugin demo](https://www.youtube.com/embed/Q4tq-J0325A)
 
 [![A Rattle function on the left, and its proof in AnTT on the right](https://jonnyzzz.com/images/posts/2026-12-22-rattle-proof.png)](https://jonnyzzz.com/images/posts/2026-12-22-rattle-proof.png)
+We plan to turn the plugin into a standalone IDE for Rattle at [rattle-ide.dev](https://rattle-ide.dev/). Would you use it? [Vote with a 👍 on GitHub issue #4](https://github.com/jonnyzzz/ij-rattle/issues/4)
+
 [GitHub](https://github.com/jonnyzzz/ij-rattle) · [Download](https://github.com/jonnyzzz/ij-rattle/releases) · [Blog Post](https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/) Tags: [rattle](https://jonnyzzz.com/tags/#rattle), [intellij](https://jonnyzzz.com/tags/#intellij), [plugin-development](https://jonnyzzz.com/tags/#plugin-development), [open-source](https://jonnyzzz.com/tags/#open-source)
 
 ![redvig logo](https://jonnyzzz.com/images/redvig-logo.png)
