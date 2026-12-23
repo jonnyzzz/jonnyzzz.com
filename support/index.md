@@ -8,7 +8,8 @@ I build open-source tools for developers and AI Agents: AI Agent orchestration, 
 
 Your sponsorship directly funds development of [MCP Steroid](https://github.com/jonnyzzz/mcp-steroid), [run-agent.sh](https://github.com/jonnyzzz/run-agent), and other open source tools.
 
-[Sponsor on GitHub](https://github.com/sponsors/jonnyzzz) [Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=689ZDWNBMZQYA)
+[Treat me to a coffee](https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d) [Sponsor on GitHub](https://github.com/sponsors/jonnyzzz) [Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=689ZDWNBMZQYA)
+A regular coffee renews until you [cancel it](https://billing.stripe.com/p/login/9B67sM9Z90r2dO53J7aZi01), at any time.
 
 ## AI, Hardware, Tokens
 

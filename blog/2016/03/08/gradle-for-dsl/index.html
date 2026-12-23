@@ -113,7 +113,7 @@ a continuous integration build easily.
 		  
         
         
-		    <li><a href="/services/" >Services</a></li>
+		    <li><a href="/services/" >Hire Me</a></li>
 		  
         
         
@@ -184,6 +184,7 @@ a continuous integration build easily.
 </span>
 <!-- /.social-share -->
 
+        <a class="coffee-btn coffee-btn--pinned" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
       </footer>
       <div class="entry-content">
         <p>Easy to use. This is one of a main tasks to solve then new tool is created. For the world of DSL this
@@ -308,7 +309,24 @@ leading to easy-to-use and easy-to-adopt solution.</p>
 
 <p>Feel free to try <a href="https://github.com/jonnyzzz/TeamCity2DSL">TeamCity2DSL</a> for TeamCity project settings domain.</p>
 
-        <p class="post-support"><a href="/support/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" style="vertical-align: -2px;"><defs><linearGradient id="heart-post" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-post)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support my work</a> · <a href="/services/">Work with me</a></p>
+        <aside class="post-support" aria-label="Support the author">
+          <p>Did you like the post? It is free to read, and your support helps me to write the next one.</p>
+          <div class="post-support-actions">
+            <a class="coffee-btn" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
+            <a class="post-support-btn" href="/support/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><defs><linearGradient id="heart-post" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-post)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support my work</a>
+            <a class="post-support-btn" href="/services/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> Hire me</a>
+          </div>
+        </aside>
+        
+        <script>
+          // Hide the pinned coffee button shortly before the one at the end of the post comes to the screen.
+          // The large top margin keeps it hidden below that point too
+          new IntersectionObserver(entries => {
+            const nearEnd = entries[entries.length - 1].isIntersecting;
+            document.querySelector('.coffee-btn--pinned').classList.toggle('coffee-btn--hidden', nearEnd);
+          }, {rootMargin: '1000000px 0px 150px 0px'}).observe(document.querySelector('.post-support'));
+        </script>
+        
         
       </div><!-- /.entry-content -->
     </div><!-- /.entry-wrapper -->
