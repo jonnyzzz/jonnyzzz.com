@@ -20,7 +20,7 @@ Here is the whole tour in 55 seconds, without sound:
 
 The rest of this post is the same tour, only slower.
 
-> **We plan to build an open-source IDE for Rattle.** We already have [rattle-ide.dev][ide].
+> **We plan to build an open-source IDE for Rattle.** We already have [ratchet-ide.dev][ide].
 > Would you use it? [Vote with a 👍 on GitHub issue #4][ide-issue]
 
 ## Two Languages in One File
@@ -195,15 +195,14 @@ If you need the real checker today, AnTT has a language server. Build `antt` fro
 
 ## Try It
 
-The plugin is in review on JetBrains Marketplace right now. You do not need to wait for it:
+1. Install [Rattle and AnTT][plugin] from JetBrains Marketplace. You need IDE version 2026.2 or newer
+2. Clone [Rattle][rattle] and open it in the IDE
+3. Open `rattle/examples/exprc/src/evaluate.rt` and click the gutter icon next to `unary`
 
-1. Download `ij-rattle-1.142.zip` from [GitHub Releases][releases]
-2. In the IDE, open **Settings → Plugins → ⚙ → Install Plugin from Disk...** and select the ZIP.
-   You need version 2026.2 or newer
-3. Clone [Rattle][rattle], and open it in the IDE
-4. Start from `rattle/examples/exprc/src/evaluate.rt`, and click the icon next to `unary`
+You can also download the ZIP from [GitHub Releases][releases] and select it under
+**Settings → Plugins → ⚙ → Install Plugin from Disk...**.
 
-The [source code][plugin] is under Apache 2.0. It is an unofficial community plugin, it is not affiliated with Anthropic
+The [source code][source] is under Apache 2.0. It is an unofficial community plugin, it is not affiliated with Anthropic
 or JetBrains.
 
 Find a name in the Rattle sources that leads to a wrong place, or to nowhere, and
@@ -212,7 +211,7 @@ Find a name in the Rattle sources that leads to a wrong place, or to nowhere, an
 ## Vote for the Rattle IDE
 
 We want to turn the plugin into a lightweight, standalone IDE for Rattle, with language server support
-for working on code and proofs. We have the domain [rattle-ide.dev][ide]. Now we need to build the IDE
+for working on code and proofs. We have the domain [ratchet-ide.dev][ide]. Now we need to build the IDE
 
 👉 [Give issue #4 a 👍][ide-issue] if you'd use it.
 
@@ -222,8 +221,9 @@ I am also looking for pre-seed or other funding for this work, the contact is in
 [rattle]: https://github.com/anthropics/rattle
 [exprc]: https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc
 [build]: https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source
-[plugin]: https://github.com/jonnyzzz/ij-rattle
+[plugin]: https://plugins.jetbrains.com/plugin/37607-rattle-and-antt/
+[source]: https://github.com/jonnyzzz/ij-rattle
 [releases]: https://github.com/jonnyzzz/ij-rattle/releases
 [issues]: https://github.com/jonnyzzz/ij-rattle/issues
-[ide]: https://rattle-ide.dev/
+[ide]: https://ratchet-ide.dev/
 [ide-issue]: https://github.com/jonnyzzz/ij-rattle/issues/4

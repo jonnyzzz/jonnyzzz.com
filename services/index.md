@@ -153,9 +153,9 @@ Rattle and AnTT, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
 * [Rattle and AnTT](https://jonnyzzz.com/projects/#rattle)
   A plugin for IntelliJ IDEA and Android Studio that supports Rattle, Anthropic's Rust-like language with contracts and proofs.
 
-  We plan to build a standalone IDE for Rattle. [rattle-ide.dev](https://rattle-ide.dev/)
+  We plan to build a standalone IDE for Rattle. [ratchet-ide.dev](https://ratchet-ide.dev/)
 
-  [Vote for the IDE 👍](https://github.com/jonnyzzz/ij-rattle/issues/4) · [GitHub](https://github.com/jonnyzzz/ij-rattle)
+  [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37607-rattle-and-antt/) · [Vote for the IDE 👍](https://github.com/jonnyzzz/ij-rattle/issues/4) · [GitHub](https://github.com/jonnyzzz/ij-rattle)
 
 * [redvig](https://jonnyzzz.com/projects/#redvig)
   Gives your coding agent a real IDE: the project model, refactorings, a debugger, and real test runs, with any AI Agent and model provider.
