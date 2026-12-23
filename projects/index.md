@@ -4,6 +4,20 @@
 
 This is what I do in my free time, and some of it is now my work: I test IntelliJ plugins with AI Agents for teams, see [Services](https://jonnyzzz.com/services/). You may also check for my [contributions to open source](https://jonnyzzz.com/contrib) or [talks](https://jonnyzzz.com/talks). [GitHub](https://github.com/jonnyzzz) profile contains some experiments I work with.
 
+![Driftle logo](https://jonnyzzz.com/images/driftle.svg)
+
+## Driftle
+
+I am changing a line of code. Is an AI Agent already changing it in another branch?
+
+[Driftle](https://driftle.dev/) shows the two diffs side by side. Connect a public GitHub repository to compare open pull requests, browse branches and commits, or replay a day or a week of activity. Try the demo to see how I want this to work for uncommitted changes across Git worktrees too.
+
+The Git command and MCP server let an AI Agent check a range of lines against open pull requests and ask Git if two local commits will merge.
+
+[Try Driftle](https://driftle.dev/) · [GitHub](https://github.com/jonnyzzz/driftle) · [Blog Post](https://jonnyzzz.com/blog/2026/12/23/driftle/) · [Sponsor](https://github.com/sponsors/jonnyzzz)
+
+Tags: [driftle](https://jonnyzzz.com/tags/#driftle), [git](https://jonnyzzz.com/tags/#git), [ai-agents](https://jonnyzzz.com/tags/#ai-agents), [mcp](https://jonnyzzz.com/tags/#mcp)
+
 ![Rattle and AnTT logo](https://jonnyzzz.com/images/rattle-antt-logo.png)
 
 ## Rattle and AnTT

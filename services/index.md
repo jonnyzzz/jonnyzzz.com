@@ -148,7 +148,14 @@ What people I worked with say
 
 ## Highlights from my current work
 
-Rattle and AnTT, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
+Driftle, Rattle and AnTT, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
+
+* [Driftle](https://jonnyzzz.com/projects/#driftle)
+  See where two pull requests change the same lines. Compare the diffs and decide who merges first.
+
+  Your AI Agent can check for overlaps via MCP or the Git command before it starts editing.
+
+  [Try Driftle](https://driftle.dev/) · [Blog post](https://jonnyzzz.com/blog/2026/12/23/driftle/) · [GitHub](https://github.com/jonnyzzz/driftle)
 
 * [Rattle and AnTT](https://jonnyzzz.com/projects/#rattle)
   A plugin for IntelliJ IDEA and Android Studio that supports Rattle, Anthropic's Rust-like language with contracts and proofs.
