@@ -148,7 +148,7 @@ What people I worked with say
 
 ## Highlights from my current work
 
-Driftle, Rattle and AnTT, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
+Driftle, Rattle and AnTT, Blood Language, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
 
 * [Driftle](https://jonnyzzz.com/projects/#driftle)
   See where two pull requests change the same lines. Compare the diffs and decide who merges first.
@@ -163,6 +163,13 @@ Driftle, Rattle and AnTT, redvig, MCP Steroid, run-agent.sh, Plugin Hot Reload
   We plan to build a standalone IDE for Rattle. [ratchet-ide.dev](https://ratchet-ide.dev/)
 
   [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37607-rattle-and-antt/) · [Vote for the IDE 👍](https://github.com/jonnyzzz/ij-rattle/issues/4) · [GitHub](https://github.com/jonnyzzz/ij-rattle)
+
+* [Blood Language](https://jonnyzzz.com/projects/#blood)
+  A plugin for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs that supports Blood, a systems language with typed failures, services and contracts.
+
+  Shows the errors of your own Blood compiler in the editor, each time you open or save a file.
+
+  [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37676-blood-language/) · [Blog post](https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/) · [Video](https://youtu.be/CSk2-cTvmlk) · [GitHub](https://github.com/jonnyzzz/ij-blood)
 
 * [redvig](https://jonnyzzz.com/projects/#redvig)
   Gives your coding agent a real IDE: the project model, refactorings, a debugger, and real test runs, with any AI Agent and model provider.

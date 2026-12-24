@@ -35,6 +35,21 @@ We plan to turn the plugin into a standalone IDE for Rattle at [ratchet-ide.dev]
 
 [GitHub](https://github.com/jonnyzzz/ij-rattle) · [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37607-rattle-and-antt/) · [GitHub Releases](https://github.com/jonnyzzz/ij-rattle/releases) · [Blog Post](https://jonnyzzz.com/blog/2026/12/22/rattle-plugin-for-intellij/) Tags: [rattle](https://jonnyzzz.com/tags/#rattle), [intellij](https://jonnyzzz.com/tags/#intellij), [plugin-development](https://jonnyzzz.com/tags/#plugin-development), [open-source](https://jonnyzzz.com/tags/#open-source)
 
+![Blood Language plugin logo](https://jonnyzzz.com/images/blood-logo.svg)
+
+## Blood Language
+
+A plugin for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs that supports [Blood](https://blood-lang.org), an open-source systems language from Anomaly with typed failures, services and contracts.
+
+It runs your own `blood check` when you open or save a file, and shows the compiler’s errors in the editor. Completion, Go to Declaration, and Find Usages know the standard library of the Blood you have installed. Icons in the gutter run `main` and tests
+
+It is an unofficial open-source plugin.
+
+[Blood Language plugin demo](https://www.youtube.com/embed/CSk2-cTvmlk)
+
+[![An error of the Blood compiler in the editor: expected u64, found str](https://jonnyzzz.com/images/posts/2026-12-24-blood-errors.png)](https://jonnyzzz.com/images/posts/2026-12-24-blood-errors.png)
+[GitHub](https://github.com/jonnyzzz/ij-blood) · [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37676-blood-language/) · [GitHub Releases](https://github.com/jonnyzzz/ij-blood/releases) · [Video](https://youtu.be/CSk2-cTvmlk) · [Blog Post](https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/) Tags: [blood](https://jonnyzzz.com/tags/#blood), [intellij](https://jonnyzzz.com/tags/#intellij), [plugin-development](https://jonnyzzz.com/tags/#plugin-development), [open-source](https://jonnyzzz.com/tags/#open-source)
+
 ![redvig logo](https://jonnyzzz.com/images/redvig-logo.png)
 
 ## redvig

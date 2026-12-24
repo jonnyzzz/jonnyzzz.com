@@ -1,0 +1,505 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Blood in IntelliJ: The Rename That Changed the Result &#8211; Eugene Petrenko</title>
+
+
+<meta name="description" content="I made an open-source plugin for Blood, a systems language with typed failures, for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs. One AI Agent wrote it, another one reviewed it and had 33 findings. Here are a few of the bugs, and what the plugin can do.
+"/>
+<meta name="keywords" content="jonnyzzz, Евгений Петренко, Eugene Petrenko, blood, intellij, android-studio, plugin-development, open-source, ai-coding" />
+
+
+<!-- Twitter Cards -->
+<meta name="twitter:title" content="Blood in IntelliJ: The Rename That Changed the Result -- Eugene Petrenko" />
+<meta name="twitter:description" content="I made an open-source plugin for Blood, a systems language with typed failures, for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs. One AI Agent wrote it, another one reviewed it and had 33 findings. Here are a few of the bugs, and what the plugin can do." />
+<meta name="twitter:site" content="@jonnyzzz" />
+<meta name="twitter:creator" content="@jonnyzzz" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jonnyzzz.com/images/posts/2026-12-24-blood-share.png" />
+
+<!-- Open Graph -->
+
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://jonnyzzz.com/images/posts/2026-12-24-blood-share.png" />
+<meta property="og:title" content="Blood in IntelliJ: The Rename That Changed the Result -- Eugene Petrenko" />
+<meta property="og:description" content="I made an open-source plugin for Blood, a systems language with typed failures, for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs. One AI Agent wrote it, another one reviewed it and had 33 findings. Here are a few of the bugs, and what the plugin can do." />
+<meta property="og:url" content="https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/" />
+<meta property="og:site_name" content="Eugene Petrenko" />
+
+<meta property="article:tag" content="jonnyzzz" />
+
+<meta property="article:tag" content="Евгений Петренко" />
+
+<meta property="article:tag" content="Eugene Petrenko" />
+
+
+<meta property="article:tag" content="blood" />
+
+<meta property="article:tag" content="intellij" />
+
+<meta property="article:tag" content="android-studio" />
+
+<meta property="article:tag" content="plugin-development" />
+
+<meta property="article:tag" content="open-source" />
+
+<meta property="article:tag" content="ai-coding" />
+
+
+
+<!-- Webmaster Tools verfication -->
+<meta name="google-site-verification" content="MJZCyfst2Tx4KyxbOIQu1fZyOSwA_JkQu73zJcfsl2g" />
+
+
+
+
+<link rel="canonical" href="https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/" />
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="ATOM Feed" />
+<link href="https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/index.md" type="text/markdown" rel="alternate" title="Markdown" />
+<link href="https://jonnyzzz.com/blog/llms.txt" type="text/plain" rel="describedby" title="llms.txt" />
+
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+<!-- JetBrains Mono font for blockquotes and code -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="apple-touch-icon" sizes="57x57" href="/images/apple-icon-57x57.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="/images/apple-icon-60x60.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="/images/apple-icon-72x72.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="/images/apple-icon-76x76.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="/images/apple-icon-114x114.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="/images/apple-icon-120x120.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="/images/apple-icon-144x144.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="/images/apple-icon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png" />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="192x192" href="/images/android-icon-192x192.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=portrait-fullhead-20261113" />
+<link rel="manifest" href="/images/manifest.json" />
+<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="msapplication-TileImage" content="/images/ms-icon-144x144.png" />
+<meta name="theme-color" content="#ffffff" />
+
+</head>
+
+<body id="post">
+
+<div class="navigation-wrapper">
+	<nav role="navigation" id="site-nav">
+	    <button class="nav-toggle" aria-label="Toggle navigation"
+	            onclick="this.closest('.navigation-wrapper').classList.toggle('nav-open')">
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	    </button>
+	    <ul>
+      
+        
+        
+		    <li><a href="/" >Home</a></li>
+		  
+        
+        
+		    <li><a href="/about/" >About</a></li>
+		  
+        
+        
+		    <li><a href="/services/" >Hire Me</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/blog/" class="active">Blog</a></li>
+		  
+        
+        
+		    <li><a href="/projects/" >Projects</a></li>
+		  
+        
+        
+		    <li><a href="/talks/" >Talks</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/tags/" >Tags</a></li>
+		  
+        
+        
+		    <li><a href="/support/" ><svg class="nav-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-grad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support</a></li>
+		  
+	    </ul>
+	    <div class="nav-social-icons">
+	      <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+	      <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+	      <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+	      <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+	      <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+	    </div>
+	</nav>
+</div><!-- /.navigation-wrapper -->
+
+<header class="masthead">
+	<div class="wrap">
+    <h1 class="site-title"><a href="/">Eugene Petrenko</a></h1>
+		<h2 class="site-description">
+       <span class="site-desc-block"><a href="/services/">Consulting</a> ·</span> <span class="site-desc-block">Engineering Leader & Principal Engineer ·</span> <span class="site-desc-block">Agentic Experience & Tools ·</span> <span class="site-desc-block">ex-JetBrains</span></h2>
+	</div>
+</header><!-- /.masthead -->
+
+
+<div id="main" role="main">
+  <article class="hentry">
+    
+    <div class="entry-wrapper">
+      <header class="entry-header">
+        
+          <h1 class="entry-title">Blood in IntelliJ: The Rename That Changed the Result</h1>
+        
+        <ul class="entry-tags">
+          <li><a href="/tags/#blood" title="Pages tagged blood">blood</a></li><li><a href="/tags/#intellij" title="Pages tagged intellij">intellij</a></li><li><a href="/tags/#android-studio" title="Pages tagged android-studio">android-studio</a></li><li><a href="/tags/#plugin-development" title="Pages tagged plugin-development">plugin-development</a></li><li><a href="/tags/#open-source" title="Pages tagged open-source">open-source</a></li><li><a href="/tags/#ai-coding" title="Pages tagged ai-coding">ai-coding</a></li>
+        </ul>
+      </header>
+      <footer class="entry-meta">
+        
+        
+          <img src="/images/me.jpg" class="bio-photo" alt="Eugene Petrenko bio photo">
+        
+        <span class="author vcard">By <span class="fn">Eugene Petrenko</span></span>
+        <span class="entry-date date published"><time datetime="2026-12-24T00:00:00+00:00">December 24, 2026</time></span>
+        
+        
+        <span class="social-share-x">
+  <a href="https://x.com/intent/tweet?text=Blood+in+IntelliJ%3A+The+Rename+That+Changed+the+Result%20by%20%40jonnyzzz&amp;url=https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/&amp;hashtags=blood,intellij,android-studio,plugin-development,open-source,ai-coding" title="Share on X" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Post</a>
+</span>
+<span class="social-share-linkedin">
+  <a href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Blood+in+IntelliJ%3A+The+Rename+That+Changed+the+Result%20by%20Eugene%20Petrenko%20(https%3A%2F%2Flinkedin.com%2Fin%2Fjonnyzzz)%0A%0AI+made+an+open-source+plugin+for+Blood%2C+a+systems+language+with+typed+failures%2C+for+IntelliJ+IDEA%2C+Android+Studio%2C+and+other+IntelliJ-based+IDEs.+One+AI+Agent+wrote+it%2C+another+one+reviewed+it+and+had+33+findings.+Here+are+a+few+of+the+bugs%2C+and+what+the+plugin+can+do.%0A%0Ahttps://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/%0A%0A%23blood%20%23intellij%20%23androidstudio%20%23plugindevelopment%20%23opensource%20%23aicoding" title="Share on LinkedIn" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> Post</a>
+</span>
+<!-- /.social-share -->
+
+        <a class="coffee-btn coffee-btn--pinned" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
+      </footer>
+      <div class="entry-content">
+        <p>Here is a small function in Blood. Rename <code class="language-plaintext highlighter-rouge">a</code> to <code class="language-plaintext highlighter-rouge">b</code>:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">fn</span> <span class="nf">f</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">u64</span><span class="p">)</span> <span class="k">-&gt;</span> <span class="nb">u64</span> <span class="p">{</span> <span class="k">let</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p>You get <code class="language-plaintext highlighter-rouge">b + b</code>, and that is 4 for every input. An IDE should warn you before it does that.
+My new plugin didn’t.</p>
+
+<p>The plugin is <a href="https://github.com/jonnyzzz/ij-blood">Blood Language</a>, for IntelliJ IDEA, Android Studio, and other IntelliJ-based IDEs. Claude Code
+wrote it, and I was telling it what to do. The rename bug was found by Codex, which I asked to review
+all of the code. More on that below, first the plugin itself, in a minute and without sound:</p>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/CSk2-cTvmlk" title="Blood Language plugin for IntelliJ IDEA and other IntelliJ-based IDEs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+<h2 id="the-signature-tells-you-what-can-go-wrong">The Signature Tells You What Can Go Wrong</h2>
+
+<p><a href="https://blood-lang.org">Blood</a> is an open-source systems language by Anomaly. It compiles to native code and WebAssembly, and has no
+garbage collector. What I’d show first is a signature:</p>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">pub</span> <span class="k">fn</span> <span class="nf">main</span><span class="p">()</span> <span class="n">needs</span> <span class="p">{</span> <span class="n">std</span><span class="py">.sys.Stdio</span> <span class="p">}</span> <span class="n">fails</span> <span class="p">{</span> <span class="n">std</span><span class="py">.sys.IoError</span> <span class="p">}</span> <span class="p">{</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">needs</code> lists the services that a function uses, and a test can replace them. <code class="language-plaintext highlighter-rouge">fails</code> lists the errors, by their types.
+A failure that you neither catch nor list is an error of the compiler.</p>
+
+<p>So the compiler knows a lot, and the plugin asks it. When you open or save a file, it runs <code class="language-plaintext highlighter-rouge">blood check</code> from your own
+Blood installation, and shows the errors in the editor:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-24-blood-errors.png" alt="A string underlined in red in a Blood file, with the message that u64 was expected and str was found" /></p>
+
+<p>The rest works without the compiler: completion, Go to Declaration, Find Usages, Rename, documentation.
+If you have Blood installed, its standard library is there too</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-24-blood-completion.png" alt="Completion behind a dot, with three fields and a function of the struct Line" /></p>
+
+<p>There are also icons in the gutter to run <code class="language-plaintext highlighter-rouge">main</code> or a single test. And <strong>New → Blood File</strong> fills in the namespace</p>
+
+<h2 id="the-test-that-passed-on-the-mac">The Test That Passed on the Mac</h2>
+
+<p>What does <code class="language-plaintext highlighter-rouge">c</code> mean in <code class="language-plaintext highlighter-rouge">a.b().c</code>? That depends on what <code class="language-plaintext highlighter-rouge">a.b()</code> returns, and that depends on <code class="language-plaintext highlighter-rouge">a</code>. The natural
+approach is recursion, and a long chain of calls is then a deep recursion.</p>
+
+<p>We had a test for it, with a chain of thousands of calls. It was green on the Mac. On the small GitHub runner
+the stack overflowed.</p>
+
+<p>The test was too kind. It resolved the names from the start of the chain, so every step found the previous one in the
+cache, and the recursion was never deep. An editor gives no such promise, you can open a file and click
+on the last call first.</p>
+
+<p>Now, when lookups nest too deep, the plugin resolves names from the start of the function. And the new tests begin at the
+far end of the chain, on a thread with only 512 KB of stack. No need to wait for a small machine to see the problem.</p>
+
+<h2 id="33-findings">33 Findings</h2>
+
+<p>Codex read the code, the workflows and the legal documents. It came back with 33 findings, 18 in the code, and 15 in
+documents and workflows. Most of them were real. We wrote new tests for the findings in the code, and 17 of these
+tests failed before the fixes.</p>
+
+<p>The fixes are in <a href="https://github.com/jonnyzzz/ij-blood/pull/11">pull request #11</a>. Rename now warns you about <code class="language-plaintext highlighter-rouge">b + b</code>.</p>
+
+<p>After the review we did 390 random renames in 20 of Blood’s packages, and let Blood’s own compiler judge the result.
+It rejected 13 of them, two because of our test setup, the others because of the plugin. For example, renaming
+the function <code class="language-plaintext highlighter-rouge">seed()</code> also renamed the field <code class="language-plaintext highlighter-rouge">seed</code> of the same struct. Neither the tests nor the review had found that.
+These bugs are fixed too.</p>
+
+<p>A function of a trait or a service has to keep the same name in everything that implements it. Rename changes
+all of them together, with all calls, and you can start from any of these places. It also warns you if the new name
+is already taken.</p>
+
+<p>We gave the compiler more random renames, some with names that were already taken. In the last round it
+rejected 14 of 105. The plugin had warned about 13 of these, and the 14th was one more bug, now fixed. The warnings are
+careful: 8 of the 91 renames that compiled had one as well</p>
+
+<p>The Blood repository is a good judge as well. All of its 5,931 <code class="language-plaintext highlighter-rouge">.blood</code> files
+parse without a problem. In every eighth file of its packages we also check where the names lead:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>What</th>
+      <th>Leads to a declaration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Names</td>
+      <td>100.0%</td>
+    </tr>
+    <tr>
+      <td>Variants</td>
+      <td>99.9%</td>
+    </tr>
+    <tr>
+      <td>Labels</td>
+      <td>99.1%</td>
+    </tr>
+    <tr>
+      <td>Members</td>
+      <td>97.6%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-is-missing">What Is Missing</h2>
+
+<ul>
+  <li><strong>No Reformat Code.</strong> Blood has no formatter yet.</li>
+  <li><strong>Errors are for the saved file.</strong> While you type, you see only broken syntax.</li>
+  <li><strong>No type inference as in the compiler.</strong> A member after a <code class="language-plaintext highlighter-rouge">.</code> may lead to several places.</li>
+  <li><strong>There will be a <code class="language-plaintext highlighter-rouge">.blood</code> folder in your project.</strong> <code class="language-plaintext highlighter-rouge">blood check</code> keeps its data there, add it to <code class="language-plaintext highlighter-rouge">.gitignore</code></li>
+</ul>
+
+<p>Blood itself is early pre-alpha. Its README says that it will change a lot, that the ownership checker has known gaps,
+and that the cryptography and TLS are unaudited and not for production.
+We tested the plugin with Blood 0.0.20.</p>
+
+<h2 id="try-it">Try It</h2>
+
+<p>You need IntelliJ IDEA or another IntelliJ-based IDE of version 2026.2 or later, or Android Studio 2026.2.1 or later.
+And <a href="https://github.com/anomalyco/blood">Blood</a>, for the errors and the standard library.</p>
+
+<ol>
+  <li>Open <strong>Settings → Plugins → Marketplace</strong> and search for “Blood Language”</li>
+  <li>Install <a href="https://plugins.jetbrains.com/plugin/37676-blood-language/">Blood Language</a></li>
+  <li>Open a Blood project and trust it, the plugin runs <code class="language-plaintext highlighter-rouge">blood check</code> only in trusted projects</li>
+</ol>
+
+<p>You can also download the ZIP from <a href="https://github.com/jonnyzzz/ij-blood/releases">GitHub Releases</a> and select it under
+<strong>Settings → Plugins → ⚙ → Install Plugin from Disk…</strong>.</p>
+
+<p>The search also shows a plugin named “Blood”. That is another one, by Mike Hartington. From his <a href="https://github.com/mhartington/idea-blood">idea-blood</a>,
+under the MIT license, we adapted <strong>New → Blood File</strong>, some of the closing quotes, and the indents. Thanks, Mike!</p>
+
+<p>The <a href="https://github.com/jonnyzzz/ij-blood">source code</a> is under Apache 2.0. This is an unofficial community plugin, not affiliated with Anomaly
+or JetBrains.</p>
+
+<p>Do you have a line of Blood that breaks it? <a href="https://github.com/jonnyzzz/ij-blood/issues">Send it to me</a>, two AI Agents have already tried</p>
+
+
+        <aside class="post-support" aria-label="Support the author">
+          <p>Did you like the post? It is free to read, and your support helps me to write the next one.</p>
+          <div class="post-support-actions">
+            <a class="coffee-btn" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
+            <a class="post-support-btn" href="/support/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><defs><linearGradient id="heart-post" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-post)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support my work</a>
+            <a class="post-support-btn" href="/services/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> Hire me</a>
+          </div>
+        </aside>
+        
+        <script>
+          // Hide the pinned coffee button shortly before the one at the end of the post comes to the screen.
+          // The large top margin keeps it hidden below that point too
+          new IntersectionObserver(entries => {
+            const nearEnd = entries[entries.length - 1].isIntersecting;
+            document.querySelector('.coffee-btn--pinned').classList.toggle('coffee-btn--hidden', nearEnd);
+          }, {rootMargin: '1000000px 0px 150px 0px'}).observe(document.querySelector('.post-support'));
+        </script>
+        
+        
+      </div><!-- /.entry-content -->
+    </div><!-- /.entry-wrapper -->
+  </article>
+</div><!-- /#main -->
+
+<div class="footer-wrapper">
+  <footer role="contentinfo" class="entry-wrapper">
+    
+
+<span>
+  &copy; 2005—2026 Eugene Petrenko
+</span>
+<div class="social-icons">
+  <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+  <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+  <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+  <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+</div><!-- /.social-icons -->
+
+  </footer>
+</div><!-- /.footer-wrapper -->
+
+<script>
+  // Open external links in new tab
+  Array.from(document.links).forEach(link => {
+    // For development: 0.0.0.0, localhost, 127.0.0.1 are all local
+    const localHosts = ['localhost', '127.0.0.1', '0.0.0.0'];
+    const linkIsLocal = localHosts.includes(link.hostname);
+    const pageIsLocal = localHosts.includes(window.location.hostname);
+
+    // Internal if: both are local dev hosts, or hostnames match exactly
+    const isInternal = (linkIsLocal && pageIsLocal) ||
+                       (link.hostname === window.location.hostname);
+
+    if (!isInternal) {
+      link.target = '_blank';
+    }
+  });
+</script>
+
+
+<!-- Google Analytics (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BXXDX0ERFP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BXXDX0ERFP');
+</script>
+<!-- End Google Analytics -->
+
+<!-- PostHog Analytics -->
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init rs ls wi ns us ts ss capture calculateEventProperties vs register register_once register_for_session unregister unregister_for_session gs getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fs ds createPersonProfile setInternalOrTestUser ps Qr opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing hs debug M cs getPageViewId captureTraceFeedback captureTraceMetric Kr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_IPtbjwwy9YIGg0YNHNxYBePijvTvHEcKAjohah6obYW', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2025-11-30',
+        person_profiles: 'identified_only',
+    })
+</script>
+<!-- End PostHog Analytics -->
+
+
+
+
+<!-- Mermaid diagrams - lazy loads Mermaid.js only when Mermaid code blocks are present -->
+<script>
+(function() {
+  var mermaidCodeBlocks = document.querySelectorAll('pre code.language-mermaid, pre code.mermaid');
+  if (!mermaidCodeBlocks.length) return;
+
+  Array.prototype.forEach.call(mermaidCodeBlocks, function(codeBlock) {
+    var pre = codeBlock.parentNode;
+    if (!pre || !pre.parentNode) return;
+
+    var diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = codeBlock.textContent;
+    pre.parentNode.replaceChild(diagram, pre);
+  });
+
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+  script.onload = function() {
+    if (!window.mermaid) return;
+
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose'
+    });
+
+    window.mermaid.run({
+      querySelector: '.mermaid'
+    });
+  };
+  document.head.appendChild(script);
+})();
+</script>
+
+<!--SYNTAX HIGHLIGHTER - Lazy loads PrismJS only when code blocks are present-->
+<script>
+(function() {
+  // Check if page has any code blocks that need highlighting
+  if (!document.querySelector('pre code, code[class*="language-"]')) return;
+
+  // Load CSS
+  var cssFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css'
+  ];
+  cssFiles.forEach(function(href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+
+  // Load JS in sequence (core first, then plugins)
+  var jsFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.min.js'
+  ];
+
+  function loadScript(index) {
+    if (index >= jsFiles.length) {
+      // All scripts loaded, highlight code
+      if (window.Prism) Prism.highlightAll();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = jsFiles[index];
+    script.onload = function() { loadScript(index + 1); };
+    document.head.appendChild(script);
+  }
+  loadScript(0);
+})();
+</script>
+
+
+
+</body>
+</html>
