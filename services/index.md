@@ -6,7 +6,7 @@ I help founders and CTOs put AI to work in their products and company processes:
 
 I’m an ex-JetBrains engineering leader and Principal Engineer with [22 years of experience at JetBrains](https://jonnyzzz.com/blog/2024/09/17/Eugene-20-years/) and the industry. I led IDE Services and helped build Toolbox App. Created MCP Steroid and devrig. More about my [background](https://jonnyzzz.com/about/) and [projects](https://jonnyzzz.com/projects/). See my [CV](https://jonnyzzz.com/cv/).
 
-Agentic AI and developer tools are a core part of my current hands-on work. I build [redvig.dev](https://redvig.dev/) and [run-agent.sh](https://run-agent.sh/), and help teams put AI tools to work in their development and business processes where they make a practical difference.
+Agentic AI and developer tools are a core part of my current hands-on work. I build [redvig](https://redvig.dev/), which makes AI Agents faster in large repositories, and [run-agent.sh](https://run-agent.sh/), and help teams put AI tools to work in their development and business processes where they make a practical difference.
 
 [Book a free intro call Pick a time in my calendar](https://calendar.app.google/k4BbMLYjtTg9VjFh8)
 
@@ -95,6 +95,20 @@ When you need it built, not only designed. I build AI-powered features and custo
 
 I integrate AI tools into development and business processes, including IDEs, CI/CD, testing, and internal tools. We look for useful applications that fit your architecture and data, and work with your team to put them into practice.
 
+### redvig Pilot: Faster AI Agents in Your Repository
+
+In a large repository, AI Agents spend many steps on finding code. redvig answers from an index: text, declarations, uses, and code patterns. It works with the agents and the models you already have.
+
+The pilot is a paid proof of concept on your own codebase:
+
+* **Choose.** We agree on the repository, the agents, and the tasks that matter to you.
+* **Tune.** We fit redvig to your agents, model providers, and tools.
+* **Measure.** We compare your tasks with and without redvig, and show also where it does not help.
+
+A support contract can follow. In development: a shared index, one index for all agents and people in your company. We are looking for the first teams to build it with.
+
+[redvig.dev](https://redvig.dev/#pilot) · [Benchmarks](https://redvig.dev/benchmarks/) · [poc@redvig.dev](mailto:poc@redvig.dev)
+
 ### 0→1 Product Development
 
 I take a technical idea to a first working product or service: exploring the architecture, testing assumptions, and writing code alongside your team. We can focus on a prototype to test one risky idea, with code you own.
@@ -172,9 +186,11 @@ Driftle, Rattle and AnTT, Blood Language, redvig, MCP Steroid, run-agent.sh, Plu
   [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37676-blood-language/) · [Blog post](https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/) · [Video](https://youtu.be/CSk2-cTvmlk) · [GitHub](https://github.com/jonnyzzz/ij-blood)
 
 * [redvig](https://jonnyzzz.com/projects/#redvig)
-  Gives your coding agent a real IDE: the project model, refactorings, a debugger, and real test runs, with any AI Agent and model provider.
+  Makes AI Agents faster in large repositories. One command finds the likely callers of a function from an index, in the shell or via MCP.
 
-  [redvig.dev](https://redvig.dev/)
+  For companies: a [paid pilot](https://jonnyzzz.com/services/#services-redvig) on your own code.
+
+  [redvig.dev](https://redvig.dev/) · [Blog post](https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/) · [GitHub](https://github.com/jonnyzzz/redvig)
 
 * [MCP Steroid](https://jonnyzzz.com/projects/#mcp-steroid)
   An IntelliJ MCP server where AI Agents run Kotlin code inside the IDE, with vision, OCR, and human review gates.

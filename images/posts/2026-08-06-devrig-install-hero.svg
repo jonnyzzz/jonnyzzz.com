@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Install, launch, update: one pasted line installs devrig on five platforms, and update means running today's install script" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="11" markerHeight="11" refX="8.5" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#a99dff"/></marker>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B57FF"/><stop offset="1" stop-color="#FE2857"/></linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="630" fill="#15152a"/>
+  <rect x="10" y="10" width="1180" height="610" rx="20" fill="#1b1b34" stroke="#2e2e50" stroke-width="1.5"/>
+
+  <text x="56" y="80" fill="#ffffff" font-size="42" font-weight="700">Install · Launch · Update</text>
+  <text x="56" y="118" fill="#c7c4d6" font-size="20">Shipping a JVM CLI on five platforms — one pasted line, and an updater that cannot age</text>
+
+  <!-- 1: build time -->
+  <rect x="56" y="164" width="244" height="196" rx="12" fill="#1f1f3a" stroke="#4a4a72"/>
+  <text x="178" y="200" text-anchor="middle" fill="#a99dff" font-size="14" font-weight="700">① BUILD TIME · CI</text>
+  <text x="178" y="235" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">Resolve, then bake</text>
+  <text x="178" y="266" text-anchor="middle" fill="#c7c4d6" font-size="15">every URL + SHA-256</text>
+  <text x="178" y="288" text-anchor="middle" fill="#c7c4d6" font-size="15">baked into the script</text>
+  <text x="178" y="322" text-anchor="middle" fill="#8fe3b0" font-size="14">vendor JDK, PGP-verified</text>
+  <text x="178" y="342" text-anchor="middle" fill="#8fe3b0" font-size="14">against a pinned fingerprint</text>
+
+  <!-- 2: devrig.dev -->
+  <rect x="344" y="164" width="244" height="196" rx="12" fill="#1f1f3a" stroke="#4a4a72"/>
+  <text x="466" y="200" text-anchor="middle" fill="#a99dff" font-size="14" font-weight="700">② DISTRIBUTION</text>
+  <text x="466" y="235" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">devrig.dev</text>
+  <text x="466" y="266" text-anchor="middle" fill="#c7c4d6" font-size="15">install.sh · install.ps1</text>
+  <text x="466" y="288" text-anchor="middle" fill="#c7c4d6" font-size="15">version.json</text>
+  <text x="466" y="322" text-anchor="middle" fill="#8fe3b0" font-size="14">generated per release,</text>
+  <text x="466" y="342" text-anchor="middle" fill="#8fe3b0" font-size="14">self-contained, static</text>
+
+  <!-- 3: one pasted line -->
+  <rect x="632" y="164" width="244" height="196" rx="12" fill="#1f1f3a" stroke="url(#brand)" stroke-width="3"/>
+  <text x="754" y="200" text-anchor="middle" fill="#a99dff" font-size="14" font-weight="700">③ INSTALL</text>
+  <text x="754" y="235" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">One pasted line</text>
+  <text x="754" y="266" text-anchor="middle" fill="#c7c4d6" font-size="14.5" font-family="ui-monospace, Menlo, monospace">curl -fsSL … | sh</text>
+  <text x="754" y="288" text-anchor="middle" fill="#c7c4d6" font-size="14.5" font-family="ui-monospace, Menlo, monospace">irm … | iex</text>
+  <text x="754" y="322" text-anchor="middle" fill="#8fe3b0" font-size="14">content-addressed,</text>
+  <text x="754" y="342" text-anchor="middle" fill="#8fe3b0" font-size="14">side-by-side installs</text>
+
+  <!-- 4: every run -->
+  <rect x="920" y="164" width="244" height="196" rx="12" fill="#1f1f3a" stroke="#4a4a72"/>
+  <text x="1042" y="200" text-anchor="middle" fill="#a99dff" font-size="14" font-weight="700">④ EVERY RUN</text>
+  <text x="1042" y="235" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">The binary owns</text>
+  <text x="1042" y="259" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">its launcher</text>
+  <text x="1042" y="290" text-anchor="middle" fill="#c7c4d6" font-size="15">repairs it, never</text>
+  <text x="1042" y="312" text-anchor="middle" fill="#c7c4d6" font-size="15">overwrites a newer one</text>
+  <text x="1042" y="344" text-anchor="middle" fill="#8fe3b0" font-size="14">one stable path on PATH</text>
+
+  <!-- arrows between the stages -->
+  <line x1="302" y1="262" x2="342" y2="262" stroke="#a99dff" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="590" y1="262" x2="630" y2="262" stroke="#a99dff" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="878" y1="262" x2="918" y2="262" stroke="#a99dff" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- the update loop: every run -> one pasted line -->
+  <path d="M1042,362 L1042,432 L756,432" fill="none" stroke="#FE2857" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path d="M765,432 L754,432 L765,432" fill="none" stroke="none"/>
+  <path d="M766,426 L752,432 L766,438 z" fill="#FE2857"/>
+  <path d="M754,432 L754,364" fill="none" stroke="#FE2857" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="898" y="418" text-anchor="middle" fill="#ff8fa3" font-size="15" font-weight="600">update = run today's install script</text>
+
+  <line x1="56" y1="486" x2="1144" y2="486" stroke="#2e2e50" stroke-width="1.5"/>
+  <text x="56" y="527" fill="#ffffff" font-size="17" font-weight="700">Five platforms, two script languages, two JDK vendors, one binary</text>
+  <text x="56" y="558" fill="#c7c4d6" font-size="16" font-family="ui-monospace, Menlo, monospace">macos-arm64 · linux-x64 · linux-arm64 · windows-x64 · windows-arm64</text>
+  <text x="1144" y="558" text-anchor="end" fill="#6f6b86" font-size="15">devrig · MCP Steroid · jonnyzzz.com</text>
+</svg>

@@ -54,13 +54,13 @@ It is an unofficial open-source plugin.
 
 ## redvig
 
-Give your coding agent a real IDE. redvig works with any AI Agent and any model provider or subscription you already have, and it gives the agent the project model, typed refactors, inspections, a debugger, and real test runs
+Who calls this function? redvig makes AI Agents faster in large repositories. It answers such a question with one command from an index of your repository, and shows the function around each call.
 
-Instead of grepping and patching text, the agent resolves declarations and follows references across modules, changes code structurally with the IDE refactorings, and checks the result by running the affected tests. It is free for personal use and is built on an open-source core. Enterprise teams can get a tuned setup for their agents, IDEs, and providers.
+It searches text, declarations, uses, and code patterns. The index is memory-mapped and checked against the disk before every answer. On a Mac, with the index built, redvig 0.11.1 finds a name in the 298,191 files of intellij-community in 31 ms, ripgrep needs 3.5 s ([benchmarks](https://redvig.dev/benchmarks/), losses included). A new Git worktree reuses the matching parts of an index of the same repository, so it starts fast too
 
-redvig is the next step after devrig, which published measured runs comparing IDE-backed and shell-only agents, [failures included](https://devrig.dev/docs/experiment-findings/).
+One binary is both the command and the MCP server. It works with the AI Agent and the model you already have. It is free for personal use and is built on an open-source core. For companies there is a [paid pilot](https://jonnyzzz.com/services/#services-redvig), and a shared index is in development.
 
-[Homepage](https://redvig.dev/) · [GitHub](https://github.com/jonnyzzz/redvig) Tags: [ai-agents](https://jonnyzzz.com/tags/#ai-agents), [ai-coding](https://jonnyzzz.com/tags/#ai-coding), [intellij](https://jonnyzzz.com/tags/#intellij)
+[Homepage](https://redvig.dev/) · [GitHub](https://github.com/jonnyzzz/redvig) · [Blog Post](https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/) · [poc@redvig.dev](mailto:poc@redvig.dev) Tags: [redvig](https://jonnyzzz.com/tags/#redvig), [devrig](https://jonnyzzz.com/tags/#devrig), [mcp-steroid](https://jonnyzzz.com/tags/#mcp-steroid), [mcp](https://jonnyzzz.com/tags/#mcp), [ai-agents](https://jonnyzzz.com/tags/#ai-agents), [ai-coding](https://jonnyzzz.com/tags/#ai-coding)
 
 ![redvig logo](https://jonnyzzz.com/images/redvig-logo.png)
 
@@ -86,9 +86,11 @@ An IntelliJ MCP server that lets AI Agents run Kotlin code inside the IDE, with 
 
 Agents submit Kotlin scripts via `steroid_execute_code`, and a review gate allows human approval before execution. Vision tools capture screenshots with component trees and OCR, enabling agents to click what they see.
 
+devrig, the CLI of MCP Steroid, published measured runs comparing IDE-backed and shell-only agents, [failures included](https://devrig.dev/docs/experiment-findings/).
+
 [MCP Steroid demo](https://www.youtube.com/embed/dz95tSD9Z-c)
 
-[Homepage](https://mcp-steroid.jonnyzzz.com/) · [GitHub](https://github.com/jonnyzzz/mcp-steroid) Tags: [mcp](https://jonnyzzz.com/tags/#mcp), [mcp-steroid](https://jonnyzzz.com/tags/#mcp-steroid), [intellij](https://jonnyzzz.com/tags/#intellij), [ai-coding](https://jonnyzzz.com/tags/#ai-coding)
+[Homepage](https://mcp-steroid.jonnyzzz.com/) · [GitHub](https://github.com/jonnyzzz/mcp-steroid) Tags: [mcp](https://jonnyzzz.com/tags/#mcp), [mcp-steroid](https://jonnyzzz.com/tags/#mcp-steroid), [devrig](https://jonnyzzz.com/tags/#devrig), [intellij](https://jonnyzzz.com/tags/#intellij), [ai-coding](https://jonnyzzz.com/tags/#ai-coding)
 
 ![run-agent.sh logo](https://jonnyzzz.com/images/run-agent-logo.png)
 

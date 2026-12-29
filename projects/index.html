@@ -239,21 +239,24 @@ Tags: <a href="https://jonnyzzz.com/tags/#blood">blood</a>, <a href="https://jon
   <h2 id="redvig">redvig</h2>
 </div>
 
-<p>Give your coding agent a real IDE. redvig works with any AI Agent and any model provider
-or subscription you already have, and it gives the agent the project model, typed refactors,
-inspections, a debugger, and real test runs</p>
+<p>Who calls this function? redvig makes AI Agents faster in large repositories. It answers such a question with
+one command from an index of your repository, and shows the function around each call.</p>
 
-<p>Instead of grepping and patching text, the agent resolves declarations and follows references
-across modules, changes code structurally with the IDE refactorings, and checks the result by
-running the affected tests. It is free for personal use and is built on an open-source core.
-Enterprise teams can get a tuned setup for their agents, IDEs, and providers.</p>
+<p>It searches text, declarations, uses, and code patterns. The index is memory-mapped and checked against the disk
+before every answer. On a Mac, with the index built, redvig 0.11.1 finds a name in the 298,191 files
+of intellij-community in 31 ms, ripgrep needs 3.5 s
+(<a href="https://redvig.dev/benchmarks/" target="_blank">benchmarks</a>, losses included).
+A new Git worktree reuses the matching parts of an index of the same repository, so it starts fast too</p>
 
-<p>redvig is the next step after devrig, which published measured runs comparing IDE-backed and
-shell-only agents, <a href="https://devrig.dev/docs/experiment-findings/" target="_blank">failures included</a>.</p>
+<p>One binary is both the command and the MCP server. It works with the AI Agent and the model you already have.
+It is free for personal use and is built on an open-source core. For companies there is
+a <a href="/services/#services-redvig">paid pilot</a>, and a shared index is in development.</p>
 
 <p><a href="https://redvig.dev/" target="_blank">Homepage</a> ·
-<a href="https://github.com/jonnyzzz/redvig" target="_blank">GitHub</a>
-Tags: <a href="https://jonnyzzz.com/tags/#ai-agents">ai-agents</a>, <a href="https://jonnyzzz.com/tags/#ai-coding">ai-coding</a>, <a href="https://jonnyzzz.com/tags/#intellij">intellij</a></p>
+<a href="https://github.com/jonnyzzz/redvig" target="_blank">GitHub</a> ·
+<a href="/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/">Blog Post</a> ·
+<a href="mailto:poc@redvig.dev">poc@redvig.dev</a>
+Tags: <a href="https://jonnyzzz.com/tags/#redvig">redvig</a>, <a href="https://jonnyzzz.com/tags/#devrig">devrig</a>, <a href="https://jonnyzzz.com/tags/#mcp-steroid">mcp-steroid</a>, <a href="https://jonnyzzz.com/tags/#mcp">mcp</a>, <a href="https://jonnyzzz.com/tags/#ai-agents">ai-agents</a>, <a href="https://jonnyzzz.com/tags/#ai-coding">ai-coding</a></p>
 
 <div class="project-title">
   <img class="project-logo" src="https://jonnyzzz.com/images/redvig-logo.png" alt="redvig logo" />
@@ -296,11 +299,14 @@ platform: PSI for code understanding, refactorings, inspections, and project mod
 allows human approval before execution. Vision tools capture screenshots with
 component trees and OCR, enabling agents to click what they see.</p>
 
+<p>devrig, the CLI of MCP Steroid, published measured runs comparing IDE-backed and shell-only agents,
+<a href="https://devrig.dev/docs/experiment-findings/" target="_blank">failures included</a>.</p>
+
 <iframe width="280" height="158" src="https://www.youtube.com/embed/dz95tSD9Z-c" title="MCP Steroid demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 
 <p><a href="https://mcp-steroid.jonnyzzz.com/" target="_blank">Homepage</a> ·
 <a href="https://github.com/jonnyzzz/mcp-steroid" target="_blank">GitHub</a>
-Tags: <a href="https://jonnyzzz.com/tags/#mcp">mcp</a>, <a href="https://jonnyzzz.com/tags/#mcp-steroid">mcp-steroid</a>, <a href="https://jonnyzzz.com/tags/#intellij">intellij</a>, <a href="https://jonnyzzz.com/tags/#ai-coding">ai-coding</a></p>
+Tags: <a href="https://jonnyzzz.com/tags/#mcp">mcp</a>, <a href="https://jonnyzzz.com/tags/#mcp-steroid">mcp-steroid</a>, <a href="https://jonnyzzz.com/tags/#devrig">devrig</a>, <a href="https://jonnyzzz.com/tags/#intellij">intellij</a>, <a href="https://jonnyzzz.com/tags/#ai-coding">ai-coding</a></p>
 
 <div class="project-title">
   <img class="project-logo" src="https://jonnyzzz.com/images/run-agent-logo.png" alt="run-agent.sh logo" />

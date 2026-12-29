@@ -1,0 +1,649 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8" />
+<title>redvig: Faster AI Agents in Large Repositories &#8211; Eugene Petrenko</title>
+
+
+<meta name="description" content="Who calls this function? An AI Agent searches, opens files, and searches again. redvig answers with one command from an index of your repository. Here is how it works, what we measured, and where it does not help.
+"/>
+<meta name="keywords" content="jonnyzzz, Евгений Петренко, Eugene Petrenko, redvig, devrig, mcp-steroid, mcp, ai-agents, ai-coding, cli, dev-tools" />
+
+
+<!-- Twitter Cards -->
+<meta name="twitter:title" content="redvig: Faster AI Agents in Large Repositories -- Eugene Petrenko" />
+<meta name="twitter:description" content="Who calls this function? An AI Agent searches, opens files, and searches again. redvig answers with one command from an index of your repository. Here is how it works, what we measured, and where it does not help." />
+<meta name="twitter:site" content="@jonnyzzz" />
+<meta name="twitter:creator" content="@jonnyzzz" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://jonnyzzz.com/images/posts/2026-12-29-redvig-share.png" />
+
+<!-- Open Graph -->
+
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://jonnyzzz.com/images/posts/2026-12-29-redvig-share.png" />
+<meta property="og:title" content="redvig: Faster AI Agents in Large Repositories -- Eugene Petrenko" />
+<meta property="og:description" content="Who calls this function? An AI Agent searches, opens files, and searches again. redvig answers with one command from an index of your repository. Here is how it works, what we measured, and where it does not help." />
+<meta property="og:url" content="https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/" />
+<meta property="og:site_name" content="Eugene Petrenko" />
+
+<meta property="article:tag" content="jonnyzzz" />
+
+<meta property="article:tag" content="Евгений Петренко" />
+
+<meta property="article:tag" content="Eugene Petrenko" />
+
+
+<meta property="article:tag" content="redvig" />
+
+<meta property="article:tag" content="devrig" />
+
+<meta property="article:tag" content="mcp-steroid" />
+
+<meta property="article:tag" content="mcp" />
+
+<meta property="article:tag" content="ai-agents" />
+
+<meta property="article:tag" content="ai-coding" />
+
+<meta property="article:tag" content="cli" />
+
+<meta property="article:tag" content="dev-tools" />
+
+
+
+<!-- Webmaster Tools verfication -->
+<meta name="google-site-verification" content="MJZCyfst2Tx4KyxbOIQu1fZyOSwA_JkQu73zJcfsl2g" />
+
+
+
+
+<link rel="canonical" href="https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/" />
+<link href="/feed.xml" type="application/atom+xml" rel="alternate" title="ATOM Feed" />
+<link href="https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/index.md" type="text/markdown" rel="alternate" title="Markdown" />
+<link href="https://jonnyzzz.com/blog/llms.txt" type="text/plain" rel="describedby" title="llms.txt" />
+
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css" />
+<!-- JetBrains Mono font for blockquotes and code -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="apple-touch-icon" sizes="57x57" href="/images/apple-icon-57x57.png" />
+<link rel="apple-touch-icon" sizes="60x60" href="/images/apple-icon-60x60.png" />
+<link rel="apple-touch-icon" sizes="72x72" href="/images/apple-icon-72x72.png" />
+<link rel="apple-touch-icon" sizes="76x76" href="/images/apple-icon-76x76.png" />
+<link rel="apple-touch-icon" sizes="114x114" href="/images/apple-icon-114x114.png" />
+<link rel="apple-touch-icon" sizes="120x120" href="/images/apple-icon-120x120.png" />
+<link rel="apple-touch-icon" sizes="144x144" href="/images/apple-icon-144x144.png" />
+<link rel="apple-touch-icon" sizes="152x152" href="/images/apple-icon-152x152.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-icon-180x180.png" />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="192x192" href="/images/android-icon-192x192.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png?v=portrait-fullhead-20261113" />
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png?v=portrait-fullhead-20261113" />
+<link rel="manifest" href="/images/manifest.json" />
+<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="msapplication-TileImage" content="/images/ms-icon-144x144.png" />
+<meta name="theme-color" content="#ffffff" />
+
+</head>
+
+<body id="post">
+
+<div class="navigation-wrapper">
+	<nav role="navigation" id="site-nav">
+	    <button class="nav-toggle" aria-label="Toggle navigation"
+	            onclick="this.closest('.navigation-wrapper').classList.toggle('nav-open')">
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	      <span class="nav-toggle-bar"></span>
+	    </button>
+	    <ul>
+      
+        
+        
+		    <li><a href="/" >Home</a></li>
+		  
+        
+        
+		    <li><a href="/about/" >About</a></li>
+		  
+        
+        
+		    <li><a href="/services/" >Hire Me</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/blog/" class="active">Blog</a></li>
+		  
+        
+        
+		    <li><a href="/projects/" >Projects</a></li>
+		  
+        
+        
+		    <li><a href="/talks/" >Talks</a></li>
+		  
+        
+        
+		    <li class="nav-secondary"><a href="/tags/" >Tags</a></li>
+		  
+        
+        
+		    <li><a href="/support/" ><svg class="nav-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-grad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support</a></li>
+		  
+	    </ul>
+	    <div class="nav-social-icons">
+	      <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+	      <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+	      <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+	      <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+	      <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+	    </div>
+	</nav>
+</div><!-- /.navigation-wrapper -->
+
+<header class="masthead">
+	<div class="wrap">
+    <h1 class="site-title"><a href="/">Eugene Petrenko</a></h1>
+		<h2 class="site-description">
+       <span class="site-desc-block"><a href="/services/">Consulting</a> ·</span> <span class="site-desc-block">Engineering Leader & Principal Engineer ·</span> <span class="site-desc-block">Agentic Experience & Tools ·</span> <span class="site-desc-block">ex-JetBrains</span></h2>
+	</div>
+</header><!-- /.masthead -->
+
+
+<div id="main" role="main">
+  <article class="hentry">
+    
+    <div class="entry-wrapper">
+      <header class="entry-header">
+        
+          <h1 class="entry-title">redvig: Faster AI Agents in Large Repositories</h1>
+        
+        <ul class="entry-tags">
+          <li><a href="/tags/#redvig" title="Pages tagged redvig">redvig</a></li><li><a href="/tags/#devrig" title="Pages tagged devrig">devrig</a></li><li><a href="/tags/#mcp-steroid" title="Pages tagged mcp-steroid">mcp-steroid</a></li><li><a href="/tags/#mcp" title="Pages tagged mcp">mcp</a></li><li><a href="/tags/#ai-agents" title="Pages tagged ai-agents">ai-agents</a></li><li><a href="/tags/#ai-coding" title="Pages tagged ai-coding">ai-coding</a></li><li><a href="/tags/#cli" title="Pages tagged cli">cli</a></li><li><a href="/tags/#dev-tools" title="Pages tagged dev-tools">dev-tools</a></li>
+        </ul>
+      </header>
+      <footer class="entry-meta">
+        
+        
+          <img src="/images/me.jpg" class="bio-photo" alt="Eugene Petrenko bio photo">
+        
+        <span class="author vcard">By <span class="fn">Eugene Petrenko</span></span>
+        <span class="entry-date date published"><time datetime="2026-12-29T00:00:00+00:00">December 29, 2026</time></span>
+        
+        
+        <span class="social-share-x">
+  <a href="https://x.com/intent/tweet?text=redvig%3A+Faster+AI+Agents+in+Large+Repositories%20by%20%40jonnyzzz&amp;url=https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/&amp;hashtags=redvig,devrig,mcp-steroid,mcp,ai-agents,ai-coding,cli,dev-tools" title="Share on X" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> Post</a>
+</span>
+<span class="social-share-linkedin">
+  <a href="https://www.linkedin.com/feed/?shareActive=true&amp;text=redvig%3A+Faster+AI+Agents+in+Large+Repositories%20by%20Eugene%20Petrenko%20(https%3A%2F%2Flinkedin.com%2Fin%2Fjonnyzzz)%0A%0AWho+calls+this+function%3F+An+AI+Agent+searches%2C+opens+files%2C+and+searches+again.+redvig+answers+with+one+command+from+an+index+of+your+repository.+Here+is+how+it+works%2C+what+we+measured%2C+and+where+it+does+not+help.%0A%0Ahttps://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/%0A%0A%23redvig%20%23devrig%20%23mcpsteroid%20%23mcp%20%23aiagents%20%23aicoding%20%23cli%20%23devtools" title="Share on LinkedIn" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="vertical-align: middle; fill: currentColor;"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg> Post</a>
+</span>
+<!-- /.social-share -->
+
+        <a class="coffee-btn coffee-btn--pinned" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
+      </footer>
+      <div class="entry-content">
+        <p>Who calls this function? Ask an AI Agent that in a large repository and watch what it does. It runs a text search,
+opens a few files, and searches again. After each step it waits for the model.</p>
+
+<p><a href="https://redvig.dev/">redvig</a> answers such a question with one command. It keeps an index of the text, declarations, and uses
+in your repository, and it works with the AI Agent and the model you already have. In a small trial with questions
+like this one, the agent needed <a href="#does-the-agent-finish-sooner">56% less time</a>.</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-29-redvig-share.png" alt="Finding a name in the 298,191 files of intellij-community: ripgrep 3,518 ms, redvig 31 ms, 113 times faster" /></p>
+
+<h2 id="from-shared-indexes-to-redvig">From Shared Indexes to redvig</h2>
+
+<p>At JetBrains I worked on <a href="https://www.youtube.com/watch?v=xJKff0QUd3c">Shared Indexes for IntelliJ</a>, so that not every IDE has to index
+the same code again. That was for people.</p>
+
+<p>Then I started to make AI Agents faster. <a href="/blog/2026/04/07/mcp-steroid-open-source/">MCP Steroid</a> gives an agent the IDE itself,
+with its refactorings, inspections, and debugger. <a href="/blog/2026/06/02/devrig-mcp-steroid-level-3/">devrig</a> connects the agent to a running IDE, or downloads
+and starts one. The idea is the same in both: one precise call to a tool replaces many small steps of the agent</p>
+
+<p>But most of the steps I see are still a search. The agent runs <code class="language-plaintext highlighter-rouge">grep</code> over the same code, again and again.
+Do we need to start an IDE only to ask who calls a function? In redvig we build special indexes for the questions
+that agents ask, to get the best result for them: fewer steps and less waiting. The index is redvig’s own, it stays on
+your machine, and no IDE has to run.</p>
+
+<h2 id="one-question-one-command">One Question, One Command</h2>
+
+<p>Who calls <code class="language-plaintext highlighter-rouge">NewSchedulerCommand</code> in Kubernetes? This is the whole answer, in the terminal on my Mac:</p>
+
+<p><a href="https://jonnyzzz.com/images/posts/2026-12-29-redvig-terminal.png"><img src="https://jonnyzzz.com/images/posts/2026-12-29-redvig-terminal.png" alt="The terminal with the redvig refs command and its four lines of output" /></a></p>
+
+<p>It is plain text, made for an agent. For people, here is the same answer again. I added the colors, line breaks,
+and numbers:</p>
+
+<p><img src="https://jonnyzzz.com/images/posts/2026-12-29-redvig-refs.png" alt="The same output, explained: a summary line, then three calls, each with its file and line, the function around it, and the line of code" /></p>
+
+<details>
+  <summary>The same output as text</summary>
+
+  <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ redvig refs -k call NewSchedulerCommand
+3 uses of the name NewSchedulerCommand; 1 declaration has it; 2 other lines have the word (2 comment), and rg -w NewSchedulerCommand finds no more
+cmd/genkubedocs/gen_kube_docs.go:71: call in main (37-93): scheduler := schapp.NewSchedulerCommand()
+cmd/genman/gen_kube_man.go:88: call in main (41-118): scheduler := schapp.NewSchedulerCommand()
+cmd/kube-scheduler/scheduler.go:30: call in main (29-33): command := app.NewSchedulerCommand()
+</code></pre></div>  </div>
+
+</details>
+
+<p>Look at <code class="language-plaintext highlighter-rouge">call in main (37-93)</code>, number 3. That is the function around the call, with its first and last line,
+so the agent can often skip opening the file. The summary, number 1, matters even more. It says that a text search finds
+nothing else here, and the agent has no reason to repeat the work with <code class="language-plaintext highlighter-rouge">grep</code>.</p>
+
+<p>With <code class="language-plaintext highlighter-rouge">-k call</code> you get only the calls. A function can also be passed as a value, <code class="language-plaintext highlighter-rouge">redvig refs</code> without <code class="language-plaintext highlighter-rouge">-k</code> shows
+such uses too.</p>
+
+<p>There are a few more commands:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>Command</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Who uses it?</td>
+      <td><code class="language-plaintext highlighter-rouge">redvig refs NAME</code></td>
+    </tr>
+    <tr>
+      <td>What implements or extends it, at all levels?</td>
+      <td><code class="language-plaintext highlighter-rouge">redvig refs -k inherit NAME</code></td>
+    </tr>
+    <tr>
+      <td>Where is it declared?</td>
+      <td><code class="language-plaintext highlighter-rouge">redvig def NAME</code></td>
+    </tr>
+    <tr>
+      <td>Where is code of this shape?</td>
+      <td><code class="language-plaintext highlighter-rouge">redvig code 'kmalloc($SIZE, GFP_ATOMIC)'</code></td>
+    </tr>
+    <tr>
+      <td>Where is this text or regex?</td>
+      <td><code class="language-plaintext highlighter-rouge">redvig rg -n PATTERN</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Text search works in any language. The other commands know Java, Kotlin, C, C++, C#, Go, Python,
+JavaScript, TypeScript, and Rust.</p>
+
+<h2 id="31-milliseconds">31 Milliseconds</h2>
+
+<p>The index is a set of memory-mapped files. A command loads only the pages it needs, parallel commands share them, and
+there is no server to keep running. Before every answer redvig checks which files have changed,
+so it sees the line your agent has just edited.</p>
+
+<p>This is the time to find a name in the whole repository:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Repository</th>
+      <th>Files</th>
+      <th>ripgrep</th>
+      <th>redvig</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Keycloak</td>
+      <td>13,692</td>
+      <td>110 ms</td>
+      <td>19 ms</td>
+    </tr>
+    <tr>
+      <td>Kubernetes</td>
+      <td>32,126</td>
+      <td>221 ms</td>
+      <td>24 ms</td>
+    </tr>
+    <tr>
+      <td>Linux</td>
+      <td>98,261</td>
+      <td>580 ms</td>
+      <td>55 ms</td>
+    </tr>
+    <tr>
+      <td>intellij-community</td>
+      <td>298,191</td>
+      <td>3,518 ms</td>
+      <td>31 ms</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>It is redvig 0.11.1 against ripgrep 16.0.0 on a Mac M5, with the index built and the files in memory. The numbers are
+medians over 12 names from random source files, 6 names in intellij-community. Both tools gave the same lines.</p>
+
+<p>ripgrep is a great tool, and redvig uses its libraries for matching. A regex without any fixed text
+may gain little from an index. In Kubernetes redvig was even slower than ripgrep on it.</p>
+
+<h2 id="does-the-agent-finish-sooner">Does the Agent Finish Sooner?</h2>
+
+<p>A faster search alone changes little, because an agent spends much of its time waiting for the model.
+Fewer steps change more. In the trial below, the agent made 5.3 calls for a question with redvig on average,
+and 7.9 without it.</p>
+
+<p>We gave six questions such as “who calls this?” to Kilo, a coding agent, with the open-weights model Qwen4 35B-A3B.
+The questions were about Keycloak, Kubernetes, and Linux. Each was asked 3 times with redvig 0.11.1 and 3 times without,
+and the index was built before.</p>
+
+<ul>
+  <li><strong>56% less time</strong>, the likely range is 39% to 68%</li>
+  <li><strong>32% fewer input tokens</strong>, the likely range is 9% to 49%</li>
+</ul>
+
+<p>This is a small trial, and we used the same six questions to improve redvig. So the numbers may flatter it.</p>
+
+<p>Our stricter test has 18 mixed tasks, with renames and small code changes, and 180 runs. That was redvig 0.9.1
+with the model Inkling 2 Mini. The agent needed <strong>9% less time</strong>, the range is 1% to 22%. There was no clear difference
+in input tokens, and the same number of tasks was solved, 89 of 90 with and without redvig.</p>
+
+<p>Why only 9%? We cannot say for sure, but in 50 of the 90 runs with redvig the agent did not call it at all.
+That is what we work on next.</p>
+
+<p>We also tried questions that describe a function in words, without its name. There redvig did not make
+the agent faster. All of it is on the <a href="https://redvig.dev/benchmarks/">benchmarks page</a>, losses included, and you can
+<a href="https://github.com/jonnyzzz/redvig/tree/main/benchmarks/agent">repeat the runs</a> with your own model.</p>
+
+<h2 id="a-new-worktree-starts-fast">A New Worktree Starts Fast</h2>
+
+<p>Give each agent its own Git worktree, and each of them needs an index. redvig does not build it from zero.
+It reuses the matching parts of an index of the same repository.</p>
+
+<p>In a new worktree of Kubernetes the first <code class="language-plaintext highlighter-rouge">redvig refs</code> took 0.5 seconds, the next ones 24 ms.
+These are medians of four runs.</p>
+
+<h2 id="command-line-or-mcp">Command Line or MCP?</h2>
+
+<p>It is one binary, and it is both. In February I wrote that <a href="/blog/2026/02/20/cli-tools-for-ai-agents/">AI Agents already speak CLI</a>.
+For redvig it means that an agent with a shell needs no MCP setup. Tell it about the command in <code class="language-plaintext highlighter-rouge">AGENTS.md</code>:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>For questions about code use the shell command `redvig` before grep or rg:
+redvig refs NAME            uses of a name, with the function around each; the first line says if text search finds more
+redvig refs -k call NAME    only the calls
+redvig refs -k inherit NAME what implements or extends it, at all levels
+redvig def NAME             where it is declared
+One call is usually the whole answer. Do not repeat it with rg when its first line says that rg finds no more.
+</code></pre></div></div>
+
+<p>For Claude Code, add it as an MCP server:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>claude mcp add <span class="nt">--scope</span> user redvig <span class="nt">--</span> ~/.redvig/bin/redvig mcp
+</code></pre></div></div>
+
+<p>Which one is better? We only had a first look, with redvig 0.11.1, the same six questions, and one or two runs each.
+Claude Code with MCP took 45 seconds instead of 74 for all six. Codex took 181 seconds without redvig,
+132 with the command in its shell, and 203 with MCP. So give Codex the command.</p>
+
+<p>If you use a JetBrains IDE, redvig can also <a href="https://redvig.dev/ide/">connect your agent to it</a>.</p>
+
+<h2 id="where-it-does-not-help">Where It Does Not Help</h2>
+
+<ul>
+  <li><strong>Small repositories.</strong> <code class="language-plaintext highlighter-rouge">grep</code> does the job there without an index.</li>
+  <li><strong>Types.</strong> redvig matches names and reads the syntax. When several declarations share a name, it says so and lists
+the uses of all of them. A compiler or an IDE knows types.</li>
+  <li><strong>C macros.</strong> Declarations made by a macro and uses inside macros are not found.</li>
+  <li><strong>Two rare missed edits.</strong> On macOS, with 50,000 files or more, redvig asks the system which files have changed,
+and can miss an edit for up to 10 minutes. And on any system, it does not see an edit that keeps the size of the file
+and restores its time stamps.</li>
+  <li><strong>The first question waits for the index.</strong> redvig builds it once in a repository, and the larger the repository,
+the longer it takes.</li>
+</ul>
+
+<h2 id="try-it">Try It</h2>
+
+<p>On macOS with Apple silicon, or on Linux:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://redvig.dev/install.sh | sh
+</code></pre></div></div>
+
+<p>On Windows, in PowerShell:</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">irm</span><span class="w"> </span><span class="nx">https://redvig.dev/install.ps1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">iex</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Then open a new terminal in your repository, and ask about a function you know. The first question builds the index,
+the second one shows the real speed:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>redvig refs <span class="nt">-k</span> call NAME
+</code></pre></div></div>
+
+<p>Or paste this into the chat with your agent:</p>
+
+<blockquote>
+  <p>Read https://redvig.dev/agents.md. If redvig is not installed, ask me before you install it. Then pick a function
+from my current changes, and show me its likely callers with file and line.</p>
+</blockquote>
+
+<p>redvig is free for personal use, and the <a href="https://github.com/jonnyzzz/redvig">source is on GitHub</a>. From redvig 0.14, usage statistics are off
+until you say yes. redvig asks in a terminal, and <code class="language-plaintext highlighter-rouge">redvig telemetry off</code> stops them at any time.
+They contain no code. <a href="https://redvig.dev/privacy/">Here is what redvig sends</a>.</p>
+
+<h2 id="work-with-us">Work With Us</h2>
+
+<p><strong>A pilot for your company.</strong> We agree on the repository, the agents, and the tasks that matter to you, tune redvig to
+your setup, and compare these tasks with and without it. The pilot is paid, and you also see where redvig does not help.</p>
+
+<p><strong>One index for all.</strong> This is where I come back to Shared Indexes. A shared index for companies is in development:
+the repository is indexed once, for all agents and people, and no laptop, container, or CI machine has to do the same
+work again. The index will stay in your private cloud or on-premises, because it holds the text of your sources.
+We are looking for first teams to build it with.</p>
+
+<p><strong>Tests with more models, and on your repositories.</strong> Our full tests cover one agent so far, because each series takes
+hundreds of runs. I want to run them with models from OpenAI, Anthropic, and others, and on your repositories.
+For that we need support: funding, or API credits. Write to me, and I will tell you what a test takes.</p>
+
+<p><strong>A public index.</strong> I want to build an index of well-known open-source repositories, so that an agent can ask about
+them without cloning anything. It does not exist yet, and it needs support too: funding, and computing power to keep it
+up to date.</p>
+
+<p>For any of these, write to <a href="mailto:poc@redvig.dev">poc@redvig.dev</a>. For a pilot, tell us the number of files, which agents
+you use, and one task they do slowly. No source code, please.</p>
+
+<p>Do you maintain a public project? <a href="https://github.com/jonnyzzz/redvig/issues">Open an issue</a> with the repository and what agents do slowly there.
+We want to test on it too, and to support your use case. And if you just try redvig, tell us about a question
+where it did not help.</p>
+
+<h2 id="more-on-tools-for-ai-agents">More on Tools for AI Agents</h2>
+
+<ul>
+  <li><a href="/blog/2026/03/24/agentic-experience-and-tools/">Agentic Experience and Tools</a></li>
+  <li><a href="/blog/2026/04/07/mcp-steroid-open-source/">MCP Steroid Is Now Open Source</a></li>
+  <li><a href="/blog/2026/06/02/devrig-mcp-steroid-level-3/">devrig: MCP Steroid Goes Level 3</a></li>
+</ul>
+
+
+        <aside class="post-support" aria-label="Support the author">
+          <p>Did you like the post? It is free to read, and your support helps me to write the next one.</p>
+          <div class="post-support-actions">
+            <a class="coffee-btn" href="https://buy.stripe.com/00wbJ29Z91v6fWd7ZnaZi0d" target="_blank" rel="noopener"><span class="coffee-btn-icon" aria-hidden="true">☕</span>Treat me to a coffee</a>
+            <a class="post-support-btn" href="/support/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><defs><linearGradient id="heart-post" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="50%" stop-color="#ee5a9f"/><stop offset="100%" stop-color="#ff8e53"/></linearGradient></defs><path fill="url(#heart-post)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Support my work</a>
+            <a class="post-support-btn" href="/services/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> Hire me</a>
+          </div>
+        </aside>
+        
+        <script>
+          // Hide the pinned coffee button shortly before the one at the end of the post comes to the screen.
+          // The large top margin keeps it hidden below that point too
+          new IntersectionObserver(entries => {
+            const nearEnd = entries[entries.length - 1].isIntersecting;
+            document.querySelector('.coffee-btn--pinned').classList.toggle('coffee-btn--hidden', nearEnd);
+          }, {rootMargin: '1000000px 0px 150px 0px'}).observe(document.querySelector('.post-support'));
+        </script>
+        
+        
+      </div><!-- /.entry-content -->
+    </div><!-- /.entry-wrapper -->
+  </article>
+</div><!-- /#main -->
+
+<div class="footer-wrapper">
+  <footer role="contentinfo" class="entry-wrapper">
+    
+
+<span>
+  &copy; 2005—2026 Eugene Petrenko
+</span>
+<div class="social-icons">
+  <a href="https://x.com/jonnyzzz" title="Eugene Petrenko on X" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a href="https://linkedin.com/in/jonnyzzz" title="Eugene Petrenko on LinkedIn" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+  <a href="https://github.com/jonnyzzz" title="Eugene Petrenko on Github" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg></a>
+  <a href="https://www.youtube.com/@jonnyzzz" title="Eugene Petrenko on YouTube" target="_blank"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.498 6.186a2.959 2.959 0 0 0-2.079-2.08C19.58 3.6 12 3.6 12 3.6s-7.58 0-9.419.507a2.959 2.959 0 0 0-2.08 2.079C0 8.025 0 12 0 12s0 3.975.501 5.814a2.959 2.959 0 0 0 2.08 2.079C4.42 20.4 12 20.4 12 20.4s7.58 0 9.419-.507a2.959 2.959 0 0 0 2.08-2.079C24 15.975 24 12 24 12s0-3.975-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+  <a href="/feed.xml" title="Atom/RSS feed"><svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg></a>
+</div><!-- /.social-icons -->
+
+  </footer>
+</div><!-- /.footer-wrapper -->
+
+<script>
+  // Open external links in new tab
+  Array.from(document.links).forEach(link => {
+    // For development: 0.0.0.0, localhost, 127.0.0.1 are all local
+    const localHosts = ['localhost', '127.0.0.1', '0.0.0.0'];
+    const linkIsLocal = localHosts.includes(link.hostname);
+    const pageIsLocal = localHosts.includes(window.location.hostname);
+
+    // Internal if: both are local dev hosts, or hostnames match exactly
+    const isInternal = (linkIsLocal && pageIsLocal) ||
+                       (link.hostname === window.location.hostname);
+
+    if (!isInternal) {
+      link.target = '_blank';
+    }
+  });
+</script>
+
+
+<!-- Google Analytics (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BXXDX0ERFP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BXXDX0ERFP');
+</script>
+<!-- End Google Analytics -->
+
+<!-- PostHog Analytics -->
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init rs ls wi ns us ts ss capture calculateEventProperties vs register register_once register_for_session unregister unregister_for_session gs getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fs ds createPersonProfile setInternalOrTestUser ps Qr opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing hs debug M cs getPageViewId captureTraceFeedback captureTraceMetric Kr".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_IPtbjwwy9YIGg0YNHNxYBePijvTvHEcKAjohah6obYW', {
+        api_host: 'https://hog.jonnyzzz.com',
+        ui_host: 'https://us.posthog.com',
+        cookieless_mode: 'always',
+        defaults: '2025-11-30',
+        person_profiles: 'identified_only',
+    })
+</script>
+<!-- End PostHog Analytics -->
+
+
+
+
+<!-- Mermaid diagrams - lazy loads Mermaid.js only when Mermaid code blocks are present -->
+<script>
+(function() {
+  var mermaidCodeBlocks = document.querySelectorAll('pre code.language-mermaid, pre code.mermaid');
+  if (!mermaidCodeBlocks.length) return;
+
+  Array.prototype.forEach.call(mermaidCodeBlocks, function(codeBlock) {
+    var pre = codeBlock.parentNode;
+    if (!pre || !pre.parentNode) return;
+
+    var diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = codeBlock.textContent;
+    pre.parentNode.replaceChild(diagram, pre);
+  });
+
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+  script.onload = function() {
+    if (!window.mermaid) return;
+
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose'
+    });
+
+    window.mermaid.run({
+      querySelector: '.mermaid'
+    });
+  };
+  document.head.appendChild(script);
+})();
+</script>
+
+<!--SYNTAX HIGHLIGHTER - Lazy loads PrismJS only when code blocks are present-->
+<script>
+(function() {
+  // Check if page has any code blocks that need highlighting
+  if (!document.querySelector('pre code, code[class*="language-"]')) return;
+
+  // Load CSS
+  var cssFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css'
+  ];
+  cssFiles.forEach(function(href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+
+  // Load JS in sequence (core first, then plugins)
+  var jsFiles = [
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js',
+    'https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.min.js'
+  ];
+
+  function loadScript(index) {
+    if (index >= jsFiles.length) {
+      // All scripts loaded, highlight code
+      if (window.Prism) Prism.highlightAll();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = jsFiles[index];
+    script.onload = function() { loadScript(index + 1); };
+    document.head.appendChild(script);
+  }
+  loadScript(0);
+})();
+</script>
+
+
+
+</body>
+</html>
