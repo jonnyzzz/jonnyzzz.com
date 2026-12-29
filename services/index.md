@@ -204,3 +204,4 @@ A free intro call, then we agree the next step together
 Tell me what you’re building and where you need a technical partner. A few sentences are enough: the product, the stage, and what is blocking you.
 
 [Book a free intro call Pick a time in my calendar](https://calendar.app.google/k4BbMLYjtTg9VjFh8)
+[Privacy](https://jonnyzzz.com/privacy/)

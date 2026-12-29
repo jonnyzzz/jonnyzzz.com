@@ -89,3 +89,5 @@ Your sponsorship directly funds development of my [projects](https://jonnyzzz.co
 ## Connect with me
 
 Have a project? See [Services](https://jonnyzzz.com/services/) for how we can work together.
+
+[Privacy](https://jonnyzzz.com/privacy/)

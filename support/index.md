@@ -26,3 +26,4 @@ Need help with AI Agents, a new product, JetBrains integrations, or technology l
 Help me grow my reach — every follow and share makes a difference.
 
 [YouTube Demos, podcast, live coding](https://www.youtube.com/@jonnyzzz) [LinkedIn AI tooling and strategy](https://linkedin.com/in/jonnyzzz) [X / Twitter Quick updates and threads](https://x.com/jonnyzzz) [GitHub Star the repos you use](https://github.com/jonnyzzz) [RSS Feed Subscribe to new blog posts](https://jonnyzzz.com/feed.xml)
+[Privacy](https://jonnyzzz.com/privacy/)
