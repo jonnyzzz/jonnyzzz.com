@@ -115,23 +115,30 @@ first release. The app is built, tested, and released on its own runner, in fres
 I started with the macOS 27 image and lost hours to a strange failure. redvig's tests said "the server did not start".
 The cause: in the VM, every lookup of a local name, the hostname or `127.0.0.1`, took 35 seconds, but only from binaries
 built for macOS 27. Homebrew's tools are all built that way, the system Python was fast. Changing the DNS servers or
-`/etc/hosts` did not help. I gave up and moved the jobs to macOS 15, where the same tests passed
+`/etc/hosts` did not help. I moved the jobs to macOS 15, where the same tests passed
 
-A day later I tried again, and the stall was gone. What had changed was the network: in the meantime the VMs moved from
-Tart's NAT to softnet, to keep them away from my LAN. So I ran the test in one VM twice. On softnet the lookups took
-0.01 seconds. I restarted the same VM on NAT, and they took 35.0 seconds again.
+A day later the stall seemed gone, and I had a neat theory: the VMs had moved from Tart's NAT network to softnet in the
+meantime, and on softnet the lookups took 0.01 seconds. So the jobs went back to macOS 27. The theory was wrong. A fresh
+VM is fast for its first half minute, and my softnet test was simply quick. A minute after boot, softnet stalls too.
 
-So the jobs are back on macOS 27, and the image check now times such a lookup, so I'd see it come back.
+The real cause is in the system log: `Local network access to query(...) policy 'pending'`. It is macOS's Local Network
+Privacy. A program built for macOS 27 looks up a local name, and macOS wants to ask me whether it may use the local
+network. Nobody can answer that dialog in a VM, so the lookup waits for 35 seconds. Root is exempt, but nothing else I
+tried is: not a daemon, not Terminal, not SSH. Apple says this policy is not controlled by TCC or MDM.
+
+So the jobs run macOS 15 again. It had a smaller problem of its own: a lookup of the VM's own `.local` name waited 5
+seconds for an mDNS answer. That one `/etc/hosts` does fix. The image check now waits until the VM has been up for 90
+seconds before it times a lookup.
 
 ## Try It
 
-[Runner Octopus 0.2.0][release] is on GitHub, with the setup in the [README][repo]: two commands in the Terminal for
+[Runner Octopus 0.3.0][release] is on GitHub, with the setup in the [README][repo]: two commands in the Terminal for
 Tart, then the app's menu does the rest.
 
 If you sign macOS apps in CI, how do you keep the keys today? Write me on LinkedIn or X, it shapes the signing part.
 
 [repo]: https://github.com/jonnyzzz/github-runner-mac
-[release]: https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.2.0
+[release]: https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.3.0
 [tart]: https://github.com/openai/tart
 [blood]: https://blood-lang.org
 [blood-post]: https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/

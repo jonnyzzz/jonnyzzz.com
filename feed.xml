@@ -3,7 +3,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <link href="https://jonnyzzz.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://jonnyzzz.com/" rel="alternate" type="text/html" />
-  <updated>2026-12-31T11:58:54+00:00</updated>
+  <updated>2026-12-31T16:34:23+00:00</updated>
   <id>https://jonnyzzz.com/</id>
 
   
@@ -131,17 +131,24 @@ first release. The app is built, tested, and released on its own runner, in fres
 &lt;p&gt;I started with the macOS 27 image and lost hours to a strange failure. redvig’s tests said “the server did not start”.
 The cause: in the VM, every lookup of a local name, the hostname or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;127.0.0.1&lt;/code&gt;, took 35 seconds, but only from binaries
 built for macOS 27. Homebrew’s tools are all built that way, the system Python was fast. Changing the DNS servers or
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/hosts&lt;/code&gt; did not help. I gave up and moved the jobs to macOS 15, where the same tests passed&lt;/p&gt;
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/hosts&lt;/code&gt; did not help. I moved the jobs to macOS 15, where the same tests passed&lt;/p&gt;
 
-&lt;p&gt;A day later I tried again, and the stall was gone. What had changed was the network: in the meantime the VMs moved from
-Tart’s NAT to softnet, to keep them away from my LAN. So I ran the test in one VM twice. On softnet the lookups took
-0.01 seconds. I restarted the same VM on NAT, and they took 35.0 seconds again.&lt;/p&gt;
+&lt;p&gt;A day later the stall seemed gone, and I had a neat theory: the VMs had moved from Tart’s NAT network to softnet in the
+meantime, and on softnet the lookups took 0.01 seconds. So the jobs went back to macOS 27. The theory was wrong. A fresh
+VM is fast for its first half minute, and my softnet test was simply quick. A minute after boot, softnet stalls too.&lt;/p&gt;
 
-&lt;p&gt;So the jobs are back on macOS 27, and the image check now times such a lookup, so I’d see it come back.&lt;/p&gt;
+&lt;p&gt;The real cause is in the system log: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Local network access to query(...) policy &apos;pending&apos;&lt;/code&gt;. It is macOS’s Local Network
+Privacy. A program built for macOS 27 looks up a local name, and macOS wants to ask me whether it may use the local
+network. Nobody can answer that dialog in a VM, so the lookup waits for 35 seconds. Root is exempt, but nothing else I
+tried is: not a daemon, not Terminal, not SSH. Apple says this policy is not controlled by TCC or MDM.&lt;/p&gt;
+
+&lt;p&gt;So the jobs run macOS 15 again. It had a smaller problem of its own: a lookup of the VM’s own &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.local&lt;/code&gt; name waited 5
+seconds for an mDNS answer. That one &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/hosts&lt;/code&gt; does fix. The image check now waits until the VM has been up for 90
+seconds before it times a lookup.&lt;/p&gt;
 
 &lt;h2 id=&quot;try-it&quot;&gt;Try It&lt;/h2&gt;
 
-&lt;p&gt;&lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.2.0&quot;&gt;Runner Octopus 0.2.0&lt;/a&gt; is on GitHub, with the setup in the &lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac&quot;&gt;README&lt;/a&gt;: two commands in the Terminal for
+&lt;p&gt;&lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.3.0&quot;&gt;Runner Octopus 0.3.0&lt;/a&gt; is on GitHub, with the setup in the &lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac&quot;&gt;README&lt;/a&gt;: two commands in the Terminal for
 Tart, then the app’s menu does the rest.&lt;/p&gt;
 
 &lt;p&gt;If you sign macOS apps in CI, how do you keep the keys today? Write me on LinkedIn or X, it shapes the signing part.&lt;/p&gt;</content>

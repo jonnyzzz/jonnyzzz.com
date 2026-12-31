@@ -16,12 +16,12 @@
 <meta name="twitter:site" content="@jonnyzzz" />
 <meta name="twitter:creator" content="@jonnyzzz" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-menu.png" />
+<meta name="twitter:image" content="https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-share.png" />
 
 <!-- Open Graph -->
 
 <meta property="og:type" content="article" />
-<meta property="og:image" content="https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-menu.png" />
+<meta property="og:image" content="https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-share.png" />
 <meta property="og:title" content="Runner Octopus: GitHub Actions macOS Runner in Blood with a Fresh VM for Every Job -- Eugene Petrenko" />
 <meta property="og:description" content="A GitHub Actions runner on my own Mac, written in Blood: every macOS job gets a fresh VM, deleted after the job. When the Mac is off, the jobs run on GitHub&#39;s Macs. One repository variable does the switch." />
 <meta property="og:url" content="https://jonnyzzz.com/blog/2026/12/31/runner-octopus-github-actions-macos-runner/" />
@@ -294,17 +294,24 @@ first release. The app is built, tested, and released on its own runner, in fres
 <p>I started with the macOS 27 image and lost hours to a strange failure. redvig’s tests said “the server did not start”.
 The cause: in the VM, every lookup of a local name, the hostname or <code class="language-plaintext highlighter-rouge">127.0.0.1</code>, took 35 seconds, but only from binaries
 built for macOS 27. Homebrew’s tools are all built that way, the system Python was fast. Changing the DNS servers or
-<code class="language-plaintext highlighter-rouge">/etc/hosts</code> did not help. I gave up and moved the jobs to macOS 15, where the same tests passed</p>
+<code class="language-plaintext highlighter-rouge">/etc/hosts</code> did not help. I moved the jobs to macOS 15, where the same tests passed</p>
 
-<p>A day later I tried again, and the stall was gone. What had changed was the network: in the meantime the VMs moved from
-Tart’s NAT to softnet, to keep them away from my LAN. So I ran the test in one VM twice. On softnet the lookups took
-0.01 seconds. I restarted the same VM on NAT, and they took 35.0 seconds again.</p>
+<p>A day later the stall seemed gone, and I had a neat theory: the VMs had moved from Tart’s NAT network to softnet in the
+meantime, and on softnet the lookups took 0.01 seconds. So the jobs went back to macOS 27. The theory was wrong. A fresh
+VM is fast for its first half minute, and my softnet test was simply quick. A minute after boot, softnet stalls too.</p>
 
-<p>So the jobs are back on macOS 27, and the image check now times such a lookup, so I’d see it come back.</p>
+<p>The real cause is in the system log: <code class="language-plaintext highlighter-rouge">Local network access to query(...) policy 'pending'</code>. It is macOS’s Local Network
+Privacy. A program built for macOS 27 looks up a local name, and macOS wants to ask me whether it may use the local
+network. Nobody can answer that dialog in a VM, so the lookup waits for 35 seconds. Root is exempt, but nothing else I
+tried is: not a daemon, not Terminal, not SSH. Apple says this policy is not controlled by TCC or MDM.</p>
+
+<p>So the jobs run macOS 15 again. It had a smaller problem of its own: a lookup of the VM’s own <code class="language-plaintext highlighter-rouge">.local</code> name waited 5
+seconds for an mDNS answer. That one <code class="language-plaintext highlighter-rouge">/etc/hosts</code> does fix. The image check now waits until the VM has been up for 90
+seconds before it times a lookup.</p>
 
 <h2 id="try-it">Try It</h2>
 
-<p><a href="https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.2.0">Runner Octopus 0.2.0</a> is on GitHub, with the setup in the <a href="https://github.com/jonnyzzz/github-runner-mac">README</a>: two commands in the Terminal for
+<p><a href="https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.3.0">Runner Octopus 0.3.0</a> is on GitHub, with the setup in the <a href="https://github.com/jonnyzzz/github-runner-mac">README</a>: two commands in the Terminal for
 Tart, then the app’s menu does the rest.</p>
 
 <p>If you sign macOS apps in CI, how do you keep the keys today? Write me on LinkedIn or X, it shapes the signing part.</p>
