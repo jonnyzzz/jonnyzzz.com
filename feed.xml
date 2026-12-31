@@ -3,7 +3,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <link href="https://jonnyzzz.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://jonnyzzz.com/" rel="alternate" type="text/html" />
-  <updated>2026-12-29T21:01:41+00:00</updated>
+  <updated>2026-12-31T11:58:54+00:00</updated>
   <id>https://jonnyzzz.com/</id>
 
   
@@ -17,6 +17,161 @@
   
 
   
+  
+  <entry>
+    <title type="html">Runner Octopus: GitHub Actions macOS Runner in Blood with a Fresh VM for Every Job</title>
+    <link href="https://jonnyzzz.com/blog/2026/12/31/runner-octopus-github-actions-macos-runner/" rel="alternate" type="text/html" title="Runner Octopus: GitHub Actions macOS Runner in Blood with a Fresh VM for Every Job" />
+    <published>2026-12-31T00:00:00+00:00</published>
+    <updated>2026-12-31T00:00:00+00:00</updated>
+    <id>https://jonnyzzz.com/blog/2026/12/31/runner-octopus-github-actions-macos-runner</id>
+    <content type="html" xml:base="https://jonnyzzz.com/blog/2026/12/31/runner-octopus-github-actions-macos-runner/">&lt;p&gt;When my Mac is on, the macOS jobs of my GitHub repositories run on it. When it is off, they run on GitHub’s own Macs.
+After one line in each workflow, nobody switches anything by hand.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac&quot;&gt;Runner Octopus&lt;/a&gt; is a small menu bar app that does it, and it is written entirely in &lt;a href=&quot;https://blood-lang.org&quot;&gt;Blood&lt;/a&gt;. Every job
+gets a brand-new macOS virtual machine, cloned from a clean image and deleted after the job. The job code never runs on
+the Mac itself&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-menu.png&quot; alt=&quot;Runner Octopus menu: the runner is on, macOS jobs of 4 repositories come here, a redvig build is running&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;why-my-own-mac&quot;&gt;Why My Own Mac&lt;/h2&gt;
+
+&lt;p&gt;My repositories need macOS for real work. &lt;a href=&quot;https://jonnyzzz.com/blog/2026/12/29/redvig-faster-ai-agents-in-large-repositories/&quot;&gt;redvig&lt;/a&gt; ships binaries for macOS, and its end-to-end tests run
+there. GitHub’s Macs are fine, and free for public repositories. But in private repositories macOS minutes are the most
+expensive ones, and an Apple Silicon Mac on my desk is idle most of the day.&lt;/p&gt;
+
+&lt;p&gt;The obvious answer is a self-hosted runner. The obvious answer is also a bad one for a public repository: a runner that
+lives on my Mac runs whatever a job asks for, next to my files, my keys, and my VPN.&lt;/p&gt;
+
+&lt;p&gt;So the rules were set first:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;A fresh VM for every job.&lt;/strong&gt; Each job gets a copy-on-write clone of a clean macOS image and a single-use runner
+registration. The VM is deleted when the job ends.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;No way into the Mac.&lt;/strong&gt; The VM reaches the internet, and nothing else: not the Mac, not my home network, not
+Tailscale. &lt;a href=&quot;https://github.com/openai/tart&quot;&gt;Tart&lt;/a&gt;’s softnet network does that by default, and the image check tests it. (There is a NAT
+option for jobs that need the local network, it opens exactly that.)&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Only my runs.&lt;/strong&gt; A guard inside the VM kills any job that I did not start or approve. A pull request from a stranger
+waits for my approval before it is even queued.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;one-line-in-the-workflow&quot;&gt;One Line in the Workflow&lt;/h2&gt;
+
+&lt;p&gt;I wanted the workflows to stay as they were. The first idea: register my runner with GitHub’s own label, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;macos-15&lt;/code&gt;.
+GitHub accepts the label on a self-hosted runner. It does not route jobs by it. In my test, a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;runs-on: macos-15&lt;/code&gt; job
+went to a GitHub-hosted Mac while my runner, with the same label, was online and idle.&lt;/p&gt;
+
+&lt;p&gt;So the workflow names its runner through a repository variable, with GitHub’s Mac as the fallback:&lt;/p&gt;
+
+&lt;div class=&quot;language-yaml highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;na&quot;&gt;jobs&lt;/span&gt;&lt;span class=&quot;pi&quot;&gt;:&lt;/span&gt;
+  &lt;span class=&quot;na&quot;&gt;build&lt;/span&gt;&lt;span class=&quot;pi&quot;&gt;:&lt;/span&gt;
+    &lt;span class=&quot;na&quot;&gt;runs-on&lt;/span&gt;&lt;span class=&quot;pi&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;${{ fromJSON(vars.MACOS_RUNNER || &apos;&quot;macos-15&quot;&apos;) }}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;The app owns that variable. When the runner starts, it sets &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;MACOS_RUNNER&lt;/code&gt; to the labels of its VMs in every repository
+I chose. When I stop it, quit the app, or change its settings, it removes the variable, and new jobs go to GitHub’s Macs
+again. On my four repositories, the stop took 3 seconds. It never touches a value that somebody else set.&lt;/p&gt;
+
+&lt;p&gt;The proof was redvig. I started its CI by hand, with no change in redvig, and its macOS job went to a fresh VM on my
+desk and passed.&lt;/p&gt;
+
+&lt;p&gt;There are honest limits. A job that was already queued for my Mac when it stopped waits for the Mac to come back. Only
+the new jobs fall back. And if the Mac loses power without a clean stop, nobody removes the variable, so the new jobs
+wait too, until the app starts again.&lt;/p&gt;
+
+&lt;h2 id=&quot;next-signing-with-the-keys-kept-out-of-the-vm&quot;&gt;Next: Signing, With the Keys Kept Out of the VM&lt;/h2&gt;
+
+&lt;p&gt;A macOS app needs a Developer ID signature and Apple’s notarization. The usual CI recipe imports the certificate from a
+secret into a keychain on the build machine. In my setup that machine is the job’s VM, and the job’s code runs there.
+Whatever the job can read, it can steal. So the keys will never enter a VM&lt;/p&gt;
+
+&lt;p&gt;The plan is the other way around. The keys stay in the keychain of my Mac. A job leaves its &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.app&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.pkg&lt;/code&gt;, or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.dmg&lt;/code&gt;
+in the VM and waits. The app copies it out, signs it, sends it to Apple for notarization, staples the ticket, and puts
+the result back for the job to upload.&lt;/p&gt;
+
+&lt;p&gt;That turns the app into a signing service, and the danger moves: now a job could get any code signed under my name. So
+every request asks me first. A dialog from the menu bar shows the repository, the run, the tag, who started it, and the
+SHA-256 of every file. Nothing gets signed without my click. It is not built yet, it is the next thing I am building.&lt;/p&gt;
+
+&lt;h2 id=&quot;written-in-blood&quot;&gt;Written in Blood&lt;/h2&gt;
+
+&lt;p&gt;There is no service to install. You start the app, the runner works. You quit it, the runner stops, and the jobs go
+back to GitHub.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-12-31-runner-octopus-settings.png&quot; alt=&quot;Runner Octopus Settings: 1 or 2 VMs, CPU, memory, disk, network, repositories, allowed users&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;In the settings I pick one or two VMs (two is Apple’s limit per Mac), their size, the repositories, and the people whose
+runs may use the Mac. The menu shows the running builds, and a click opens one on GitHub. The octopus has a dot: green
+while it builds, gray when idle, red after a failed build.&lt;/p&gt;
+
+&lt;p&gt;All of it is &lt;a href=&quot;https://blood-lang.org&quot;&gt;Blood&lt;/a&gt;, the language of my &lt;a href=&quot;https://jonnyzzz.com/blog/2026/12/24/blood-plugin-for-intellij/&quot;&gt;Blood plugin for IntelliJ&lt;/a&gt;. It started as a pile of shell
+scripts and a launchd service. Now it is about 2,900 lines of Blood in one binary, and that binary is everything: the
+menu bar app, the dispatcher that polls GitHub, each job slot that clones and starts a VM, the image updates, and the
+Settings window. Apart from an install script, the only shell scripts left are the ones that run inside the VMs.&lt;/p&gt;
+
+&lt;p&gt;The menu talks to AppKit through Blood’s Objective-C bridge, the Settings window is Blood’s own UI toolkit, and the
+GitHub client is Blood’s HTTP package with TLS from AWS-LC. Every package comes from the Blood project, no third-party
+package is used.&lt;/p&gt;
+
+&lt;p&gt;What I like most for this kind of tool is that a signature says what a function may touch. This is the code that sets
+the repository variable:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;pub fn route_here(gh: Gh, repo: str) -&amp;gt; bool needs { http.Client } fails { GhError } {
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;It may make HTTP calls, and that is all: it cannot read a file, start a process, or touch a VM. And the only failure it
+can return is a GitHub error, so the caller has to decide what to do about that one. The function that draws the menu
+has no &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;needs&lt;/code&gt; at all, it cannot reach the network or the disk, which also makes it trivial to test. There are 19 tests,
+they run with every build&lt;/p&gt;
+
+&lt;p&gt;I built it with an AI Agent, and Codex reviewed the code and the security model. Its findings were fixed before the
+first release. The app is built, tested, and released on its own runner, in fresh VMs, of course.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-35-second-lookup&quot;&gt;The 35-Second Lookup&lt;/h2&gt;
+
+&lt;p&gt;I started with the macOS 27 image and lost hours to a strange failure. redvig’s tests said “the server did not start”.
+The cause: in the VM, every lookup of a local name, the hostname or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;127.0.0.1&lt;/code&gt;, took 35 seconds, but only from binaries
+built for macOS 27. Homebrew’s tools are all built that way, the system Python was fast. Changing the DNS servers or
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/etc/hosts&lt;/code&gt; did not help. I gave up and moved the jobs to macOS 15, where the same tests passed&lt;/p&gt;
+
+&lt;p&gt;A day later I tried again, and the stall was gone. What had changed was the network: in the meantime the VMs moved from
+Tart’s NAT to softnet, to keep them away from my LAN. So I ran the test in one VM twice. On softnet the lookups took
+0.01 seconds. I restarted the same VM on NAT, and they took 35.0 seconds again.&lt;/p&gt;
+
+&lt;p&gt;So the jobs are back on macOS 27, and the image check now times such a lookup, so I’d see it come back.&lt;/p&gt;
+
+&lt;h2 id=&quot;try-it&quot;&gt;Try It&lt;/h2&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac/releases/tag/v0.2.0&quot;&gt;Runner Octopus 0.2.0&lt;/a&gt; is on GitHub, with the setup in the &lt;a href=&quot;https://github.com/jonnyzzz/github-runner-mac&quot;&gt;README&lt;/a&gt;: two commands in the Terminal for
+Tart, then the app’s menu does the rest.&lt;/p&gt;
+
+&lt;p&gt;If you sign macOS apps in CI, how do you keep the keys today? Write me on LinkedIn or X, it shapes the signing part.&lt;/p&gt;</content>
+
+  
+  
+  
+  
+  
+
+    <author>
+      <name>Eugene Petrenko</name>
+    </author>
+
+  
+    <category term="github-actions" />
+  
+    <category term="macos" />
+  
+    <category term="ci" />
+  
+    <category term="blood" />
+  
+    <category term="ai-coding" />
+  
+    <category term="open-source" />
+  
+    <summary type="html">A GitHub Actions runner on my own Mac, written in Blood: every macOS job gets a fresh VM, deleted after the job. When the Mac is off, the jobs run on GitHub&apos;s Macs. One repository variable does the switch.</summary>
+  
+  </entry>
   
   <entry>
     <title type="html">redvig: Faster AI Agents in Large Repositories</title>
@@ -2684,238 +2839,6 @@ how we gave a Linux Agent eyes and hands on macOS in
     <category term="openclaw" />
   
     <summary type="html">In one afternoon — one pasted prompt, included below — we turned an interactive Claude Code session into a personal-assistant orchestrator: channels in, a fresh headless sub-agent per request, an inbox loop that delivers finished work before taking new work, and a three-lens quorum that reviews and ships its own process fixes. By day two it was also babysitting the machine&apos;s other AI Agent consoles through a guarded keystroke path. No daemon, no webhooks, no database — jsonl files, blocking CLIs, and git as the deployment mechanism — and a hands-on comparison against OpenClaw and Hermes.</summary>
-  
-  </entry>
-  
-  <entry>
-    <title type="html">A Real macOS Desktop for a Linux Agent: Driving Tart VMs over SSH with Agent Skills</title>
-    <link href="https://jonnyzzz.com/blog/2026/07/16/a-real-macos-desktop-for-a-linux-agent/" rel="alternate" type="text/html" title="A Real macOS Desktop for a Linux Agent: Driving Tart VMs over SSH with Agent Skills" />
-    <published>2026-07-16T00:00:00+00:00</published>
-    <updated>2026-07-16T00:00:00+00:00</updated>
-    <id>https://jonnyzzz.com/blog/2026/07/16/a-real-macos-desktop-for-a-linux-agent</id>
-    <content type="html" xml:base="https://jonnyzzz.com/blog/2026/07/16/a-real-macos-desktop-for-a-linux-agent/">&lt;p&gt;&lt;a href=&quot;https://jonnyzzz.com/images/posts/2026-07-16-tart-macos-desktop.png&quot;&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-07-16-tart-macos-desktop.png&quot; alt=&quot;A real macOS desktop — Finder, Dock, wallpaper — captured over SSH from a
-headless Tart VM&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;em&gt;The AI Agent that took this screenshot has never touched a Mac. It is running on Linux, it reached an Apple
-Silicon Mac over SSH, booted a &lt;a href=&quot;https://tart.run/&quot;&gt;Tart&lt;/a&gt; VM there, and captured a real macOS Aqua session — Finder, Dock,
-wallpaper and all.&lt;/em&gt;&lt;/p&gt;
-
-&lt;p&gt;In the &lt;a href=&quot;/blog/2026/07/05/intellij-in-docker-integration-tests/&quot;&gt;previous post&lt;/a&gt; we booted a full IntelliJ IDEA inside a Docker container — Xvfb for the
-display, fluxbox to keep the windows still, ffmpeg recording, live video streamed into a browser tab
-(&lt;a href=&quot;https://youtu.be/rA-pBJR9wh0&quot;&gt;watch it on YouTube&lt;/a&gt;). I mentioned that Docker limits us to Linux, and
-that “solutions like tart to run virtual macOS” were left uncovered. That was the honest gap: if the thing
-you need your Agent to test is &lt;em&gt;macOS itself&lt;/em&gt; — Gatekeeper, the TCC consent prompts, Aqua window focus — a
-Linux container will never show it to you.&lt;/p&gt;
-
-&lt;p&gt;I experimented with capturing a demo video with an AI Agent on macOS. We processed all the experience, and
-condensed it into this post — the macOS half of the story. This time the deliverable is not a Kotlin test
-harness — it is a set of &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills&quot;&gt;Agent Skills&lt;/a&gt;: plain-markdown instructions plus a small &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bin/tart-remote&lt;/code&gt;
-orchestrator that any AI Agent on Linux can pick up to &lt;strong&gt;boot, see, and drive a real macOS desktop over
-SSH&lt;/strong&gt;. It is open source in &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills&quot;&gt;jonnyzzz/tart-skills&lt;/a&gt;.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-problem-a-macos-gui-and-no-mac-for-the-agent&quot;&gt;The problem: a macOS GUI, and no Mac for the Agent&lt;/h2&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://tart.run/&quot;&gt;Tart&lt;/a&gt; runs macOS and Linux virtual machines on Apple Silicon using Apple’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Virtualization.framework&lt;/code&gt;
-(&lt;a href=&quot;https://tart.run/&quot;&gt;tart.run&lt;/a&gt;). It is excellent — but it only runs on an Apple Silicon Mac.
-In my setup, most of the agentic payload is running on Linux, and I decided to explore the approach
-of connecting a Linux machine to a Mac VM, over SSH. The Agent side is not picky — we tested from Linux,
-and the same commands work from a Docker container or from another Mac. The one hard requirement is the
-VM host: that is always an Apple Silicon Mac. With this post I want to show what is possible.&lt;/p&gt;
-
-&lt;p&gt;There is a second problem, softer but just as real. The lessons from the Docker post lived &lt;em&gt;inside&lt;/em&gt; one
-project’s harness. This time we wanted the knowledge to travel — between Claude Code, Codex, Gemini, and
-whatever comes next. Markdown skills plus a thin CLI move between Agents in a way a test module never will.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-two-ssh-hops&quot;&gt;The two SSH hops&lt;/h2&gt;
-
-&lt;p&gt;The whole design is one clean seam. The Agent never talks to Tart directly; it runs &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ssh mac &apos;tart-remote …&apos;&lt;/code&gt;,
-and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-remote&lt;/code&gt; owns everything Mac- and VM-specific.&lt;/p&gt;
-
-&lt;pre&gt;&lt;code class=&quot;language-mermaid&quot;&gt;graph LR
-    Agent[&quot;Linux AI Agent&amp;lt;br/&amp;gt;(the skills)&quot;]
-    Mac[&quot;Mac host, Apple Silicon&amp;lt;br/&amp;gt;bin/tart-remote + tart&amp;lt;br/&amp;gt;boots + supervises the VM&quot;]
-    VM[&quot;macOS GUI VM&amp;lt;br/&amp;gt;Aqua session:&amp;lt;br/&amp;gt;IntelliJ, Finder…&quot;]
-
-    Agent --&amp;gt;|ssh| Mac
-    Mac --&amp;gt;|&quot;ssh mux&amp;lt;br/&amp;gt;screencapture / cliclick&quot;| VM
-    Mac -.-&amp;gt;|&quot;stdout: PNG / MP4 / IP&quot;| Agent
-
-    style Agent fill:#e1f5ff
-    style Mac fill:#fff4e6
-    style VM fill:#f3e5f5
-&lt;/code&gt;&lt;/pre&gt;
-
-&lt;p&gt;A Tart VM is a long-lived foreground process — a naive &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ssh mac &apos;tart run …&apos;&lt;/code&gt; boots a VM that dies the moment
-the SSH command returns. So &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vm-up&lt;/code&gt; boots it &lt;em&gt;detached&lt;/em&gt; (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;nohup … &amp;lt;/dev/null &amp;amp; disown&lt;/code&gt;) and the VM keeps its
-GUI session alive after the Agent disconnects. The inner hop is multiplexed with SSH &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ControlMaster&lt;/code&gt; /
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ControlPersist&lt;/code&gt;, which — besides being faster — dodges macOS sshd’s “Too many authentication failures”
-lockout that a busy Agent otherwise trips within seconds.&lt;/p&gt;
-
-&lt;p&gt;Six skills sit on top of that orchestrator:&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;Skill&lt;/th&gt;
-      &lt;th&gt;What the Agent uses it for&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-remote-setup&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;The Linux→Mac hop: install &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-remote&lt;/code&gt;, verify Tart is there&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-vm-manage&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;Boot (detached) / provision / status / stop / delete the VM&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-vm-screenshot&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;Capture the screen as a PNG — the Agent’s eyes&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-vm-intellij&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;Launch IntelliJ IDEA and drive it with click / type&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-vm-video&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;Record the GUI as video&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-vm-cache&lt;/code&gt;&lt;/td&gt;
-      &lt;td&gt;Share one IDE copy across every VM — faster, less disk&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;A full run reads the way you’d hope (abbreviated — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;$MAC&lt;/code&gt; is your Mac, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;$V&lt;/code&gt; a task-unique
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TART_VM=…&lt;/code&gt;, and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cache-setup&lt;/code&gt; runs once first — let it finish before &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;provision&lt;/code&gt;, or the VM falls back to
-downloading its own IntelliJ; the &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills&quot;&gt;repo&lt;/a&gt; has the exact quick start):&lt;/p&gt;
-
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote vm-up&quot;&lt;/span&gt;         &lt;span class=&quot;c&quot;&gt;# boot a macOS VM, detached&lt;/span&gt;
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote provision&quot;&lt;/span&gt;     &lt;span class=&quot;c&quot;&gt;# cliclick, ffmpeg, IntelliJ, TCC grant&lt;/span&gt;
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote screenshot -&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; desktop.png
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote start-ide&quot;&lt;/span&gt;     &lt;span class=&quot;c&quot;&gt;# launch IntelliJ into the GUI session&lt;/span&gt;
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote click 800 450&quot;&lt;/span&gt; &lt;span class=&quot;c&quot;&gt;# drive it&lt;/span&gt;
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote record 15 -&quot;&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;&amp;gt;&lt;/span&gt; clip.mov
-ssh &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$MAC&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;nv&quot;&gt;$V&lt;/span&gt;&lt;span class=&quot;s2&quot;&gt; ~/bin/tart-remote vm-gc&quot;&lt;/span&gt;         &lt;span class=&quot;c&quot;&gt;# clean up after yourself&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;By default &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vm-up&lt;/code&gt; boots the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;macos-tahoe-base&lt;/code&gt; image (macOS 26) — set &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TART_IMAGE&lt;/code&gt; to reuse an image you
-already have pulled, the first pull is tens of gigabytes.&lt;/p&gt;
-
-&lt;p&gt;Two design rules carried the whole thing. &lt;strong&gt;stdout is data, stderr is logs&lt;/strong&gt; — so &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;screenshot -&lt;/code&gt; and
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;record N -&lt;/code&gt; stream raw bytes you redirect straight into a file, while every log line goes to stderr. And
-state is read straight from &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart list&lt;/code&gt; / &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart ip&lt;/code&gt;, so there is no bookkeeping to get out of sync.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-gotchas-learned-the-hard-way&quot;&gt;The gotchas, learned the hard way&lt;/h2&gt;
-
-&lt;p&gt;Most of this project was distilled from a prior video-production effort that drove Tart VMs the hard way —
-hand-typed &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ssh&lt;/code&gt; commands, VMs that died the moment a terminal closed, and a run nobody could replay. A few
-lessons cost a real debugging session in &lt;a href=&quot;https://devrig.dev&quot;&gt;devrig&lt;/a&gt; each, and they are the interesting part.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The keychain that blocks your VM.&lt;/strong&gt; On a headless macOS 15+ host, booting a &lt;em&gt;macOS&lt;/em&gt; guest failed with a
-security error, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Code=-9&lt;/code&gt;, “Failed to create new HostKey”. Nothing in that message says the word “keychain”,
-and yet that is the cause: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Virtualization.framework&lt;/code&gt; needs the host’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;login.keychain&lt;/code&gt; to be &lt;em&gt;unlocked&lt;/em&gt;, and
-a headless SSH session leaves it locked (&lt;a href=&quot;https://tart.run/faq/&quot;&gt;tart FAQ&lt;/a&gt;, &lt;a href=&quot;https://github.com/openai/tart/issues/1146&quot;&gt;openai/tart#1146&lt;/a&gt;). A Linux
-guest boots fine; only macOS trips it. The fix is one line in &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills/blob/main/bin/tart-remote&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vm-up&lt;/code&gt;&lt;/a&gt; — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;security unlock-keychain&lt;/code&gt; —
-gated behind a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TART_KEYCHAIN_PW&lt;/code&gt; you only set on a trusted host.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;The Agent grants its own screen-recording consent.&lt;/strong&gt; Without a Screen Recording grant in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TCC.db&lt;/code&gt;,
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;screencapture&lt;/code&gt; over SSH returns a black frame — and on macOS 15+ the consent dialog that would fix it can
-never appear in a headless session. Which client needs the grant has drifted across macOS versions:
-historically &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/usr/libexec/sshd-keygen-wrapper&lt;/code&gt;, and — since Sequoia picked up &lt;a href=&quot;https://www.openssh.com/releasenotes.html&quot;&gt;OpenSSH 9.8’s sshd
-split&lt;/a&gt; — sometimes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;com.apple.sshd-session&lt;/code&gt;. Recent &lt;a href=&quot;https://github.com/cirruslabs/macos-image-templates&quot;&gt;Cirrus Labs base images&lt;/a&gt;
-pre-bake the wrapper grant — SIP is off there, which is what makes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TCC.db&lt;/code&gt; writable at all, not what
-disables the checks — so a fresh VM often captures fine before any provisioning; &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills/blob/main/provision/provision.sh&quot;&gt;provisioning&lt;/a&gt;
-writes the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;com.apple.sshd-session&lt;/code&gt; grant on top to cover both. Then macOS 15+ &lt;em&gt;still&lt;/em&gt; periodically pops a
-“requesting to bypass the system private window picker” dialog. Captures keep working, but the box sits in
-the frame — so the Agent
-notices it in its own screenshot and clicks it away. An Agent approving a
-macOS privacy prompt about the Agent is my favorite moment in the whole project&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;A stranded ⌘ that opened the logout dialog.&lt;/strong&gt; &lt;a href=&quot;https://github.com/BlueM/cliclick&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cliclick&lt;/code&gt;&lt;/a&gt;’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;kp:&lt;/code&gt; accepts only named keys — no letters — so
-the natural “⌘A to clear the field” as &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;kd:cmd kp:a ku:cmd&lt;/code&gt; errors on &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;a&lt;/code&gt; &lt;em&gt;after&lt;/em&gt; pressing Cmd down and never
-releases it. Cmd stays held, the next keystrokes become shortcuts, and one of our test runs cheerfully opened
-the macOS “quit everything and log out” dialog. &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills/blob/main/bin/tart-remote&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bin/tart-remote&lt;/code&gt;&lt;/a&gt; now releases &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cmd,ctrl,alt,shift&lt;/code&gt; after
-every &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;key&lt;/code&gt; call, even when &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cliclick&lt;/code&gt; returns an error, so a typo can’t strand a modifier. For a letter with
-a modifier you use &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;t:&lt;/code&gt; inside the combo — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;kd:cmd t:a ku:cmd&lt;/code&gt;.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;No Homebrew required.&lt;/strong&gt; The remote Mac we validated against had no Xcode Command Line Tools and no
-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;sshpass&lt;/code&gt;. So Tart installs brew-less from its release tarball into &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;~/bin&lt;/code&gt;, and the inner hop authenticates
-through OpenSSH’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SSH_ASKPASS&lt;/code&gt; (&lt;a href=&quot;https://man.openbsd.org/ssh#SSH_ASKPASS&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SSH_ASKPASS_REQUIRE=force&lt;/code&gt;&lt;/a&gt;, which needs no tty) when &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;sshpass&lt;/code&gt; is absent.
-The only hard dependencies on the Mac are &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart&lt;/code&gt; and a stock &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ssh&lt;/code&gt;. The constraint made the design better.&lt;/p&gt;
-
-&lt;h2 id=&quot;one-ide-shared-across-every-vm&quot;&gt;One IDE, shared across every VM&lt;/h2&gt;
-
-&lt;p&gt;Downloading a full IntelliJ into every VM is slow and wastes tens of gigabytes. Instead, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cache-setup&lt;/code&gt;
-downloads IntelliJ IDEA Community Edition &lt;em&gt;once&lt;/em&gt; into a folder on the Mac host, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vm-up&lt;/code&gt; mounts that folder
-&lt;strong&gt;read-only&lt;/strong&gt; into every VM, and the IDE runs straight from the mount — no per-VM download, no per-VM copy.
-We watched a fresh VM, with nothing in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/Applications&lt;/code&gt;, launch IntelliJ straight off the shared read-only
-mount. For managing IDE versions we point at &lt;a href=&quot;https://devrig.dev&quot;&gt;devrig&lt;/a&gt;, the little CLI that downloads and starts
-JetBrains IDE backends for an Agent.&lt;/p&gt;
-
-&lt;p&gt;Because the Mac is shared between many AI Agent tasks at once, the skills bake in etiquette: a unique VM name per
-task, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;tart-remote ls&lt;/code&gt; to see the neighbors, and an always-clean-up-with-&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;vm-gc&lt;/code&gt; rule even when the task
-failed. Two Agents each booted their own VM concurrently while we tested, and neither stepped on the other.&lt;/p&gt;
-
-&lt;h2 id=&quot;what-we-actually-get&quot;&gt;What we actually get&lt;/h2&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://jonnyzzz.com/images/posts/2026-07-16-tart-intellij-launched.png&quot;&gt;&lt;img src=&quot;https://jonnyzzz.com/images/posts/2026-07-16-tart-intellij-launched.png&quot; alt=&quot;IntelliJ IDEA Welcome screen inside the VM — first-run dialogs cleared by the
-Agent itself, driven over SSH from another machine&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
-
-&lt;p&gt;Validated end-to-end, over both SSH hops, against a remote Apple Silicon Mac with &lt;em&gt;no Homebrew on it&lt;/em&gt;:
-clone → keychain-unlocked detached boot → &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;provision&lt;/code&gt; → a real desktop PNG → IntelliJ launched — and the
-Agent walked the first-run dialogs itself: the screen-recording consent, the User Agreement checkbox plus
-Continue, Data Sharing, the local-network prompt — all the way to the Welcome screen → a valid 1600×900
-QuickTime video. The screenshots in this post are those captures, streamed straight through both hops to
-the Agent.&lt;/p&gt;
-
-&lt;p&gt;There are edges we have not solved yet. Sharing devrig’s downloads across VMs is not wired up — devrig wants
-a writable home, and the shared cache is read-only. The periodic private-window-picker dialog still appears and
-still needs a click. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TART_KEYCHAIN_PW&lt;/code&gt; puts a password on a command line, so it is for trusted hosts only.
-And mind the coordinates: the guest display is HiDPI, so screenshots carry 2× the pixels
-of the logical resolution your clicks use — &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;provision&lt;/code&gt; pins the mode with displayplacer (a macOS 26 guest
-ignores the VM display setting otherwise), but the divide-by-two stays yours.&lt;/p&gt;
-
-&lt;blockquote&gt;
-  &lt;p&gt;The same thesis as the Docker post, one level up: an AI Agent needs eyes and hands on &lt;em&gt;every&lt;/em&gt; operating
-system its users run — not just the one that happens to fit in a container&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;h2 id=&quot;try-it-point-it-at-a-mac&quot;&gt;Try it, point it at a Mac&lt;/h2&gt;
-
-&lt;p&gt;Clone &lt;a href=&quot;https://github.com/jonnyzzz/tart-skills&quot;&gt;jonnyzzz/tart-skills&lt;/a&gt;, turn on Remote Login on any Apple Silicon Mac you can reach, and let your
-Agent take its first macOS screenshot. If you built the Docker variant from the last post, this is the macOS
-half of the same idea. Then show me what your Agent drove — tell me on &lt;a href=&quot;https://www.linkedin.com/in/jonnyzzz/&quot;&gt;LinkedIn&lt;/a&gt; or
-&lt;a href=&quot;https://twitter.com/jonnyzzz&quot;&gt;Twitter&lt;/a&gt;, or open an issue on the repo.&lt;/p&gt;</content>
-
-  
-  
-  
-  
-  
-
-    <author>
-      <name>Eugene Petrenko</name>
-    </author>
-
-  
-    <category term="ai-agents" />
-  
-    <category term="ai-coding" />
-  
-    <category term="tart" />
-  
-    <category term="macos" />
-  
-    <category term="testing" />
-  
-    <category term="intellij" />
-  
-    <category term="agent-skills" />
-  
-    <summary type="html">Last time we put a full IntelliJ IDEA inside a Docker container. But Docker only gives you Linux, and some GUIs are macOS — Aqua, Gatekeeper, TCC prompts and all. So we taught a Linux AI Agent to boot, see, and drive a real macOS desktop inside a Tart VM over SSH, and packaged the whole thing as reusable Agent Skills you can point at any Apple Silicon Mac.</summary>
   
   </entry>
   
